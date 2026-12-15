@@ -4,12 +4,8 @@ Three tabs: combined USAU/EUF club and player rankings, event-grain Trends,
 and a Tournaments browser showing USAU events plus selected WFDF events with
 their recovered pools and bracket plus the history of the series they belong to.
 
-The page itself is one file and opens over file:// with no server. Two things
-ride beside it rather than inside it, both as classic <script> tags because a
-file:// page cannot fetch(): the rating trajectories, pulled in the background
-after first paint, and the tournament shapes, faulted in one season at a time
-when an event is opened. Inputs are the published artifacts only - this script
-never replays the model, so the page can never disagree with the CSVs:
+The default team table is inline. Other views load classic scripts on demand
+so the site also works over file://. Inputs are the published artifacts:
 
     data/player_elo.csv          player table (>= MIN_GAMES shown)
     data/player_metrics.csv      optional UFA-linked OVR/THR/POS/OFF/DEF scorecard
@@ -59,30 +55,8 @@ OUT = Path(os.environ.get(
 ))
 RATING_NAME = os.environ.get("RATING_NAME", "Elo")
 
-# Everything that is not needed to draw the first screen is emitted BESIDE the
-# page as a classic <script>, never fetched: both work over https, but fetch()
-# on a file:// page is blocked by CORS while a script from the same directory
-# still loads, so this is the one mechanism that splits the file without
-# breaking the "opens over file:// with no server" promise above.
-#
-# `history.js` is the resident core: event list, club trajectories, the naming
-# tables, the precomputed Trends answers and the two indices that keep the
-# panel drawable without faulting anything (`rostByClub`, `gameSides`). It
-# arrives in the background right after first paint. Everything else waits to
-# be asked for, one bucket per fault:
-#
-#   t/<season>.js   a tournament's pools and bracket
-#   p/<pid % 32>.js one player's rating trajectory
-#   r/<bucket>.js   one club's rosters, every season of them, plus the names
-#   g/<season>.js   the games behind one expanded event row
-#
-# What this buys: the corpus was 16 MB raw / 5.0 MB gzipped and loaded in full
-# on every visit. The core is 0.5 MB gzipped, and a reader who never opens a
-# panel never pays for the rest. See analysis/history_split.py for why the
-# split is possible at all — Trends and the expandable-row test both used to
-# need the whole player corpus, and both are precomputed there now.
+# Each view loads its own script. Large histories are further split by bucket.
 HIST_OUT = OUT.parent / "history.js"
-HIST_GLOBAL = "__USAU_HISTORY__"
 BOX_OUT = OUT.parent / "box_scores.js"
 BOX_GLOBAL = "__USAU_BOX_SCORES__"
 
@@ -397,6 +371,38 @@ def college_finals(tourneys):
             + "".join(cards) + "</div></div>")
 
 
+def write_views(directory, payload, core):
+    """Move optional screens off the critical path. Fingerprint each independently."""
+    payload["seasons"] = sorted({e[2] for e in core["events"]}, reverse=True)
+    tourneys = payload["tourneys"]
+    views = {
+        "players": payload.pop("players"),
+        "coaches": payload.pop("coaches"),
+        "ufa": payload.pop("ufa") or {},
+        "tournaments": {k: tourneys.pop(k) for k in ("events", "series", "teams")},
+        "records": {"clubs": core.get("gameClubs", []), "games": core.pop("headToHead")},
+        "trends": {"events": core["events"], "trends": core.pop("trends")},
+        "staff": {k: core.pop(k, {}) for k in ("coaches", "coachNames")},
+        "history": core,
+    }
+    # Tournament team links only need the alias map, not club trajectories.
+    views["tournaments"]["keys"] = {
+        name: key for name, key in core.get("teamKey", {}).items()
+        if key in core.get("teams", {})}
+    # Club rosters need only link eligibility, not 70k complete player rows.
+    core["rated"] = [int(r[8]) for r in views["players"]]
+    payload["viewJs"] = {}
+    for name, data in views.items():
+        # JSON.parse avoids compiling a large JavaScript array literal.
+        raw = json.dumps(data, separators=(",", ":"))
+        script = (f'(window.__USAU_VIEW__=window.__USAU_VIEW__||{{}})["{name}"]='
+                  f'JSON.parse({json.dumps(raw)});\n')
+        filename = name + ".js"
+        (directory / filename).write_text(script)
+        version = hashlib.sha256(script.encode()).hexdigest()[:12]
+        payload["viewJs"][name] = f"{filename}?v={version}"
+
+
 def build():
     con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
     euf_db = DB_PATH.parent / "euf.db"
@@ -486,7 +492,7 @@ def build():
 
     # Gender-matching group, decided in identity.resolve and carried on
     # player_elo.csv: 1 = male-matching, 2 = female-matching, 0 = no evidence.
-    # It rides inline on each player row for the table, and as a pid -> code
+    # It rides on each player row for the table, and as a pid -> code
     # map for Trends, which works off history.json's own keys. The map is
     # restricted to players the history file actually holds, since the table
     # rows already carry their own code.
@@ -516,7 +522,7 @@ def build():
         return 0 if v <= -0.002 else 2 if v >= 0.003 else 1
 
     # Tournament detail out of the payload and into per-season files. Keys are
-    # event indices into `tourneys.events`, which stays inline.
+    # event indices into the tournament list.
     finals = college_finals(tourneys)
     tdetail = tourneys.pop("detail")
     tourney_sources = tourneys.pop("eventSources")
@@ -674,11 +680,6 @@ def build():
                      int(r["results_rank"])]
                     for r in coaches],
         "coachMetrics": coach_metrics,
-        # All four of these load after first paint; see HIST_OUT and the
-        # tier constants above. `history` is the inline escape hatch: set it
-        # and the page skips the sidecar entirely.
-        "history": None,
-        "historyJs": f"{HIST_OUT.name}?v={asset_version}",
         "tourneys": tourneys,
         # Every sidecar URL carries one build fingerprint. Their payloads share
         # integer indices, so mixing a cached old core with new player buckets
@@ -691,8 +692,9 @@ def build():
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    HIST_OUT.write_text(
-        f"window.{HIST_GLOBAL}=" + json.dumps(hcore, separators=(",", ":")) + ";\n")
+    lo, hi = trend_series_range(hcore)
+    n_events, n_series = len(tourneys["events"]), len(tourneys["series"])
+    write_views(OUT.parent, payload, hcore)
     if player_box_scores:
         BOX_OUT.write_text(
             f"window.{BOX_GLOBAL}="
@@ -709,7 +711,6 @@ def build():
     # college women's arrived — the drawn-line range read "67 to 164" while a
     # view now reaches 192, and the multi-division club count said 301 against
     # an actual 461. history_split owns the encoding, so it does the counting.
-    lo, hi = trend_series_range(hcore)
     OUT.write_text(TEMPLATE
                    .replace("__COLLEGE_FINALS__", finals)
                    .replace("__DATA__", json.dumps(payload, separators=(",", ":")))
@@ -722,7 +723,7 @@ def build():
     kb, hkb = OUT.stat().st_size / 1024, HIST_OUT.stat().st_size / 1024
     bkb = BOX_OUT.stat().st_size / 1024 if BOX_OUT.exists() else 0
     print(f"wrote {OUT} ({kb:,.0f} KB) + {HIST_OUT.name} ({hkb:,.0f} KB) + .nojekyll")
-    print(f"  first paint needs {kb:,.0f} KB, then {hkb:,.0f} KB of core; "
+    print(f"  first paint needs {kb:,.0f} KB, {hkb:,.0f} KB of history on demand; "
           f"{BOX_OUT.name} ({bkb:,.0f} KB) loads only when box scores open; "
           f"the rest is faulted in per panel:")
     for d in (TDET_DIR, PLAY_DIR, ROST_DIR, GAME_DIR):
@@ -730,10 +731,10 @@ def build():
         sizes = [p.stat().st_size / 1024 for p in files]
         print(f"    {d.name}/  {len(files):>3} buckets, "
               f"{sum(sizes):>6,.0f} KB total, {max(sizes):>4,.0f} KB worst fault")
-    print(f"  {len(payload['players']):,} players (>={MIN_GAMES} games), "
+    print(f"  {len(players):,} players (>={MIN_GAMES} games), "
           f"{len(clubs['completed'])} clubs")
-    print(f"  {len(tourneys['events']):,} tournaments in "
-          f"{len(tourneys['series']):,} series")
+    print(f"  {n_events:,} tournaments in "
+          f"{n_series:,} series")
     if euf_con:
         euf_con.close()
     con.close()
@@ -794,11 +795,7 @@ section{display:none} section.on{display:block}
 .college-finals small{display:block;color:var(--ink-2);font-size:12px;margin-bottom:6px}
 .college-finals span{display:flex;justify-content:space-between;gap:8px;line-height:1.6}
 .college-finals b{font-variant-numeric:tabular-nums}
-/* Boot state. First paint lands in ~300ms but the inline payload is a couple
-   of megabytes behind it, so without this the page sits there showing empty
-   tables and reads as broken rather than as loading. The class is on <html>
-   from the markup and removed once the data is drawn, which covers exactly
-   the window where the document is still downloading. */
+/* Keep empty tables hidden until the team data has been parsed. */
 #boot{display:none;padding:40px 0 60px;max-width:560px}
 html.booting #boot{display:block}
 html.booting main > section{display:none !important}
@@ -1270,9 +1267,7 @@ button.dpin.on{border-color:var(--accent);color:var(--ink)}
 <div id="boot">
   <h2>Loading rankings&hellip;</h2>
   <div class="track"><i></i></div>
-  <p>Every rating, roster and result is embedded in this page, so it works
-  offline once loaded. Season-by-season trajectories arrive separately, just
-  after the tables appear.</p>
+  <p>Loading team ratings…</p>
 </div>
 
 
@@ -1570,9 +1565,8 @@ function showTab(id) {
     x => x.classList.toggle('on', x.dataset.t === id));
   document.querySelectorAll('section').forEach(
     s => s.classList.toggle('on', s.id === id));
-  // Trends draws from the background-loaded resident core. drawTrends handles
-  // activation before that script has arrived and redraws when it does.
   if (id === 'trends' && !$('#tsvg')) drawTrends();
+  if (id === 'events' && curEvent === null) drawEvents();
 }
 document.querySelectorAll('nav button').forEach(
   b => b.onclick = () => showTab(b.dataset.t));
@@ -1633,19 +1627,9 @@ const COLLEGE_NOTE =
   'cross-continent order as provisional: EUF publishes no stable player IDs. ' +
   'College roster bases also mean less because a squad is often registered for ' +
   'the season rather than the event.';
+const referenceDates = new Map();
 function h2hReferenceDate(year) {
-  const maxYear = year === 'all' ? Infinity : +year;
-  let latest = '';
-  for (const records of H2H.values()) {
-    for (const record of records) {
-      const date = String(record[0]);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(date) &&
-          +date.slice(0, 4) <= maxYear && date > latest) {
-        latest = date;
-      }
-    }
-  }
-  return latest;
+  return referenceDates.get(year) || '';
 }
 function h2hCutoffDate(reference, timeFrame) {
   if (timeFrame === 'all') return '';
@@ -1664,7 +1648,17 @@ function h2hRecord(team, opponent, year, timeFrame = 'all') {
     ? (year === 'all' ? '' : `${year}-01-01`)
     : h2hCutoffDate(through, timeFrame);
   let wins = 0, losses = 0, games = 0;
-  for (const [eventDate, firstWins, secondWins] of H2H.get(`${lo}|${hi}`) || []) {
+  // The exporter sorts by (lower club, higher club, date). Find the first
+  // matchup directly instead of allocating a second index of every game.
+  let left = 0, right = H2H.length;
+  while (left < right) {
+    const mid = (left + right) >>> 1, row = H2H[mid];
+    if (row[0] < lo || (row[0] === lo && row[1] < hi)) left = mid + 1;
+    else right = mid;
+  }
+  for (let i = left; i < H2H.length; i++) {
+    const [aIndex, bIndex, eventDate, firstWins, secondWins] = H2H[i];
+    if (aIndex !== lo || bIndex !== hi) break;
     if (eventDate < first || eventDate > through) continue;
     const aWins = a === lo ? firstWins : secondWins;
     const bWins = a === lo ? secondWins : firstWins;
@@ -1675,7 +1669,7 @@ function h2hRecord(team, opponent, year, timeFrame = 'all') {
   return games ? [wins, losses, games] : null;
 }
 function h2hCell(team, opponent, year, timeFrame = 'all') {
-  const loading = opponent && !HREADY && !HFAILED;
+  const loading = opponent && tierState('v', 'records') === 'load';
   const record = loading ? null : h2hRecord(team, opponent, year, timeFrame);
   const body = loading ? '…' : record ? `${record[0]}–${record[1]}` : '—';
   const title = loading ? 'Loading game results…' : record ? `${record[2]} games` :
@@ -1704,12 +1698,6 @@ function resultCell(team, opponent, year, timeFrame, rowName, opponentName) {
 }
 function drawH2HMatrix(rows, rankOf, historical, year, timeFrame) {
   const matrix = $('#clubMatrix');
-  if (!HREADY) {
-    matrix.innerHTML = `<p class="note">${HFAILED
-      ? 'Game results could not be loaded.'
-      : 'Loading game results…'}</p>`;
-    return 0;
-  }
   // One club may rank in multiple divisions. A result belongs to the club
   // identity, so keep its highest-ranked appearance rather than drawing
   // duplicate rows and a false diagonal between them.
@@ -1752,13 +1740,17 @@ function h2hPeriodLabel(year, timeFrame) {
 }
 function updateH2HControls(pop, historical, year) {
   const select = $('#h2hTeam'), before = select.value;
-  const options = pop.map((r, i) => {
-    const key = h2hTeamKey(r, historical);
-    const name = historical ? r.name : r.row[1];
-    return `<option value="${esc(key)}">#${i + 1} ${esc(name)}</option>`;
-  }).join('');
-  select.innerHTML = '<option value="">Off</option>' + options;
-  select.value = pop.some(r => h2hTeamKey(r, historical) === before) ? before : '';
+  const signature = [year, $('#rdiv').value, $('#basis').value].join('/');
+  if (select.dataset.population !== signature) {
+    select.dataset.population = signature;
+    const options = pop.map((r, i) => {
+      const key = h2hTeamKey(r, historical);
+      const name = historical ? r.name : r.row[1];
+      return `<option value="${esc(key)}">#${i + 1} ${esc(name)}</option>`;
+    }).join('');
+    select.innerHTML = '<option value="">Off</option>' + options;
+    select.value = pop.some(r => h2hTeamKey(r, historical) === before) ? before : '';
+  }
   const selected = select.value;
   const timeFrame = $('#h2hTimeframe').value;
   $('#h2hTimeframeControl').hidden = !selected;
@@ -1770,9 +1762,9 @@ function updateH2HControls(pop, historical, year) {
   $('#h2hHead').textContent = selected ? `W–L vs ${name}` : 'W–L';
   $('#h2hNote').hidden = !selected;
   $('#h2hNote').textContent = selected
-    ? (!HREADY
+    ? ((!tierState('v', 'records') || tierState('v', 'records') === 'load')
       ? `Loading game results…`
-      : HFAILED
+      : tierState('v', 'records') === 'fail'
         ? `Game results could not be loaded.`
         : `Head-to-head records for ${name}; ${h2hPeriodLabel(year, timeFrame)}. ` +
           `Teams with no recorded games show —.`)
@@ -1784,6 +1776,7 @@ function h2hTeamCell(row, historical, selected, year, timeFrame) {
 }
 const DIVCODE_UFA = 50;
 function drawUfa() {
+  if (!viewReady('ufa', '#ccount', drawRankings)) return;
   const year = $('#ryear').value;
   const q = $('#cq').value.trim().toLowerCase();
   const all = D.ufa || {};
@@ -1827,6 +1820,28 @@ function drawUfa() {
     `season. Roster details and current linked player ratings appear in the ` +
     `shared club detail panel.`;
 }
+// Rank and search the full population, but only create visible batches of rows.
+function renderRows(selector, rows, markup) {
+  const body = $(selector), table = body.closest('table');
+  let more = table.nextElementSibling;
+  if (!more?.classList.contains('moreRows')) {
+    more = document.createElement('button');
+    more.className = 'act moreRows';
+    table.after(more);
+  }
+  body.replaceChildren();
+  let offset = 0;
+  function append() {
+    const chunk = rows.slice(offset, offset + 100);
+    body.insertAdjacentHTML('beforeend', chunk.map(markup).join(''));
+    offset += chunk.length;
+    more.hidden = offset >= rows.length;
+    more.textContent = `Show more (${offset} of ${rows.length.toLocaleString()})`;
+  }
+  more.onclick = append;
+  append();
+}
+
 function drawClubs() {
   const ufa = String(DIVCODE_UFA) === $('#rdiv').value;
   if (ufa) { drawUfa(); return; }
@@ -1857,11 +1872,8 @@ function drawClubs() {
     ? 'Current strength estimates who would win at the next tournament. It combines player Elo from recent rosters with scoring margins adjusted for opponent strength. Last 10 covers up to ten games since August. Select a head-to-head opponent for win probabilities.'
     : 'College men’s and women’s teams use current strength. Other teams use roster Elo. Select a division for meaningful comparisons.';
 
-  if (historical && !HREADY) {
-    $('#ccount').textContent = 'Loading club history…';
-    $('#cnote').textContent = 'Loading season data…';
-    return;
-  }
+  if (historical && !viewReady('history', '#ccount', drawRankings)) return;
+  if (matrixView && !viewReady('records', '#clubMatrix', drawRankings)) return;
 
   // The number is the club's position in the selected population, assigned
   // before search. Searching is a lookup, not a re-ranking.
@@ -1888,6 +1900,8 @@ function drawClubs() {
   const timeFrame = $('#h2hTimeframe').value;
   const selected = matrixView ? '' : updateH2HControls(pop, historical, year);
 
+  if (selected && tierState('v', 'records') == null)
+    faultTier('v', 'records', drawRankings);
   const opponent = forecast && selected ? pop.find(r => r.row[6] === selected)?.row : null;
   $('#winHead').hidden = !opponent;
   if (opponent) {
@@ -1905,9 +1919,7 @@ function drawClubs() {
   if (matrixView) {
     const shown = drawH2HMatrix(rows, rankOf, historical, year, timeFrame);
     const what = div === 'all' ? 'clubs' : `${DIVLABEL[div]} clubs`;
-    $('#ccount').textContent = HREADY
-      ? `${shown} of ${rows.length.toLocaleString()} matching ${what} shown`
-      : (HFAILED ? 'Game results unavailable' : 'Loading game results…');
+    $('#ccount').textContent = `${shown} of ${rows.length.toLocaleString()} matching ${what} shown`;
     $('#cnote').innerHTML =
       `Head-to-head records for ${year === 'all' ? 'all available seasons' : year}; ` +
       `the top 25 unique clubs in the selected ranking are shown. Search narrows ` +
@@ -1916,7 +1928,7 @@ function drawClubs() {
       `decisive record; tied and missing records remain neutral.`;
     return;
   }
-  $('#ctb').innerHTML = rows.map(r => {
+  renderRows('#ctb', rows, r => {
     if (historical) {
       const p = r.snap, rank = rankOf.get(r);
       return `<tr><td class="rk" title="#${rank} of ${pop.length.toLocaleString()} clubs in ${year}">` +
@@ -1943,7 +1955,7 @@ function drawClubs() {
         : `<td class="n">${p[3]}</td><td class="muted" style="font-size:13px">${esc(p[4])}</td>`) +
       (opponent ? `<td class="n"><b>${odds}</b></td>` : '') +
       h2hTeamCell(r, historical, selected, year, timeFrame) + `</tr>`;
-  }).join('');
+  });
   const what = div === 'all' ? 'clubs' : `${DIVLABEL[div]} clubs`;
   $('#ccount').textContent = q
     ? `${rows.length} of ${pop.length} ${what} match`
@@ -1964,7 +1976,7 @@ function drawClubs() {
 $('#h2hTeam').onchange = drawClubs;
 $('#h2hTimeframe').onchange = drawClubs;
 $('#clubView').onchange = drawClubs;
-['input', 'change'].forEach(e => $('#cq').addEventListener(e, drawClubs));
+$('#cq').oninput = drawClubs;
 $('#basis').onchange = drawClubs;
 
 /* ---------- coaches ---------- */
@@ -1975,11 +1987,9 @@ function drawCoaches() {
   const year = $('#ryear').value;
   const historical = year !== 'all';
   const div = $('#rdiv').value;
-  if (historical && !HREADY) {
-    $('#coachCount').textContent = 'Loading coach history…';
-    $('#coachNote').textContent = 'Loading season data…';
-    return;
-  }
+  if (!viewReady('coaches', '#coachCount', drawRankings)) return;
+  if (historical && (!viewReady('history', '#coachCount', drawRankings) ||
+                     !viewReady('staff', '#coachCount', drawRankings))) return;
   let pop = (D.coaches || []).map(row => {
     if (!historical) return {row, snap: null};
     let snap = null;
@@ -2005,7 +2015,7 @@ function drawCoaches() {
     const team = item.snap ? clubLabel(item.snap.club) : item.row[6];
     return `${item.row[0]} ${team}`.toLowerCase().includes(q);
   }) : pop;
-  $('#coachTb').innerHTML = rows.map(item => {
+  renderRows('#coachTb', rows, item => {
     const row = item.row, snap = item.snap, rank = rankOf.get(item);
     const team = snap ? clubLabel(snap.club) : row[6];
     const impact = snap ? snap.impact : row[2];
@@ -2017,7 +2027,7 @@ function drawCoaches() {
       `<td class="n">${games}</td><td class="n">${snap ? '—' : row[5]}</td>` +
       `<td class="muted" style="font-size:13px">${esc(team || '—')}</td>` +
       `<td class="n">${snap ? snap.season : row[8]}</td></tr>`;
-  }).join('');
+  });
   $('#coachCount').textContent = q
     ? `${rows.length} of ${pop.length} coaches match`
     : `${pop.length.toLocaleString()} coaches`;
@@ -2041,8 +2051,7 @@ function drawCoaches() {
         `${coverage.eligible_games.toLocaleString()} USAU games are covered.`
       : '.') + score;
 }
-['input', 'change'].forEach(event =>
-  $('#coachq').addEventListener(event, drawCoaches));
+$('#coachq').oninput = drawCoaches;
 $('#coachSort').onchange = drawCoaches;
 $('#coachGames').onchange = drawCoaches;
 /* ---------- players ---------- */
@@ -2169,6 +2178,7 @@ function playerStatCell(stats, valueIndex, reliabilityIndex, label) {
   return `<td class="n" title="${label} ${value}.${description}${rel}${prior} UFA stats through ${esc(stats[14])}.">${value}</td>`;
 }
 function drawPlayers() {
+  if (!viewReady('players', '#pcount', drawRankings)) return;
   const q = $('#q').value.trim().toLowerCase();
   const year = $('#ryear').value;
   const historical = year !== 'all';
@@ -2209,11 +2219,7 @@ function drawPlayers() {
   const ming = +$('#ming').value;
   const gen = $('#pgen').value, role = $('#prole').value;
 
-  if (historical && !HREADY) {
-    $('#pcount').textContent = 'Loading player history…';
-    $('#pnote').textContent = 'Loading season data…';
-    return;
-  }
+  if (historical && !viewReady('history', '#pcount', drawRankings)) return;
   if (historical &&
       !Object.keys(D.playJs || {}).every(k => tierState('p', k) === 'ok')) {
     $('#pcount').textContent = 'Loading player history…';
@@ -2268,8 +2274,7 @@ function drawPlayers() {
                                    String(historical ? clubLabel(r.snap.club) : r.p[5])
                                      .toLowerCase().includes(q))
                  : pop;
-  const shown = historical ? rows : rows.slice(0, 300);
-  $('#ptb').innerHTML = shown.map(r => {
+  renderRows('#ptb', rows, r => {
     const p = r.p, snap = r.snap;
     const elo = snap ? snap.elo : p[1];
     const club = snap ? clubLabel(snap.club) : p[5];
@@ -2324,14 +2329,12 @@ function drawPlayers() {
       `<td>${roleTag(r.role[0], r.role[1], r.role[2])}</td>` +
       `<td class="n">${p[4]}</td><td class="muted" style="font-size:13px">${esc(club)}</td>` +
       `<td class="n">${yr}</td></tr>`;
-  }).join('');
+  });
   const populationLabel = boxOn ? ' players with complete G/A/B/T'
     : statsOn ? ' players with UFA stats' : ' players';
   $('#pcount').textContent = q
-    ? `${rows.length.toLocaleString()} of ${pop.length.toLocaleString()} match` +
-      (!historical && rows.length > 300 ? ' — showing first 300' : '')
-    : `${pop.length.toLocaleString()}${populationLabel}` +
-      (!historical && pop.length > 300 ? ' — showing first 300' : '');
+    ? `${rows.length.toLocaleString()} of ${pop.length.toLocaleString()} match`
+    : `${pop.length.toLocaleString()}${populationLabel}`;
   if (boxOn) {
     const division = div === 'all' ? 'all divisions' : EDIVL[div];
     const through = (PLAYER_BOX_META.statsThroughBySeasonDivision || {})[
@@ -2362,13 +2365,8 @@ function drawPlayers() {
     $('#pnote').textContent = PLAYER_NOTE;
   }
 }
-['input','change'].forEach(e => {
-  $('#q').addEventListener(e, drawPlayers);
-  $('#only26').addEventListener(e, drawPlayers);
-  $('#ming').addEventListener(e, drawPlayers);
-  $('#pgen').addEventListener(e, drawPlayers);
-  $('#prole').addEventListener(e, drawPlayers);
-});
+$('#q').oninput = drawPlayers;
+['#only26', '#ming', '#pgen', '#prole'].forEach(id => $(id).onchange = drawPlayers);
 $('#pstats').addEventListener('change', () => {
   if ($('#pstats').checked) $('#pbox').checked = false;
   drawPlayers();
@@ -2409,13 +2407,7 @@ const PLAYER_NOTE = IS_GLICKO
 $('#pnote').textContent = PLAYER_NOTE;
 
 /* ---------- drill-down: play history + rating curve ---------- */
-/* The core arrives in a second file once the page is already usable, and the
-   bulk — trajectories, rosters, games — waits to be asked for after that.
-   That makes every binding here LATE: declared empty, filled by
-   applyHistory() or by a bucket landing, and re-read by anything drawn in the
-   meantime. HREADY is the guard each entry point checks; HFAILED means the
-   core could not be loaded at all, which is worth saying out loud rather than
-   showing an empty panel. */
+// View data is installed on demand, independently of the first table.
 let H = {events: [], teams: {}, coaches: {}, coachNames: {}, teamKey: {}};
 let TK = {};      // display name -> normalized club key
 let TN = {};      // normalized club key -> current display spelling
@@ -2424,15 +2416,17 @@ let BSEASON = null;   // the season BR applies to (the current one)
 let HEV = [];     // [date, name, season, divisionCode]
 let GC = [], GST = [];
 let GCIX = new Map();
-let H2H = new Map(); // "lowerIndex|higherIndex" -> [[date, lower wins, higher wins]]
+let H2H = []; // sorted by club pair, then date
 let GSIDE = {};   // eventIdx -> Set(club index), from the core
 // eventIdx -> [field strength score, letter, champion club key]. Per event,
 // so a club's history row can print the grade and a crown without any fault.
 let EMETA = {};
 let RBC = {};     // clubKey -> {b: roster bucket, evs: [eventIdx], has: Set}
 let UFA_BY_KEY = new Map();
-let SEASONS = [];
-let HREADY = false, HFAILED = false;
+let HREADY = false;
+let rated = new Set();
+$('#ryear').insertAdjacentHTML('beforeend', D.seasons.map(y =>
+  `<option value="${y}">${y}</option>`).join(''));
 
 /* Filled by faulted buckets rather than by the core, and never reset: a
    bucket that has landed stays landed. PEOPLE/PPID GROW — each roster bucket
@@ -2448,7 +2442,8 @@ let PEOPLE = [], PPID = [];
 let GMS = {};     // eventIdx -> game rows                   (tier g)
 
 function applyHistory(h) {
-  H = h || H;
+  Object.assign(H, h);
+  rated = new Set(h.rated.map(String));
   TK = H.teamKey || {};
   TN = H.teamNames || {};
   CN = H.clubNames || [];
@@ -2456,13 +2451,6 @@ function applyHistory(h) {
   HEV = H.events || [];
   GC = H.gameClubs || []; GST = H.gameStages || [];
   GCIX = new Map(GC.map((k, i) => [k, i]));
-  H2H = new Map();
-  for (const r of H.headToHead || []) {
-    const key = `${r[0]}|${r[1]}`;
-    const records = H2H.get(key) || [];
-    records.push([r[2], r[3], r[4]]);
-    H2H.set(key, records);
-  }
   // Who appears in an event's games. The event table marks a row expandable
   // only where the model scored games, and asking GMS for that would fault
   // every season of every panel just to draw the table.
@@ -2485,16 +2473,6 @@ function applyHistory(h) {
     for (let k = 1; k < a.length; k++) { i += a[k]; evs.push(i); }
     RBC[ck] = {b: a[0], evs, has: new Set(evs)};
   }
-  SEASONS = [...new Set(HEV.map(e => e[2]))].sort((a, b) => a - b);
-  const ryear = $('#ryear');
-  if (ryear) {
-    const selected = ryear.value;
-    ryear.innerHTML = `<option value="all">${ryear.options[0].textContent}</option>` +
-      [...SEASONS].reverse().map(y =>
-        `<option value="${y}">${y}</option>`).join('');
-    ryear.value = SEASONS.includes(+selected) ? selected : 'all';
-  }
-  for (const k in trendCache) delete trendCache[k];
   HREADY = true;
 }
 
@@ -2532,6 +2510,7 @@ function installUfaHistory() {
    Each bucket file assigns its own key on the tier's global, so nothing
    assumes load order and two buckets in flight write different keys. */
 const TIER = {
+  v: {urls: 'viewJs', glob: '__USAU_VIEW__', merge: installView},
   t: {urls: 'tourneyJs', glob: '__USAU_TDET__', merge: p => Object.assign(EDET, p)},
   p: {urls: 'playJs',    glob: '__USAU_PLAY__', merge: p => Object.assign(PLAY, p)},
   r: {urls: 'rostJs',    glob: '__USAU_ROST__', merge: mergeRosters},
@@ -2591,7 +2570,7 @@ function faultTier(tier, key, done, refresh = false) {
   s.onload = () => {
     const bag = window[spec.glob], part = bag && bag[key];
     if (part) {
-      spec.merge(part);
+      spec.merge(part, key);
       delete bag[key];   // the live store owns it now
     }
     finish(!!part);
@@ -2667,7 +2646,7 @@ function hasGames(ckey, evIdx) {
 }
 // player_id -> its row in the ranked table, so a drill-down rebuilds its own
 // header instead of reading it off whichever element happened to be clicked.
-const PBY = new Map(D.players.map(p => [String(p[8]), p]));
+const PBY = new Map();
 // H.teams is keyed on the lowercased model identity; never render that raw.
 const clubLabel = k => TN[k] || k;
 
@@ -2682,7 +2661,7 @@ const PIN_CAP = 20;
 const pinsFromUrl = new URLSearchParams(location.search).get('p');
 (pinsFromUrl !== null ? pinsFromUrl : (localStorage.getItem('usau-pinned') || ''))
   .split(',').map(s => s.trim()).filter(Boolean).forEach(id => {
-    if (PBY.has(id)) PINNED.add(id);
+    if (/^-?\d+$/.test(id) && PINNED.size < PIN_CAP) PINNED.add(id);
   });
 function savePins() {
   const ids = [...PINNED];
@@ -2744,7 +2723,7 @@ $('#pinadd').addEventListener('input', () => {
   const q = $('#pinadd').value.trim().toLowerCase();
   const out = $('#pinaddResults');
   if (!q) { out.innerHTML = ''; out.classList.remove('on'); return; }
-  const hits = D.players.filter(p => !PINNED.has(String(p[8])) &&
+  const hits = (D.players || []).filter(p => !PINNED.has(String(p[8])) &&
     p[0].toLowerCase().includes(q)).slice(0, 8);
   out.innerHTML = hits.length ? hits.map(p =>
     `<div class="pinhit" data-add="${p[8]}">${esc(p[0])} ` +
@@ -2767,8 +2746,6 @@ setPinSidebarOpen(pinsFromUrl !== null ? PINNED.size > 0
   : localStorage.getItem('usau-pinned-open') === '1');
 if (pinsFromUrl !== null && PINNED.size) {
   $('#rtype').value = 'player';
-  drawRankings();
-  showTab('rankings');
 }
 
 /* Stored delta-encoded: rebuild absolute event indices. `runs` (players only)
@@ -3004,7 +2981,7 @@ function rosterOf(rk) { return ROST[rk] || []; }
    player with MIN_GAMES behind them, so PBY and the trajectory corpus hold
    exactly the same people, and PBY is the copy already in the page. */
 function nameList(ids) {
-  return ids.map(i => PBY.has(PPID[i])
+  return ids.map(i => rated.has(PPID[i])
     ? `<span class="nmlink" data-pid="${esc(PPID[i])}">${esc(PEOPLE[i])}</span>`
     : `<span class="muted">${esc(PEOPLE[i])}</span>`).join(', ');
 }
@@ -3040,7 +3017,7 @@ function loadRosterRatings(ckey, season, ids) {
   const keys = new Set();
   for (const i of ids) {
     const pid = String(PPID[i]);
-    if (!PBY.has(pid) || Object.prototype.hasOwnProperty.call(PLAY, pid)) continue;
+    if (!rated.has(pid) || Object.prototype.hasOwnProperty.call(PLAY, pid)) continue;
     const key = playerBucket(pid);
     const st = tierState('p', key);
     if (st !== 'ok' && st !== 'fail') keys.add(key);
@@ -3061,7 +3038,7 @@ function loadRosterRatings(ckey, season, ids) {
 
 function rosterPlayerRating(pid, season, div) {
   pid = String(pid);
-  if (!PBY.has(pid)) return {elo: null, loading: false};
+  if (!rated.has(pid)) return {elo: null, loading: false};
   if (!Object.prototype.hasOwnProperty.call(PLAY, pid)) {
     const st = tierState('p', playerBucket(pid));
     return {elo: null, loading: st !== 'ok' && st !== 'fail'};
@@ -3087,7 +3064,7 @@ function ufaRosterPane(ckey, season) {
     a.name.localeCompare(b.name));
   const body = roster.map((player, i) =>
     `<tr><td class="rk">${i + 1}</td><td>` +
-    (player.pid && PBY.has(player.pid)
+    (player.pid && rated.has(player.pid)
       ? `<span class="nmlink" data-pid="${esc(player.pid)}">${esc(player.name)}</span>`
       : `<span class="muted">${esc(player.name)}</span>`) +
     `</td><td>${roleTag(ROLECODE[player.role] || 0,
@@ -3117,7 +3094,7 @@ function rosterPane(ckey, season) {
     const pid = String(PPID[i]);
     const rating = rosterPlayerRating(pid, season, div);
     return {pid, name: PEOPLE[i], ev: seen.get(i) || 0,
-            elo: rating.elo, loading: rating.loading, linked: PBY.has(pid)};
+            elo: rating.elo, loading: rating.loading, linked: rated.has(pid)};
   });
   // Strongest for THIS season first. Missing trajectories go last
   // alphabetically rather than inheriting a current rating or becoming zero.
@@ -3194,7 +3171,7 @@ let navStack = [], cur = null;
    opens on a waiting state and re-renders itself the moment it lands. Opening
    regardless, rather than swallowing the click, is what keeps a deep link
    honest while the corpus is on its way. */
-let pendingDetail = null;
+
 
 /* The bucket a panel cannot be drawn without: a player's trajectory, or a
    club's rosters. A club with no roster on record anywhere — 14 of them —
@@ -3210,9 +3187,14 @@ function detailDep(kind, key) {
 
 function openDetail(kind, key, opts) {
   opts = opts || {};
-  const dep = HREADY ? detailDep(kind, key) : null;
+  const needed = ['history'];
+  if (kind === 'p') needed.push('players');
+  if (kind === 'h') needed.push('coaches', 'staff');
+  if (kind === 'c' && key.startsWith('ufa:')) needed.push('ufa');
+  const missing = needed.filter(k => tierState('v', k) !== 'ok');
+  const dep = !missing.length ? detailDep(kind, key) : null;
   const st = dep ? tierState(dep[0], dep[1]) : 'ok';
-  if (!HREADY || st !== 'ok') {
+  if (missing.length || st !== 'ok') {
     // A player row knows its own name from the ranked table. A club key is
     // only spellable once the core has landed with the naming tables; before
     // that the key itself is all there is.
@@ -3221,8 +3203,7 @@ function openDetail(kind, key, opts) {
       : kind === 'h'
         ? ((D.coaches || []).find(row => row[1] === key) || [key])[0]
         : (HREADY ? clubLabel(TK[key] || key) : key);
-    const dead = HFAILED || st === 'fail';
-    pendingDetail = (HREADY || HFAILED) ? null : {kind, key, opts};
+    const dead = missing.some(k => tierState('v', k) === 'fail') || st === 'fail';
     $('#dbody').innerHTML = `<h2>${esc(title)}</h2>` +
       `<p class="note">` + (dead
         ? `The history behind this panel could not be loaded. Rankings, ` +
@@ -3231,7 +3212,13 @@ function openDetail(kind, key, opts) {
       `</p>`;
     cur = {kind, key};
     $('#detail').classList.add('on'); $('#scrim').classList.add('on');
-    const h0 = '#' + kind + '/' + encodeURIComponent(key);
+    if (!dead && missing.length) {
+      let remaining = missing.length;
+      for (const k of missing) faultTier('v', k, () => {
+        if (--remaining === 0 && cur?.kind === kind && cur.key === key)
+          openDetail(kind, key, opts);
+      });
+    }
     // Re-open only if the panel is still the one that asked. Clicking through
     // three names while a bucket is in flight redraws the last, not all three.
     if (!dead && dep) faultTier(dep[0], dep[1], () => {
@@ -3431,12 +3418,12 @@ $('#dbody').addEventListener('click', e => {
    [homeLocal, awayLocal, homeScore, awayScore, dateIndex]. */
 const TV = D.tourneys || {teams: [], series: [], events: [], rounds: [],
                           tiers: []};
-const EVS = TV.events, ESER = TV.series, ETM = TV.teams;
+let EVS = [], ESER = [], ETM = [];
 /* Event index -> shape, faulted one SEASON at a time through faultTier.
    Nothing in the list needs it: the champion column reads a global team index
    off the event row precisely so that 400 rendered rows pull no games. */
 const EDET = {};
-const EVBYID = new Map(EVS.map((e, i) => [String(e[0]), i]));
+const EVBYID = new Map();
 const tournamentHash = eid => '#t/' + encodeURIComponent(String(eid));
 const EDIVL = ["Club Men's", "College Men's", "College Men's D-III",
                'Club Mixed', "Club Women's",
@@ -3500,7 +3487,7 @@ function eventGeo(e) {
   const regions = COLLEGE_DIVS.has(e[3]) ? COLLEGE_REGIONS : CLUB_REGIONS;
   return [regions[state] || 'Unknown region', state];
 }
-const EVENT_GEO = new Map(EVS.map(e => [e, eventGeo(e)]));
+const EVENT_GEO = new Map();
 /* Rankings and Trends include the European divisions. Tournaments are backed
    by the USAU event corpus and therefore use the narrower eventDivs set. */
 const DIVS_PRESENT = new Set(D.divs || EDIVL.map((_, i) => i));
@@ -3515,7 +3502,7 @@ function divisionOptions(present) {
   $(sel).innerHTML = divisionOptions(DIVS_PRESENT);
 });
 $('#ediv').innerHTML = divisionOptions(EVENT_DIVS_PRESENT);
-const EYEARS = [...new Set(EVS.map(e => e[2]))].sort((a, b) => b - a);
+
 // Field strength, appended to each event row by site.py: [11] score, [12]
 // tier letter. Scored in analysis/field_strength.py against the division's
 // OWN season, so an S in club women's means what an S means in college.
@@ -3546,8 +3533,16 @@ function daterange(a, b) {
    this tab is usually asked. `selected` is explicit: relying on a browser
    auto-selecting the first option makes the default a side effect of the
    order the options happened to be inserted in. */
-$('#eyear').innerHTML = '<option value="all">All years</option>' +
+function installEvents(data) {
+  TV.keys = data.keys;
+  EVS = data.events; ETM = data.teams; ESER = data.series;
+  EVS.forEach((e, i) => EVBYID.set(String(e[0]), i));
+  const EYEARS = [...new Set(EVS.map(e => e[2]))].sort((a, b) => b - a);
+  $('#eyear').innerHTML = '<option value="all">All years</option>' +
   EYEARS.map((y, i) => `<option value="${y}"${i ? '' : ' selected'}>${y}</option>`).join('');
+
+  eventNotes();
+}
 
 /* A field-strength chip: the letter, with the score and the bar it cleared
    behind it on hover. Something the model never rated carries neither, and
@@ -3580,6 +3575,7 @@ function strBar(div, letter) {
 }
 
 function drawEvents() {
+  if (!viewReady('tournaments', '#ecount', drawEvents)) return;
   const q = $('#eq').value.trim().toLowerCase(), div = $('#ediv').value;
   const yr = $('#eyear').value, tier = $('#etier').value;
   const str = $('#estr').value, sort = $('#esort').value;
@@ -3604,6 +3600,7 @@ function drawEvents() {
       (b[11] ?? -1) - (a[11] ?? -1) ||
       (b[4] || '').localeCompare(a[4] || ''));
   } else if (sort === 'region') {
+    if (!EVENT_GEO.size) EVS.forEach(e => EVENT_GEO.set(e, eventGeo(e)));
     rows = rows.slice().sort((a, b) => {
       const ag = EVENT_GEO.get(a), bg = EVENT_GEO.get(b);
       return ag[0].localeCompare(bg[0]) || ag[1].localeCompare(bg[1]) ||
@@ -3682,8 +3679,8 @@ let curEvent = null;
 function evTeamCell(name) {
   // Clubs the model tracks open their trajectory; anyone else is plain text.
   // Matched on the model KEY, since three divisions share printed names.
-  const k = TK[name];
-  return k && H.teams[k]
+  const k = TV.keys[name];
+  return k
     ? `<span class="nmlink" data-club="${esc(k)}">${esc(name)}</span>` : esc(name);
 }
 
@@ -4131,6 +4128,11 @@ function evSeeds(det) {
   return out;
 }
 function openTournament(eid) {
+  if (tierState('v','tournaments') !== 'ok') {
+    showTab('events');
+    viewReady('tournaments', '#ecount', routeHash);
+    return;
+  }
   const i = EVBYID.get(String(eid));
   if (i === undefined) { closeTournament(); return; }
   if (curEvent !== i) {
@@ -4163,11 +4165,11 @@ $('#tvbody').addEventListener('click', ev => {
 // so the key is percent-encoded rather than concatenated raw.
 // Until the trajectory file lands nothing can be validated, so a deep link is
 // taken at face value; openDetail shows the waiting state and re-resolves it.
-const known = (kind, key) => !HREADY ? true : kind === 'p'
-  ? PBY.has(String(key))
+const known = (kind, key) => !HREADY || (kind === 'p'
+  ? rated.has(String(key))
   : kind === 'h'
-    ? !!(H.coaches || {})[key]
-    : !!H.teams[TK[key] || key] || UFA_BY_KEY.has(TK[key] || key);
+    ? !H.coaches || !!H.coaches[key]
+    : !!H.teams[TK[key] || key] || key.startsWith('ufa:'));
 function routeHash() {
   const m = /^#([hpct])\/(.+)$/.exec(location.hash || '');
   // A tournament is a VIEW, not the overlay panel: it owns the tab, and any
@@ -4183,7 +4185,7 @@ function routeHash() {
   // inside one is layered ON it and must leave it standing.
   if (!m) {
     if (cur) closeDetail(true);
-    if (curEvent !== null) closeTournament();
+    if (curEvent !== null) { closeTournament(); drawEvents(); }
     return;
   }
   let key;
@@ -4483,17 +4485,7 @@ function renderTrendSnapshot(eventPosition, state) {
 }
 
 function drawTrends() {
-  // Trends is built entirely out of the resident core. Until that lands there
-  // is nothing to plot, so say which state we are in and come back.
-  if (!HREADY) {
-    $('#tchart').innerHTML = `<p class="muted" style="font-size:13px">` + (HFAILED
-      ? `Trends needs <code>${esc(D.historyJs || 'history.js')}</code>, which ` +
-        `could not be loaded.`
-      : `Loading tournament trajectories\u2026`) + `</p>`;
-    $('#tlegend').innerHTML = ''; $('#tlhead').textContent = '';
-    $('#tcount').textContent = '';
-    return;
-  }
+  if (!viewReady('trends', '#tchart', drawTrends)) return;
   const subject = $('#tsub').value;
   const kind = subject === 'h' ? $('#tcoachmetric').value : subject;
   const mode = $('#tmode').value, div = $('#tdiv').value;
@@ -4619,6 +4611,7 @@ $('#tnote').textContent =
   `population before season-end top-25 eligibility is computed. All ${NDIV} ` +
   `divisions share one rating scale, bridged by the ${GENDER_NOTE}`;
 
+function eventNotes() {
 $('#enote').innerHTML =
   `Every event in the corpus with a completed game, plus scheduled future ` +
   `events whose games have not started: ${EVS.length.toLocaleString()} across ` +
@@ -4660,49 +4653,64 @@ $('#enote').innerHTML +=
   `rating rides on the chip. A dash is not a D: it means not one club in the ` +
   `field had a rating yet.`;
 
-/* ---------- boot ---------- */
-/* Everything above needs only the inline payload, so the page is fully usable
-   the moment this runs. The trajectory corpus is then pulled in behind it. */
-setTimeout(() => {
-  document.documentElement.classList.remove('booting');
-  drawRankings(); drawEvents(); routeHash();
-}, 0);
-
-/* Anything already on screen that was drawn without the trajectory file gets
-   redrawn now: a tournament view gains its club links, an open panel fills in,
-   and Trends becomes drawable. */
-function onHistoryReady() {
-  if (curEvent !== null) drawTournament(curEvent);
-  const p = pendingDetail;
-  pendingDetail = null;
-  if (p && cur && cur.kind === p.kind && cur.key === p.key) {
-    openDetail(p.kind, p.key, Object.assign({}, p.opts, {push: false}));
-  } else if (cur) {
-    openDetail(cur.kind, cur.key, {push: false});
-  }
-  if ($('#trends').classList.contains('on')) drawTrends();
-  if ($('#rankings').classList.contains('on')) drawRankings();
 }
 
-/* A <script> tag rather than fetch(): a classic script loads from a file://
-   page, XHR and fetch do not, and this page is meant to work from disk. */
-(function loadHistory() {
-  if (D.history) { applyHistory(D.history); installUfaHistory(); onHistoryReady(); return; }
-  if (!D.historyJs) { HFAILED = true; return; }
-  const s = document.createElement('script');
-  s.src = D.historyJs;
-  s.async = true;
-  s.onload = () => {
-    const h = window.__USAU_HISTORY__;
-    if (!h) { HFAILED = true; onHistoryReady(); return; }
-    applyHistory(h);
-    installUfaHistory();
-    delete window.__USAU_HISTORY__;   // the live bindings own it now
-    onHistoryReady();
-  };
-  s.onerror = () => { HFAILED = true; onHistoryReady(); };
-  document.head.appendChild(s);
-})();
+function installView(data, name) {
+  switch (name) {
+    case 'history': applyHistory(data); if (D.ufa) installUfaHistory(); break;
+    case 'staff': Object.assign(H, data); break;
+    case 'trends': H.trends = data.trends; HEV = data.events; break;
+    case 'tournaments': installEvents(data); break;
+    case 'players':
+      D.players = data;
+      for (const row of data) PBY.set(String(row[8]), row);
+      for (const id of PINNED) if (!PBY.has(id)) PINNED.delete(id);
+      renderPinSidebar();
+      break;
+    case 'records':
+      GCIX = new Map(data.clubs.map((key, i) => [key, i]));
+      H2H = data.games;
+      for (const [, , stamp] of H2H) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(stamp)) continue;
+        const year = stamp.slice(0, 4);
+        if (stamp > h2hReferenceDate(year)) referenceDates.set(year, stamp);
+      }
+      // A year without matches uses the latest earlier result.
+      let through = '';
+      for (const year of [...D.seasons].reverse()) {
+        through = h2hReferenceDate(String(year)) || through;
+        referenceDates.set(String(year), through);
+      }
+      referenceDates.set('all', through);
+      break;
+    case 'ufa': D.ufa = data; installUfaHistory(); break;
+    default: D[name] = data;
+  }
+}
+
+// Re-read the active controls when a file arrives. Ignore duplicate requests
+// from keystrokes during the same download.
+const waitingViews = new Map();
+function viewReady(name, target, resume) {
+  const state = tierState('v', name);
+  if (state === 'ok') return true;
+  if (state === 'fail') {
+    $(target).textContent = 'Could not load ' + name + '. Reload to retry.';
+    return false;
+  }
+  $(target).textContent = 'Loading ' + name + '…';
+  if (!waitingViews.has(name)) waitingViews.set(name, new Set());
+  const callbacks = waitingViews.get(name);
+  if (!callbacks.has(resume)) {
+    callbacks.add(resume);
+    faultTier('v', name, () => { callbacks.delete(resume); resume(); });
+  }
+  return false;
+}
+
+document.documentElement.classList.remove('booting');
+drawRankings();
+routeHash();
 </script>
 </html>
 """

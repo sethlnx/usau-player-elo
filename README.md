@@ -835,69 +835,28 @@ their provisional window, so teammates do not move together: Tyler Monroe took
 the Δ on the row; recovering his per-game share would mean re-deriving the
 engine in JavaScript, which is exactly what this page refuses to do.
 
-**What loads when.** `fetch()` on a `file://` page is blocked by CORS; a
-classic `<script>` from the same directory is not. That one asymmetry decides
-the whole layout, because the page has to keep working off a thumb drive. So
-every split below is a script tag, and what decides the tier is not size but
-WHEN the thing is needed:
+### Page loading
 
-| tier | file | gzipped | when |
-|---|---|---|---|
-| page | `docs/index.html` | 1.32 MB | blocks first paint |
-| core | `docs/history.js` | 0.48 MB | background, right after paint |
-| tournament shapes | `docs/t/<season>.js` | 12–65 KB × 10 | an event is opened |
-| trajectories | `docs/p/<pid % 32>.js` | 75–80 KB × 32 | a player panel is opened |
-| rosters | `docs/r/<bucket>.js` | 59–82 KB × 32 | a club panel is opened |
-| games | `docs/g/<season>.js` | 19–106 KB × 10 | an event row is expanded |
+The team table opens with one request for `docs/index.html`, about 200 KB
+gzipped in December 2026. The browser renders 100 rows at a time. Search
+and rank calculations still use every matching team, player or coach.
+**Show more** adds another batch without rebuilding the existing rows.
 
-A cold visit that reads the rankings and leaves costs **1.8 MB gzipped**. It
-used to cost 6.9 MB, because the whole 16 MB / 5.0 MB-gzipped trajectory
-corpus — every rating, every roster, all 58,007 scored games — came down on
-every visit whether or not anything was ever clicked. Nothing was wrong with
-the corpus; what was wrong is that two features held it hostage, and both are
-precomputed in `analysis/history_split.py` now:
+| Action | Files loaded on demand |
+|---|---|
+| Open Players, Coaches or UFA | `players.js`, `coaches.js` or `ufa.js` |
+| Select a head-to-head opponent or matrix | `records.js` |
+| Browse tournaments or open one | `tournaments.js`, then `t/<season>.js` for brackets |
+| Open Trends | `trends.js` |
+| View a past year or a detail panel | `history.js`, plus `staff.js` for coach histories |
+| View player trajectories, rosters or games | Buckets under `p/`, `r/` or `g/` |
+| Turn on box scores | `box_scores.js` |
 
-- **Trends** walked all 39,325 trajectories to find population medians and the
-  season-end top-25 eligibility cut. Both are statistics over the whole
-  population, so no lazy subset can compute them. The resident answers now
-  retain every tournament/rating-event change for eligible lines, plus an
-  ordinal event axis and one participant median per event.
-- **The expandable-row test.** A panel's event table marks a row clickable
-  only where the model scored games, which asked `games[evIdx]` per row and so
-  wanted every season a subject ever played. `gameSides` answers it from the
-  core: one sorted club-index list per event, 50 KB gzipped.
-
-With those gone the panel needs exactly one bucket, and which bucket is
-decidable without loading anything. Players key on `pid % 32`, which the page
-reproduces directly. Clubs cannot — there is no string hash the emitter and
-the page get to agree on for free — so a club's bucket rides on its
-`rostByClub` entry, which the panel already looks up to know which seasons it
-has rosters for. Rosters bucket by CLUB rather than by season so that opening
-one club costs one fault for all ten of its season tabs.
-
-Names inside a roster bucket are local to it: the page appends each bucket's
-pool to the growing global one and rebases the indices as it merges, so a name
-in two buckets is simply stored twice. Across 32 buckets that costs 22%, which
-is cheaper than any scheme for sharing them. Roster members are still keyed on
-`(name, player_id)` pairs, never on name alone, for the reason in the data
-notes below: display names are not unique. Games stay grouped by event and
-stored once each rather than once per side — the difference between 1.5 MB
-and 3.
-
-Bucket granularity is chosen against request overhead, not against total
-bytes. Chunking costs 26% overall, because each file gzips in its own window;
-what it buys is that nobody downloads a bucket they never open. Per-event
-tournament files would have been 3,810 of them at ~170 bytes gzipped, where
-the request costs more than the body and every rebuild churns the whole
-directory. Ten seasons and 32 hash buckets put the worst single fault at
-106 KB.
-
-What deliberately stays inline is the index every view reads: `tourneys.events`
-at 88 KB gzipped drives the tournament list, its filters, its search and its
-champion column. That last one is why an event row carries its champion as a
-GLOBAL team index — resolving it through the event's own field, as it did
-first, made 400 rendered rows fault in 400 events' games to print 400 names,
-and there was no on-demand split to be had while that was true.
+The browser loads each view once per page session. Classic scripts also
+work when opening a local copy of the entire `docs/` directory. Each
+view URL includes a hash of its contents. The indexed season and roster
+files use a shared build fingerprint. Head-to-head records stay sorted by
+team pair and date so a lookup can use binary search.
 
 ## Layout
 

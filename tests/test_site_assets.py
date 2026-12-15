@@ -8,10 +8,35 @@ from analysis.backtest import DB_PATH
 from analysis.site import (_played_event_ids, bucket_urls, college_finals, load_csv,
                            load_player_box_score_payload,
                            load_player_metric_payload, load_ufa_payload,
-                           sidecar_version, ufa_game_ratings)
+                           sidecar_version, ufa_game_ratings, write_views)
 
 
 class SiteAssetContractTests(unittest.TestCase):
+    def test_team_page_defers_unrelated_views(self):
+        payload = {"players": [["A"] + [0]*7 + ["-42"]], "coaches": [], "ufa": {},
+                   "clubs": {"completed": [["team"]]},
+                   "tourneys": {"teams": ["Team"], "events": [], "series": []}}
+        core = {"events": [["2025-01-01", "Cup", 2025, 1]], "gameClubs": ["team"],
+                "teamKey": {"Team": "team"}, "teams": {"team": []},
+                "headToHead": [], "trends": {}, "coaches": {}, "coachNames": {}}
+        with tempfile.TemporaryDirectory() as tmp:
+            write_views(Path(tmp), payload, core)
+            self.assertEqual(payload["seasons"], [2025])
+            self.assertEqual(payload["clubs"]["completed"], [["team"]])
+            self.assertFalse({"players", "coaches", "ufa"} & payload.keys())
+            self.assertNotIn("events", payload["tourneys"])
+            views = {}
+            for name, url in payload["viewJs"].items():
+                filename, version = url.split("?v=")
+                script = (Path(tmp) / filename).read_text()
+                self.assertEqual(len(version), 12)
+                views[name] = json.loads(json.loads(script.split("=JSON.parse(")[1][:-3]))
+            self.assertEqual(views["history"]["rated"], [-42])
+            self.assertFalse({"trends", "headToHead", "coaches"} & views["history"].keys())
+            self.assertEqual(views["tournaments"]["keys"]["Team"], "team")
+            self.assertEqual(views["records"]["clubs"], ["team"])
+            self.assertEqual(views["trends"]["events"], core["events"])
+
     def test_college_finals_match_champion_and_skip_unplayed_games(self):
         events = [[i, "A & B", 2026, div, "", day, "", 4, 0, 0, 1]
                   for i, div, day in [(7, 1, "2026-10-01"), (8, 5, "2026-11-01"),
