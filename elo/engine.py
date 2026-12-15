@@ -1,22 +1,15 @@
 """Player-level Elo engine.
 
 Team rating = softmax-weighted mean of rostered players' Elos (weight rises
-with rating: better players are assumed to see more playing time). The game
-delta D is applied to every rostered player EQUALLY — weighting affects only
-how team strength is computed, never how credit is distributed. Since the
-weights are normalized, a uniform bump of D moves the weighted mean by
-exactly D.
+with rating: better players are assumed to see more playing time). Game updates
+account for experience, observed involvement and changes in teammates.
 
 Provisional players (first `provisional_games` games) take an amplified
 version of the same delta so newcomers converge faster.
 
-Debut initialization is BASE-RATED: a first-time player starts at their
-division's base — college lower than club. Because college and club teams
-never play each other, that division gap cannot emerge from results; the base
-is where the "college is a lower level" prior is injected. The provisional
-multiplier then converges newcomers quickly. (The earlier context-based init —
-teammate mean minus `rookie_discount` — remains available via
-`EloConfig.context_init` for comparison.)
+The published model blends the division base with evidence from veteran
+teammates. A change in supporting cast can increase a player's learning
+rate when there is little independent evidence about their skill.
 """
 
 import math
@@ -35,7 +28,7 @@ class EloConfig:
     })
     k_scale: dict = field(default_factory=dict)  # per-division K multiplier
     context_init: bool = False         # True: debut at teammate mean - discount
-    rookie_discount: float = 50.0      # only used when context_init is True
+    rookie_discount: float = 50.0
     k: float = 40.0                    # team-level K per game
     scale: float = 400.0               # logistic scale (fallback)
     # NOT a home field: ultimate is played at neutral tournament sites. This is
@@ -171,6 +164,8 @@ class EloConfig:
     # overshot by up to 1.4x on a concentrated roster) cost 0.024 and was
     # rejected for the wrong reason; this is the right one.
     roster_shrink: float = 0.0
+    veteran_prior: bool = False
+    lineup_uncertainty: bool = False
 
 
 @dataclass
@@ -188,20 +183,42 @@ class PlayerElo:
         self.cfg = config or EloConfig()
         self.players: dict = {}
         self.momentum: dict = {}
+        self.previous_lineup: dict = {}
+        self.lineup_changes: dict = {}
 
     def _state(self, pid) -> PlayerState:
         if pid not in self.players:
             self.players[pid] = PlayerState(self.cfg.base_rating)
         return self.players[pid]
 
+    def _initialize_rookies(self, roster, division):
+        base = self.cfg.division_bases.get(division, self.cfg.base_rating)
+        # Eight neutral observations prevent one high-rated teammate from
+        # setting the prior. Count a veteran fully after twenty games.
+        mass, total = 8., 0.
+        for pid in roster:
+            st = self.players.get(pid)
+            if st and st.games:
+                w = min(1., st.games / 20)
+                total += w * (st.rating - self.cfg.rookie_discount - base)
+                mass += w
+        for pid in roster:
+            if pid not in self.players:
+                self.players[pid] = PlayerState(base + total / mass, division=division)
+
     def _materialize(self, roster: list, division: str):
         """Create ratings for a game's debut players.
 
-        Debuts start at the division base. With cfg.context_init they instead
+        With veteran_prior, use a discounted, partially pooled teammate mean.
+        Otherwise debuts start at the division base. With cfg.context_init they
         start at the mean of already-rated teammates minus the rookie discount
         (falling back to the division base). Must run for both rosters BEFORE
         any team_rating call for the game.
         """
+        if self.cfg.veteran_prior:
+            if any(p not in self.players for p in roster):
+                self._initialize_rookies(roster, division)
+            return
         start = self.cfg.division_bases.get(division, self.cfg.base_rating)
         if self.cfg.context_init:
             rated = [self.players[p].rating for p in roster if p in self.players]
@@ -394,6 +411,20 @@ class PlayerElo:
         return [w * n / total for w in weights]
 
     def _apply(self, roster: list, delta: float, division: str):
+        if self.cfg.lineup_uncertainty and len(roster) > 1:
+            lineup = frozenset(roster)
+            for pid in roster:
+                old = self.previous_lineup.get(pid)
+                if old != lineup:
+                    self.previous_lineup[pid] = lineup
+                    if old and len(lineup) > 1:
+                        novelty = 1 - (len(old & lineup) - 1) / (len(lineup) - 1)
+                        st = self.players[pid]
+                        # Repeated appearances with one lineup tell us less
+                        # about individual skill when the supporting cast changes.
+                        boost = novelty / (1 + self.lineup_changes.get(pid, 0.) + st.inv_events)
+                        st.rating += delta * boost * min(1., st.games / 10)
+                        self.lineup_changes[pid] = self.lineup_changes.get(pid, 0.) + novelty
         if self.cfg.involvement_credit and len(roster) > 1:
             usages = [self._usage(self._state(p)) for p in roster]
             mean_u = sum(usages) / len(usages)

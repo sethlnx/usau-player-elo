@@ -92,7 +92,8 @@ from elo.engine import EloConfig
 # this config 2 of a 12-player probe are still not, down from 5. A sigma
 # taking identifiability as an argument remains the honest end state.
 def rating_sigma(games: int) -> float:
-    return math.sqrt(470.0 ** 2 / max(games, 1) + 49.0 ** 2)
+    # Veteran prior + lineup updates, alternating-game split, 30–499 games.
+    return math.sqrt(461.0 ** 2 / max(games, 1) + 37.0 ** 2)
 
 
 Z90 = 1.645  # two-sided 90% interval
@@ -122,7 +123,7 @@ def last_appearance(con):
 
 
 def latest_rosters(con, season: int, basis: str = "completed",
-                   division: str = "club-men"):
+                   division: str = "club-men", maps=None):
     """club key -> player_ids from one event roster, chosen by `basis`.
 
     Division-scoped: one call rates one division. Teams from two divisions
@@ -167,7 +168,7 @@ def latest_rosters(con, season: int, basis: str = "completed",
     """, (season, division)).fetchall()
     # Last row wins: ASC keeps the latest completed event, DESC the soonest
     # upcoming one.
-    rosters, clubs = load_maps(con)
+    rosters, clubs = load_maps(con) if maps is None else maps
     latest_etid, source, display = {}, {}, {}
     for club, sd, etid, evname in rows:
         key = clubs.get(etid)
@@ -580,6 +581,7 @@ def latest_rosters(con, season: int, basis: str = "completed",
 # 0.46446 -> 0.46425. The point is deliberately not interpreted as "youth
 # matters more"; YCC results need a 25% faster update to predict later games.
 PUBLISHED = dict(tau=500.0, involvement_credit=True,
+                 veteran_prior=True, lineup_uncertainty=True,
                  involvement_shrink=1.0, stat_transfer_beta=12.0,
                  stat_transfer_clamp=90.0,
                  ufa_completion_usage_weight=0.0,
@@ -854,7 +856,7 @@ TEAM_DIVISIONS.extend(["pul", "wul"])
 FULL_SQUAD_FRACTION = 0.8
 
 def roster_rating(model, roster: list, division: str) -> float:
-    """Rate a roster after materializing debutants at its division base."""
+    """Rate a roster using the same debut prior as game predictions."""
     return model.pregame_ratings(roster, [], division)[0]
 
 
@@ -865,11 +867,14 @@ def published_rosters(
     division: str,
     basis: str,
     european: EuropeanInputs | None = None,
+    maps=None,
 ):
+    # The full replay has already loaded all event rosters. Standalone
+    # callers can still omit the maps and load directly from SQLite.
     primary = (
-        best_rosters(con, season, model, division)
+        best_rosters(con, season, model, division, maps)
         if basis == "best"
-        else latest_rosters(con, season, basis, division)
+        else latest_rosters(con, season, basis, division, maps)
     )
     rosters, source, display = (dict(part) for part in primary)
     if european is not None and basis != "upcoming":
@@ -881,7 +886,7 @@ def published_rosters(
     return rosters, source, display
 
 
-def best_rosters(con, season: int, model, division: str = "club-men"):
+def best_rosters(con, season: int, model, division: str = "club-men", maps=None):
     """club key -> player_ids: the club's highest-rated FULL squad.
 
     "Best version" in the sense of the strongest lineup a club has actually
@@ -898,7 +903,7 @@ def best_rosters(con, season: int, model, division: str = "club-men"):
         WHERE ev.season = ? AND COALESCE(ev.division, 'club-men') = ?
         ORDER BY ev.start_date
     """, (season, division)).fetchall()
-    rosters, clubs = load_maps(con)
+    rosters, clubs = load_maps(con) if maps is None else maps
     cand, display = {}, {}
     for club, evname, sd, etid in rows:
         pids, key = rosters.get(etid), clubs.get(etid)
@@ -1085,7 +1090,7 @@ def write_history(
     best_ref = {}
     for division in TEAM_DIVISIONS:
         best, bsrc, _display = published_rosters(
-            con, season, model, division, "best", european
+            con, season, model, division, "best", european, maps=(rosters, clubs)
         )
         for key, pids in best.items():
             if key not in teams:
@@ -1576,7 +1581,7 @@ def main(cfg: EloConfig | None = None, replay_fn=replay,
             # player bridges are what make that comparison possible.
             for division in TEAM_DIVISIONS:
                 by_club, source, display = published_rosters(
-                    con, season, model, division, basis, european
+                    con, season, model, division, basis, european, maps=(rosters, clubs)
                 )
                 rated = [
                     (roster_rating(model, pids, division), key, len(pids))

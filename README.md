@@ -6,10 +6,46 @@
 Every player carries a personal Elo across seasons and, where the identity
 bridge is unambiguous, across USAU, European, and official WFDF world
 competition. A team's rating at an event is the softmax-weighted mean of its
-event roster's player Elos
-(better players weigh more, assuming more playing time). Game deltas are
-applied to every rostered player equally. New seasons need no reset — a team's
-opening rating falls out of whoever is on its roster.
+players' ratings on the event roster. Higher ratings get more weight.
+Game updates depend on experience, observed involvement, and lineup changes.
+
+## Player model evaluation
+
+The published model uses two changes. When a player debuts, each teammate
+with prior games contributes their Elo minus 50, weighted by games played
+up to a maximum weight of one at 20 games. Eight observations at the
+division base stabilize the estimate. Debutants on the same roster enter
+together and cannot influence each other's starting ratings.
+
+After a game with new teammates, a player gets a larger update in proportion
+to the share of unfamiliar teammates compared with their last lineup.
+The extra update ramps up over the first ten games. It diminishes with
+previous lineup changes and individual stat reports. This is a proxy for
+how much evidence separates a player's contribution from their teammates'.
+
+Run `python -m analysis.player_experiments` to reproduce the
+[nine comparisons](data/player_experiments.json). The baseline disables
+both changes. Each replay uses the same games and identities. The player
+model sees the listed roster and all previous game updates. The team
+forecast uses past rosters and freezes inputs before the event or pro
+game day. Each comparison refits the team model through 2023 for 2024
+validation and through 2024 for the 2025–26 comparison.
+
+| Predictions over 38,215 decisive games in 2025–26 | Accuracy | Log loss |
+| --- | ---: | ---: |
+| Game day, baseline | 77.23% | 0.46672 |
+| Game day, published | 77.39% | 0.46314 |
+| Before event, baseline | 71.87% | 0.52386 |
+| Before event, published | 72.00% | 0.52312 |
+
+We prioritized pre-event validation log loss. A regularized player correction
+based on score margins improved game-day predictions further but gave up
+most of the pre-event improvement. The report also measures transfers
+(first games with a different club after ten games in that division),
+division debuts, Brier score, and calibration error. Approximate paired
+95% intervals cluster games by event or pro game day. They omit uncertainty
+from model selection and repeated teams across events. These seasons have
+been examined during development, so future seasons will provide a fresh test.
 
 Full plan: `USAU_by_player_elo.md`.
 
@@ -49,10 +85,10 @@ even when the source groups a season under one event ID.
 
 The [backtest](data/team_strength_metrics.json) uses the same training
 and evaluation years as the college model. Across 15,396 games in 2025–26
-with prior rosters on both sides, accuracy reached 76.35% and log loss
-was 0.4763. Latest-roster Elo reached 75.97% and 0.5004. Best-roster Elo
-reached 75.93% and 0.4984. Including cold starts, the new model scored
-69.62% and 0.5456 over 24,151 games. Results vary by division. European
+with prior rosters on both sides, accuracy reached 76.45% and log loss
+was 0.4750. Latest-roster Elo reached 76.00% and 0.4967. Best-roster Elo
+reached 75.92% and 0.4946. Including cold starts, the new model scored
+69.72% and 0.5452 over 24,151 games. Results vary by division. European
 open, for example, had worse log loss than latest-roster Elo.
 
 ### Men's and women's college backtest
@@ -68,14 +104,14 @@ both sides. All baselines receive their own fitted probability scale.
 
 | Predictor | Accuracy | Log loss | Brier score |
 | --- | ---: | ---: | ---: |
-| Latest roster | 74.73% | 0.5092 | 0.1694 |
-| Best full roster | 74.64% | 0.5091 | 0.1693 |
-| Weighted rosters | 75.26% | 0.5028 | 0.1668 |
+| Latest roster | 75.23% | 0.5022 | 0.1666 |
+| Best full roster | 75.13% | 0.5023 | 0.1665 |
+| Weighted rosters | 75.50% | 0.4973 | 0.1647 |
 | Team Elo | 73.99% | 0.5154 | 0.1729 |
-| Current strength | 76.19% | 0.4800 | 0.1588 |
+| Current strength | 76.41% | 0.4786 | 0.1582 |
 
 The new model improved log loss in all four divisions. On 578 fall games
-alone, log loss was 0.6569 versus 0.6575 for latest and 0.6556 for best.
+alone, log loss was 0.6565 versus 0.6523 for latest and 0.6520 for best.
 Fall probabilities were overconfident. Treat them cautiously. The holdout
 applies to this new model. The underlying player ratings and resolved
 identities come from the existing project, which has used historical data
@@ -902,8 +938,7 @@ only fails to disprove them, so same-named players in different regions who
 never coincide do merge wrongly — `block` is the correction. The same pass
 writes `players.gender` / `players.gender_source`; see Gender-matching above.
 - `elo/` — the rating engine (`EloConfig` holds every knob). Debut players
-  enter at their division's base rating (not teammate mean; the old
-  context-init survives behind `EloConfig.context_init`), converging via an
+  use the veteran prior described above and converge via an
   aggressive provisional multiplier. Offseason regression targets the
   division base of each player's last division.
   CAUTION: `team_rating` reaches unknown players through `_state`, which
@@ -1129,20 +1164,19 @@ writes `players.gender` / `players.gender_source`; see Gender-matching above.
   the knob imports USAU's judgement into a results-only model and makes every
   prediction depend on schedule listing order.
 - `lo90`/`hi90` bound CURRENT SKILL, not future movement, and they finally DO
-  converge with games: `rating_sigma` is `sqrt(470^2/n + 49^2)`, ±163 at 30
-  games narrowing to ±92 at 300. Split-half reads 88.3 / 77.2 / 63.6 / 48.5 at
-  mean n = 38 / 71 / 139 / 241. Every previous configuration in this project
-  was FLAT — nothing pulled a rating toward anything, since hyperbolic never
-  decays to 1 and `offseason_regression` is 0. `roster_shrink` supplies that
-  anchor continuously, so more games now genuinely pin a player down.
-  Re-fit whenever the update dynamics change — it is a property of the replay,
-  not of the sport. It is also ONE number for a population where the
+  narrow with experience. The current `rating_sigma` is
+  `sqrt(461^2/n + 37^2)`, about ±151 at 30 games and ±75 at 300 for a 90%
+  interval. The alternating-game split gave standard deviations of half the
+  rating difference of 82.3, 70.4, 56.0, 46.5 and 41.4 for players with
+  30–49, 50–99, 100–179, 180–299 and 300–499 total games, respectively.
+  Reproduce this stability estimate with
+  `python -m analysis.player_experiments --split-half`. Individual
   uncertainty is plainly not uniform: bucketed by how much softmax weight a
   player carries, split-half sd/2 runs 161 for the lowest-influence tenth
   against 101 for the highest.
 - **Within-roster credit is the model's hardest problem, and `roster_shrink`
-  is the answer to it.** The game delta is applied to every rostered player
-  EQUALLY, so nothing in the update distinguishes teammates: any spread that
+  is the answer to it.** In the original model, every rostered player received the same game delta.
+  That made it difficult to distinguish teammates because any spread that
   satisfies the team's weighted mean is equally consistent with every result.
   The spread came from provisional history and stat transfers instead, and it
   ran away. Before the fix: 219 of the top 1,000 ratings were anti-predictive

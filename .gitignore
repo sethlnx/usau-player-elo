@@ -63,3 +63,6 @@ data/*
 !data/team_strength.csv
 !data/team_strength_metrics.json
 !data/college_metrics.json
+
+# Player model comparison on the frozen evaluation windows
+!data/player_experiments.json

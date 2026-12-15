@@ -448,7 +448,8 @@ def load_maps(con):
 
 
 def replay(model_kind: str, games, rosters, clubs, cfg: EloConfig,
-           stat_events=None, on_game=None, on_stats=None, before_day=None):
+           stat_events=None, on_game=None, on_stats=None, before_day=None,
+           player_factory=PlayerElo):
     """Returns records of (season, expected, outcome) and the final model.
 
     stat_events (from load_stat_events) are ingested strictly walk-forward:
@@ -470,7 +471,7 @@ def replay(model_kind: str, games, rosters, clubs, cfg: EloConfig,
     (e.g. a UFA season).
     """
     if model_kind == "player":
-        model = PlayerElo(cfg)
+        model = player_factory(cfg)
     else:
         model = TeamElo(cfg)
     stats = stat_events if (stat_events and model_kind == "player") else []

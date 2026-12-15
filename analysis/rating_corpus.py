@@ -14,7 +14,7 @@ from elo.engine import EloConfig
 from womens_pro.ratings import load_womens_pro_inputs
 
 
-def load_corpus(cfg: EloConfig | None = None):
+def load_corpus(cfg: EloConfig | None = None, *, include_events=False):
     if cfg is None:
         from analysis.rankings import PUBLISHED
         cfg = EloConfig(**PUBLISHED)
@@ -35,6 +35,7 @@ def load_corpus(cfg: EloConfig | None = None):
         rosters.update(ufa_rosters)
         clubs.update(external.clubs)
         clubs.update(ufa_clubs)
-        return games, rosters, clubs, load_stat_events(con)
+        result = games, rosters, clubs, load_stat_events(con)
+        return (*result, external) if include_events else result
     finally:
         con.close()

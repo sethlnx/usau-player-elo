@@ -1,0 +1,2360 @@
+{
+  "baseline": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4574537,
+        "accuracy": 0.7762788,
+        "brier": 0.1506783,
+        "calibration_error": 0.0083879,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4667176,
+        "accuracy": 0.7723015,
+        "brier": 0.153744,
+        "calibration_error": 0.0087109,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4664665,
+        "accuracy": 0.7724201,
+        "brier": 0.1538755,
+        "calibration_error": 0.0068455,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4445516,
+        "accuracy": 0.7849086,
+        "brier": 0.1458354,
+        "calibration_error": 0.0192006,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.411039,
+        "accuracy": 0.8126793,
+        "brier": 0.1317251,
+        "calibration_error": 0.0121927,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4670037,
+        "accuracy": 0.7790808,
+        "brier": 0.152223,
+        "calibration_error": 0.0151523,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4577854,
+        "accuracy": 0.7799346,
+        "brier": 0.1506407,
+        "calibration_error": 0.0179911,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4669682,
+        "accuracy": 0.772183,
+        "brier": 0.1536128,
+        "calibration_error": 0.01079,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5222902,
+        "accuracy": 0.721098,
+        "brier": 0.1759462,
+        "calibration_error": 0.0077834,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5238608,
+        "accuracy": 0.718723,
+        "brier": 0.1765155,
+        "calibration_error": 0.0092012,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.527541,
+        "accuracy": 0.7154269,
+        "brier": 0.177955,
+        "calibration_error": 0.009339,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4865081,
+        "accuracy": 0.7573237,
+        "brier": 0.1612724,
+        "calibration_error": 0.0115169,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4800071,
+        "accuracy": 0.7618592,
+        "brier": 0.1587536,
+        "calibration_error": 0.0151583,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5201873,
+        "accuracy": 0.7220131,
+        "brier": 0.1750786,
+        "calibration_error": 0.0106598,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4762715,
+        "accuracy": 0.76351,
+        "brier": 0.1572592,
+        "calibration_error": 0.0269183,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5049266,
+        "accuracy": 0.7388055,
+        "brier": 0.1678434,
+        "calibration_error": 0.0144281,
+        "loss_delta_95": [
+          0.0,
+          0.0
+        ],
+        "accuracy_delta_95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "rookie": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4537899,
+        "accuracy": 0.7782774,
+        "brier": 0.1494376,
+        "calibration_error": 0.0009746,
+        "loss_delta_95": [
+          -0.005288,
+          -0.0020396
+        ],
+        "accuracy_delta_95": [
+          -0.0003622,
+          0.0043594
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4634196,
+        "accuracy": 0.7735052,
+        "brier": 0.1526465,
+        "calibration_error": 0.0025835,
+        "loss_delta_95": [
+          -0.0042341,
+          -0.0023617
+        ],
+        "accuracy_delta_95": [
+          -0.0002005,
+          0.0026079
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4629229,
+        "accuracy": 0.7741488,
+        "brier": 0.1527577,
+        "calibration_error": 0.0060104,
+        "loss_delta_95": [
+          -0.0048443,
+          -0.0022428
+        ],
+        "accuracy_delta_95": [
+          -0.0003143,
+          0.0037716
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4406604,
+        "accuracy": 0.7866753,
+        "brier": 0.1446435,
+        "calibration_error": 0.0136332,
+        "loss_delta_95": [
+          -0.0049453,
+          -0.0028371
+        ],
+        "accuracy_delta_95": [
+          -0.000182,
+          0.0037154
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4070511,
+        "accuracy": 0.8144005,
+        "brier": 0.1301963,
+        "calibration_error": 0.0089837,
+        "loss_delta_95": [
+          -0.0081666,
+          0.0001908
+        ],
+        "accuracy_delta_95": [
+          -0.0033628,
+          0.0068051
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4654326,
+        "accuracy": 0.7797147,
+        "brier": 0.1517106,
+        "calibration_error": 0.0278957,
+        "loss_delta_95": [
+          -0.0068762,
+          0.003734
+        ],
+        "accuracy_delta_95": [
+          -0.0053846,
+          0.0066524
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4527699,
+        "accuracy": 0.7810011,
+        "brier": 0.1488037,
+        "calibration_error": 0.0084551,
+        "loss_delta_95": [
+          -0.006622,
+          -0.0034091
+        ],
+        "accuracy_delta_95": [
+          -0.0015855,
+          0.0037186
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4639154,
+        "accuracy": 0.7728627,
+        "brier": 0.1525355,
+        "calibration_error": 0.0071599,
+        "loss_delta_95": [
+          -0.0043993,
+          -0.0017062
+        ],
+        "accuracy_delta_95": [
+          -0.00125,
+          0.0026094
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5212324,
+        "accuracy": 0.7225345,
+        "brier": 0.1755375,
+        "calibration_error": 0.0069176,
+        "loss_delta_95": [
+          -0.0016306,
+          -0.000485
+        ],
+        "accuracy_delta_95": [
+          -0.000172,
+          0.0030451
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5231382,
+        "accuracy": 0.7199791,
+        "brier": 0.1762312,
+        "calibration_error": 0.0091484,
+        "loss_delta_95": [
+          -0.0010473,
+          -0.000398
+        ],
+        "accuracy_delta_95": [
+          0.000329,
+          0.0021831
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5266021,
+        "accuracy": 0.7180461,
+        "brier": 0.1776131,
+        "calibration_error": 0.0088512,
+        "loss_delta_95": [
+          -0.0013695,
+          -0.0005084
+        ],
+        "accuracy_delta_95": [
+          0.001298,
+          0.0039403
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4852974,
+        "accuracy": 0.7594568,
+        "brier": 0.1607695,
+        "calibration_error": 0.0125796,
+        "loss_delta_95": [
+          -0.0017089,
+          -0.0007123
+        ],
+        "accuracy_delta_95": [
+          0.0004667,
+          0.0037995
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4786686,
+        "accuracy": 0.7645069,
+        "brier": 0.1582027,
+        "calibration_error": 0.017276,
+        "loss_delta_95": [
+          -0.0018291,
+          -0.000848
+        ],
+        "accuracy_delta_95": [
+          0.0009918,
+          0.0043035
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5196806,
+        "accuracy": 0.7219085,
+        "brier": 0.1748519,
+        "calibration_error": 0.010314,
+        "loss_delta_95": [
+          -0.0009903,
+          -2.3e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0013926,
+          0.0011834
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4750545,
+        "accuracy": 0.7642894,
+        "brier": 0.1568436,
+        "calibration_error": 0.0272715,
+        "loss_delta_95": [
+          -0.0016815,
+          -0.0007524
+        ],
+        "accuracy_delta_95": [
+          -0.0006253,
+          0.0021841
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5047917,
+        "accuracy": 0.7396208,
+        "brier": 0.1678373,
+        "calibration_error": 0.0141466,
+        "loss_delta_95": [
+          -0.0007512,
+          0.0004814
+        ],
+        "accuracy_delta_95": [
+          -0.0005834,
+          0.0022141
+        ]
+      }
+    }
+  },
+  "uncertainty": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4570363,
+        "accuracy": 0.7764662,
+        "brier": 0.1505237,
+        "calibration_error": 0.0079736,
+        "loss_delta_95": [
+          -0.0005446,
+          -0.0002902
+        ],
+        "accuracy_delta_95": [
+          -0.0005364,
+          0.0009112
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4664046,
+        "accuracy": 0.7726416,
+        "brier": 0.1536436,
+        "calibration_error": 0.0085153,
+        "loss_delta_95": [
+          -0.0004054,
+          -0.0002206
+        ],
+        "accuracy_delta_95": [
+          -0.0001253,
+          0.0008056
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.466187,
+        "accuracy": 0.7728392,
+        "brier": 0.1537845,
+        "calibration_error": 0.0066944,
+        "loss_delta_95": [
+          -0.0004038,
+          -0.0001552
+        ],
+        "accuracy_delta_95": [
+          -0.0003033,
+          0.0011414
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4442946,
+        "accuracy": 0.7855881,
+        "brier": 0.145748,
+        "calibration_error": 0.0194269,
+        "loss_delta_95": [
+          -0.0003604,
+          -0.0001537
+        ],
+        "accuracy_delta_95": [
+          6e-06,
+          0.001353
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4108876,
+        "accuracy": 0.813253,
+        "brier": 0.1316676,
+        "calibration_error": 0.012184,
+        "loss_delta_95": [
+          -0.0003765,
+          7.37e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0010156,
+          0.002163
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4670106,
+        "accuracy": 0.7784469,
+        "brier": 0.1522193,
+        "calibration_error": 0.0164876,
+        "loss_delta_95": [
+          -0.0002532,
+          0.0002671
+        ],
+        "accuracy_delta_95": [
+          -0.0021552,
+          0.0008873
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4575483,
+        "accuracy": 0.7802901,
+        "brier": 0.1505646,
+        "calibration_error": 0.017736,
+        "loss_delta_95": [
+          -0.000361,
+          -0.0001133
+        ],
+        "accuracy_delta_95": [
+          -0.0005756,
+          0.0012866
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4666218,
+        "accuracy": 0.7724444,
+        "brier": 0.1535028,
+        "calibration_error": 0.0105153,
+        "loss_delta_95": [
+          -0.0004833,
+          -0.0002095
+        ],
+        "accuracy_delta_95": [
+          -0.0003256,
+          0.0008485
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5222495,
+        "accuracy": 0.7212854,
+        "brier": 0.1759315,
+        "calibration_error": 0.0073381,
+        "loss_delta_95": [
+          -7.54e-05,
+          -6e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0002856,
+          0.0006603
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5238464,
+        "accuracy": 0.7188015,
+        "brier": 0.1765101,
+        "calibration_error": 0.0087642,
+        "loss_delta_95": [
+          -3.34e-05,
+          4.7e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0001879,
+          0.0003449
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.527514,
+        "accuracy": 0.7154269,
+        "brier": 0.1779447,
+        "calibration_error": 0.0092464,
+        "loss_delta_95": [
+          -5.52e-05,
+          1.2e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0004107,
+          0.0004107
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4864818,
+        "accuracy": 0.7571815,
+        "brier": 0.1612613,
+        "calibration_error": 0.0112522,
+        "loss_delta_95": [
+          -5.79e-05,
+          5.4e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0006634,
+          0.000379
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4799812,
+        "accuracy": 0.7617121,
+        "brier": 0.158743,
+        "calibration_error": 0.0149426,
+        "loss_delta_95": [
+          -5.83e-05,
+          6.4e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0006861,
+          0.000392
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5201856,
+        "accuracy": 0.7221699,
+        "brier": 0.1750782,
+        "calibration_error": 0.0115878,
+        "loss_delta_95": [
+          -2.74e-05,
+          2.39e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0001821,
+          0.0004959
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.476256,
+        "accuracy": 0.7637698,
+        "brier": 0.1572528,
+        "calibration_error": 0.0271859,
+        "loss_delta_95": [
+          -5.04e-05,
+          1.94e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0001792,
+          0.0006988
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5049102,
+        "accuracy": 0.7391452,
+        "brier": 0.1678381,
+        "calibration_error": 0.0139302,
+        "loss_delta_95": [
+          -5.35e-05,
+          2.06e-05
+        ],
+        "accuracy_delta_95": [
+          -9.99e-05,
+          0.0007794
+        ]
+      }
+    }
+  },
+  "adjusted_margin": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4536014,
+        "accuracy": 0.7786522,
+        "brier": 0.1492228,
+        "calibration_error": 0.0073657,
+        "loss_delta_95": [
+          -0.0046171,
+          -0.0030875
+        ],
+        "accuracy_delta_95": [
+          0.000406,
+          0.0043407
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4628182,
+        "accuracy": 0.774264,
+        "brier": 0.1523138,
+        "calibration_error": 0.0079872,
+        "loss_delta_95": [
+          -0.0045185,
+          -0.0032802
+        ],
+        "accuracy_delta_95": [
+          0.0005408,
+          0.0033843
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4628404,
+        "accuracy": 0.7732583,
+        "brier": 0.1526005,
+        "calibration_error": 0.0049897,
+        "loss_delta_95": [
+          -0.0045043,
+          -0.0027478
+        ],
+        "accuracy_delta_95": [
+          -0.0012167,
+          0.002893
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4414807,
+        "accuracy": 0.787015,
+        "brier": 0.1446833,
+        "calibration_error": 0.0208041,
+        "loss_delta_95": [
+          -0.0038154,
+          -0.0023265
+        ],
+        "accuracy_delta_95": [
+          -6.1e-06,
+          0.0042189
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4104004,
+        "accuracy": 0.8115318,
+        "brier": 0.1314155,
+        "calibration_error": 0.0128885,
+        "loss_delta_95": [
+          -0.0020002,
+          0.0007231
+        ],
+        "accuracy_delta_95": [
+          -0.0050387,
+          0.0027438
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4675118,
+        "accuracy": 0.7765452,
+        "brier": 0.1523024,
+        "calibration_error": 0.0147204,
+        "loss_delta_95": [
+          -0.0011163,
+          0.0021327
+        ],
+        "accuracy_delta_95": [
+          -0.0069335,
+          0.0018621
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4532614,
+        "accuracy": 0.7808589,
+        "brier": 0.1490157,
+        "calibration_error": 0.0140349,
+        "loss_delta_95": [
+          -0.0056263,
+          -0.0034218
+        ],
+        "accuracy_delta_95": [
+          -0.0017449,
+          0.0035936
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.462796,
+        "accuracy": 0.775268,
+        "brier": 0.1520277,
+        "calibration_error": 0.0109793,
+        "loss_delta_95": [
+          -0.0050467,
+          -0.0032975
+        ],
+        "accuracy_delta_95": [
+          0.001118,
+          0.0050519
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5230517,
+        "accuracy": 0.7205983,
+        "brier": 0.1762352,
+        "calibration_error": 0.0086184,
+        "loss_delta_95": [
+          0.0004489,
+          0.0010741
+        ],
+        "accuracy_delta_95": [
+          -0.0018725,
+          0.0008732
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5246202,
+        "accuracy": 0.7189324,
+        "brier": 0.1768247,
+        "calibration_error": 0.0090622,
+        "loss_delta_95": [
+          0.0005615,
+          0.0009574
+        ],
+        "accuracy_delta_95": [
+          -0.0005165,
+          0.0009352
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5283602,
+        "accuracy": 0.7164222,
+        "brier": 0.1782856,
+        "calibration_error": 0.0084588,
+        "loss_delta_95": [
+          0.0005593,
+          0.0010791
+        ],
+        "accuracy_delta_95": [
+          -3.56e-05,
+          0.0020261
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4874466,
+        "accuracy": 0.7572526,
+        "brier": 0.1616069,
+        "calibration_error": 0.0119974,
+        "loss_delta_95": [
+          0.0006587,
+          0.0012183
+        ],
+        "accuracy_delta_95": [
+          -0.0013555,
+          0.0012133
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4809613,
+        "accuracy": 0.7620063,
+        "brier": 0.1590884,
+        "calibration_error": 0.0156567,
+        "loss_delta_95": [
+          0.0006695,
+          0.0012389
+        ],
+        "accuracy_delta_95": [
+          -0.001159,
+          0.0014532
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5208871,
+        "accuracy": 0.7214379,
+        "brier": 0.1753664,
+        "calibration_error": 0.0118145,
+        "loss_delta_95": [
+          0.0004019,
+          0.0009977
+        ],
+        "accuracy_delta_95": [
+          -0.0015906,
+          0.0004403
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4773803,
+        "accuracy": 0.7640946,
+        "brier": 0.1576997,
+        "calibration_error": 0.0279381,
+        "loss_delta_95": [
+          0.0007811,
+          0.0014365
+        ],
+        "accuracy_delta_95": [
+          -0.0007078,
+          0.0018769
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5058692,
+        "accuracy": 0.7392132,
+        "brier": 0.1682677,
+        "calibration_error": 0.0145807,
+        "loss_delta_95": [
+          0.0005191,
+          0.0013661
+        ],
+        "accuracy_delta_95": [
+          -0.0009387,
+          0.0017541
+        ]
+      }
+    }
+  },
+  "rookie_uncertainty": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4534082,
+        "accuracy": 0.7779651,
+        "brier": 0.1492936,
+        "calibration_error": 0.0015381,
+        "loss_delta_95": [
+          -0.0056789,
+          -0.0024121
+        ],
+        "accuracy_delta_95": [
+          -0.0006162,
+          0.0039888
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4631371,
+        "accuracy": 0.7738715,
+        "brier": 0.1525499,
+        "calibration_error": 0.002751,
+        "loss_delta_95": [
+          -0.0045173,
+          -0.0026435
+        ],
+        "accuracy_delta_95": [
+          0.000143,
+          0.0029971
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4626676,
+        "accuracy": 0.7745155,
+        "brier": 0.1526719,
+        "calibration_error": 0.0058496,
+        "loss_delta_95": [
+          -0.0051007,
+          -0.002497
+        ],
+        "accuracy_delta_95": [
+          5.24e-05,
+          0.0041383
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4404284,
+        "accuracy": 0.7871509,
+        "brier": 0.1445586,
+        "calibration_error": 0.0136908,
+        "loss_delta_95": [
+          -0.005197,
+          -0.0030495
+        ],
+        "accuracy_delta_95": [
+          0.0002424,
+          0.0042422
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4070237,
+        "accuracy": 0.8149742,
+        "brier": 0.1301708,
+        "calibration_error": 0.0079186,
+        "loss_delta_95": [
+          -0.0082224,
+          0.0001919
+        ],
+        "accuracy_delta_95": [
+          -0.0027858,
+          0.0073756
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4655972,
+        "accuracy": 0.7790808,
+        "brier": 0.1517431,
+        "calibration_error": 0.027344,
+        "loss_delta_95": [
+          -0.0067376,
+          0.0039248
+        ],
+        "accuracy_delta_95": [
+          -0.0060231,
+          0.0060231
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4525299,
+        "accuracy": 0.7810722,
+        "brier": 0.1487201,
+        "calibration_error": 0.007756,
+        "loss_delta_95": [
+          -0.0068565,
+          -0.0036545
+        ],
+        "accuracy_delta_95": [
+          -0.0015257,
+          0.003801
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4636058,
+        "accuracy": 0.7732288,
+        "brier": 0.1524282,
+        "calibration_error": 0.0068605,
+        "loss_delta_95": [
+          -0.0047097,
+          -0.0020151
+        ],
+        "accuracy_delta_95": [
+          -0.0009505,
+          0.003042
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5211854,
+        "accuracy": 0.7223471,
+        "brier": 0.1755197,
+        "calibration_error": 0.0075232,
+        "loss_delta_95": [
+          -0.0016825,
+          -0.0005271
+        ],
+        "accuracy_delta_95": [
+          -0.0003561,
+          0.0028544
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5231217,
+        "accuracy": 0.7199791,
+        "brier": 0.1762249,
+        "calibration_error": 0.0091262,
+        "loss_delta_95": [
+          -0.0010638,
+          -0.0004145
+        ],
+        "accuracy_delta_95": [
+          0.0003566,
+          0.0021556
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5265766,
+        "accuracy": 0.7179413,
+        "brier": 0.1776032,
+        "calibration_error": 0.0085741,
+        "loss_delta_95": [
+          -0.0013931,
+          -0.0005357
+        ],
+        "accuracy_delta_95": [
+          0.0012489,
+          0.0037799
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4852678,
+        "accuracy": 0.7591013,
+        "brier": 0.1607566,
+        "calibration_error": 0.012216,
+        "loss_delta_95": [
+          -0.0017421,
+          -0.0007384
+        ],
+        "accuracy_delta_95": [
+          0.0001696,
+          0.0033855
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4786388,
+        "accuracy": 0.7641391,
+        "brier": 0.1581902,
+        "calibration_error": 0.0169035,
+        "loss_delta_95": [
+          -0.0018634,
+          -0.0008734
+        ],
+        "accuracy_delta_95": [
+          0.0006855,
+          0.0038743
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5196731,
+        "accuracy": 0.7220131,
+        "brier": 0.1748491,
+        "calibration_error": 0.0102258,
+        "loss_delta_95": [
+          -0.0009995,
+          -2.9e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0012635,
+          0.0012635
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4750386,
+        "accuracy": 0.7644843,
+        "brier": 0.1568369,
+        "calibration_error": 0.0270644,
+        "loss_delta_95": [
+          -0.0016992,
+          -0.0007666
+        ],
+        "accuracy_delta_95": [
+          -0.0003895,
+          0.0023381
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5047711,
+        "accuracy": 0.7396208,
+        "brier": 0.1678301,
+        "calibration_error": 0.0138767,
+        "loss_delta_95": [
+          -0.000769,
+          0.0004581
+        ],
+        "accuracy_delta_95": [
+          -0.0005848,
+          0.0022156
+        ]
+      }
+    }
+  },
+  "rookie_margin": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.449637,
+        "accuracy": 0.7799013,
+        "brier": 0.1478366,
+        "calibration_error": 0.0037528,
+        "loss_delta_95": [
+          -0.0095918,
+          -0.0060416
+        ],
+        "accuracy_delta_95": [
+          0.0011682,
+          0.0060768
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4592473,
+        "accuracy": 0.7764098,
+        "brier": 0.1511086,
+        "calibration_error": 0.002969,
+        "loss_delta_95": [
+          -0.0085265,
+          -0.006414
+        ],
+        "accuracy_delta_95": [
+          0.0024965,
+          0.0057202
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4590628,
+        "accuracy": 0.7761917,
+        "brier": 0.1513941,
+        "calibration_error": 0.0051733,
+        "loss_delta_95": [
+          -0.008873,
+          -0.0059343
+        ],
+        "accuracy_delta_95": [
+          0.001432,
+          0.0061112
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4373854,
+        "accuracy": 0.7892573,
+        "brier": 0.1434051,
+        "calibration_error": 0.0161941,
+        "loss_delta_95": [
+          -0.0083955,
+          -0.005937
+        ],
+        "accuracy_delta_95": [
+          0.0019995,
+          0.0066979
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4062555,
+        "accuracy": 0.8166954,
+        "brier": 0.1297685,
+        "calibration_error": 0.0083269,
+        "loss_delta_95": [
+          -0.009234,
+          -0.0003329
+        ],
+        "accuracy_delta_95": [
+          -0.0015397,
+          0.0095719
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.46587,
+        "accuracy": 0.7793978,
+        "brier": 0.151659,
+        "calibration_error": 0.0297832,
+        "loss_delta_95": [
+          -0.0069079,
+          0.0046406
+        ],
+        "accuracy_delta_95": [
+          -0.0056729,
+          0.0063068
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4476839,
+        "accuracy": 0.7848407,
+        "brier": 0.1469604,
+        "calibration_error": 0.0074328,
+        "loss_delta_95": [
+          -0.0118833,
+          -0.0083198
+        ],
+        "accuracy_delta_95": [
+          0.0018726,
+          0.0079397
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4594314,
+        "accuracy": 0.7766275,
+        "brier": 0.1508238,
+        "calibration_error": 0.006894,
+        "loss_delta_95": [
+          -0.0090547,
+          -0.0060188
+        ],
+        "accuracy_delta_95": [
+          0.0022276,
+          0.0066612
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5219357,
+        "accuracy": 0.721785,
+        "brier": 0.1758048,
+        "calibration_error": 0.0079221,
+        "loss_delta_95": [
+          -0.0008724,
+          0.0001634
+        ],
+        "accuracy_delta_95": [
+          -0.0010121,
+          0.0023861
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.523822,
+        "accuracy": 0.7200052,
+        "brier": 0.1765097,
+        "calibration_error": 0.0093752,
+        "loss_delta_95": [
+          -0.0003463,
+          0.0002687
+        ],
+        "accuracy_delta_95": [
+          0.0003043,
+          0.0022601
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5273688,
+        "accuracy": 0.7184128,
+        "brier": 0.1779204,
+        "calibration_error": 0.0087572,
+        "loss_delta_95": [
+          -0.000594,
+          0.0002497
+        ],
+        "accuracy_delta_95": [
+          0.0015835,
+          0.0043883
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4862883,
+        "accuracy": 0.7597412,
+        "brier": 0.1611243,
+        "calibration_error": 0.0132907,
+        "loss_delta_95": [
+          -0.0006551,
+          0.0002155
+        ],
+        "accuracy_delta_95": [
+          0.0007783,
+          0.0040568
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4796677,
+        "accuracy": 0.7647275,
+        "brier": 0.1585569,
+        "calibration_error": 0.0179152,
+        "loss_delta_95": [
+          -0.0007745,
+          9.57e-05
+        ],
+        "accuracy_delta_95": [
+          0.0012441,
+          0.0044924
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5202816,
+        "accuracy": 0.7215948,
+        "brier": 0.1751016,
+        "calibration_error": 0.0105725,
+        "loss_delta_95": [
+          -0.0003526,
+          0.0005411
+        ],
+        "accuracy_delta_95": [
+          -0.0017521,
+          0.0009155
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4758959,
+        "accuracy": 0.7641595,
+        "brier": 0.1571812,
+        "calibration_error": 0.0269981,
+        "loss_delta_95": [
+          -0.0008773,
+          0.0001261
+        ],
+        "accuracy_delta_95": [
+          -0.0009388,
+          0.0022379
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5054821,
+        "accuracy": 0.7390773,
+        "brier": 0.1681603,
+        "calibration_error": 0.0132601,
+        "loss_delta_95": [
+          -4.2e-05,
+          0.0011531
+        ],
+        "accuracy_delta_95": [
+          -0.0013708,
+          0.0019144
+        ]
+      }
+    }
+  },
+  "uncertainty_margin": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4532882,
+        "accuracy": 0.7785273,
+        "brier": 0.1491021,
+        "calibration_error": 0.0066847,
+        "loss_delta_95": [
+          -0.0049648,
+          -0.0033662
+        ],
+        "accuracy_delta_95": [
+          0.0003035,
+          0.0041934
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4625934,
+        "accuracy": 0.774578,
+        "brier": 0.1522431,
+        "calibration_error": 0.0077995,
+        "loss_delta_95": [
+          -0.0047636,
+          -0.0034848
+        ],
+        "accuracy_delta_95": [
+          0.0008404,
+          0.0037128
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4626454,
+        "accuracy": 0.7735726,
+        "brier": 0.1525368,
+        "calibration_error": 0.0047781,
+        "loss_delta_95": [
+          -0.0047345,
+          -0.0029076
+        ],
+        "accuracy_delta_95": [
+          -0.0009249,
+          0.0032297
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4412747,
+        "accuracy": 0.7868791,
+        "brier": 0.1446141,
+        "calibration_error": 0.0202501,
+        "loss_delta_95": [
+          -0.0040466,
+          -0.0025072
+        ],
+        "accuracy_delta_95": [
+          -0.000145,
+          0.0040861
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4102997,
+        "accuracy": 0.8109581,
+        "brier": 0.131381,
+        "calibration_error": 0.0148344,
+        "loss_delta_95": [
+          -0.0021637,
+          0.0006852
+        ],
+        "accuracy_delta_95": [
+          -0.0056913,
+          0.002249
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4675587,
+        "accuracy": 0.7759113,
+        "brier": 0.152308,
+        "calibration_error": 0.0159342,
+        "loss_delta_95": [
+          -0.0011415,
+          0.0022517
+        ],
+        "accuracy_delta_95": [
+          -0.0075675,
+          0.0012284
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4531044,
+        "accuracy": 0.7817122,
+        "brier": 0.1489662,
+        "calibration_error": 0.0143269,
+        "loss_delta_95": [
+          -0.0057959,
+          -0.0035661
+        ],
+        "accuracy_delta_95": [
+          -0.000937,
+          0.0044922
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4625414,
+        "accuracy": 0.7755817,
+        "brier": 0.15195,
+        "calibration_error": 0.0109538,
+        "loss_delta_95": [
+          -0.0053239,
+          -0.0035296
+        ],
+        "accuracy_delta_95": [
+          0.0014142,
+          0.0053832
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5230119,
+        "accuracy": 0.7205359,
+        "brier": 0.1762209,
+        "calibration_error": 0.008675,
+        "loss_delta_95": [
+          0.000412,
+          0.0010313
+        ],
+        "accuracy_delta_95": [
+          -0.0019182,
+          0.000794
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5246041,
+        "accuracy": 0.7187753,
+        "brier": 0.1768187,
+        "calibration_error": 0.0089562,
+        "loss_delta_95": [
+          0.0005448,
+          0.0009417
+        ],
+        "accuracy_delta_95": [
+          -0.0006658,
+          0.0007705
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5283337,
+        "accuracy": 0.7161079,
+        "brier": 0.1782756,
+        "calibration_error": 0.0089897,
+        "loss_delta_95": [
+          0.0005309,
+          0.0010544
+        ],
+        "accuracy_delta_95": [
+          -0.0003304,
+          0.0016924
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4874175,
+        "accuracy": 0.7572526,
+        "brier": 0.1615951,
+        "calibration_error": 0.0123575,
+        "loss_delta_95": [
+          0.0006357,
+          0.0011831
+        ],
+        "accuracy_delta_95": [
+          -0.0013555,
+          0.0012133
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4809322,
+        "accuracy": 0.7620063,
+        "brier": 0.1590769,
+        "calibration_error": 0.0159609,
+        "loss_delta_95": [
+          0.0006471,
+          0.0012029
+        ],
+        "accuracy_delta_95": [
+          -0.0011591,
+          0.0014533
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5208812,
+        "accuracy": 0.7214379,
+        "brier": 0.1753644,
+        "calibration_error": 0.0115453,
+        "loss_delta_95": [
+          0.0003961,
+          0.0009917
+        ],
+        "accuracy_delta_95": [
+          -0.0015911,
+          0.0004407
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4773603,
+        "accuracy": 0.7638348,
+        "brier": 0.1576915,
+        "calibration_error": 0.0276785,
+        "loss_delta_95": [
+          0.0007574,
+          0.0014202
+        ],
+        "accuracy_delta_95": [
+          -0.000955,
+          0.0016045
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5058492,
+        "accuracy": 0.7389414,
+        "brier": 0.1682606,
+        "calibration_error": 0.0143034,
+        "loss_delta_95": [
+          0.0004939,
+          0.0013513
+        ],
+        "accuracy_delta_95": [
+          -0.0011696,
+          0.0014414
+        ]
+      }
+    }
+  },
+  "combined": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4493582,
+        "accuracy": 0.7802136,
+        "brier": 0.1477256,
+        "calibration_error": 0.0038735,
+        "loss_delta_95": [
+          -0.009893,
+          -0.006298
+        ],
+        "accuracy_delta_95": [
+          0.0014771,
+          0.0063925
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4590511,
+        "accuracy": 0.7768285,
+        "brier": 0.1510412,
+        "calibration_error": 0.0034219,
+        "loss_delta_95": [
+          -0.008733,
+          -0.0065999
+        ],
+        "accuracy_delta_95": [
+          0.0029111,
+          0.0061429
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4588899,
+        "accuracy": 0.776506,
+        "brier": 0.1513344,
+        "calibration_error": 0.0048971,
+        "loss_delta_95": [
+          -0.009065,
+          -0.0060882
+        ],
+        "accuracy_delta_95": [
+          0.0017557,
+          0.0064161
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.4372009,
+        "accuracy": 0.789665,
+        "brier": 0.1433374,
+        "calibration_error": 0.0162194,
+        "loss_delta_95": [
+          -0.0086075,
+          -0.0060941
+        ],
+        "accuracy_delta_95": [
+          0.0024634,
+          0.0070494
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4062853,
+        "accuracy": 0.8169822,
+        "brier": 0.1297686,
+        "calibration_error": 0.0094457,
+        "loss_delta_95": [
+          -0.0092443,
+          -0.000263
+        ],
+        "accuracy_delta_95": [
+          -0.0012794,
+          0.0098852
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4660709,
+        "accuracy": 0.7787639,
+        "brier": 0.1516976,
+        "calibration_error": 0.0306383,
+        "loss_delta_95": [
+          -0.006745,
+          0.0048793
+        ],
+        "accuracy_delta_95": [
+          -0.0063091,
+          0.0056752
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4475256,
+        "accuracy": 0.7849118,
+        "brier": 0.1469048,
+        "calibration_error": 0.0068021,
+        "loss_delta_95": [
+          -0.0120427,
+          -0.0084771
+        ],
+        "accuracy_delta_95": [
+          0.0018952,
+          0.0080593
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.459212,
+        "accuracy": 0.7771503,
+        "brier": 0.1507485,
+        "calibration_error": 0.0076069,
+        "loss_delta_95": [
+          -0.0092845,
+          -0.0062278
+        ],
+        "accuracy_delta_95": [
+          0.0027292,
+          0.0072055
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5218898,
+        "accuracy": 0.7218475,
+        "brier": 0.1757875,
+        "calibration_error": 0.0080828,
+        "loss_delta_95": [
+          -0.0009218,
+          0.000121
+        ],
+        "accuracy_delta_95": [
+          -0.0009542,
+          0.0024532
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5238035,
+        "accuracy": 0.7197697,
+        "brier": 0.1765027,
+        "calibration_error": 0.0091315,
+        "loss_delta_95": [
+          -0.0003653,
+          0.0002508
+        ],
+        "accuracy_delta_95": [
+          7.99e-05,
+          0.0020135
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5273435,
+        "accuracy": 0.7180461,
+        "brier": 0.1779108,
+        "calibration_error": 0.0083731,
+        "loss_delta_95": [
+          -0.0006191,
+          0.0002241
+        ],
+        "accuracy_delta_95": [
+          0.001205,
+          0.0040333
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4862533,
+        "accuracy": 0.7594568,
+        "brier": 0.1611099,
+        "calibration_error": 0.0129926,
+        "loss_delta_95": [
+          -0.0006925,
+          0.0001829
+        ],
+        "accuracy_delta_95": [
+          0.0005359,
+          0.0037303
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4796322,
+        "accuracy": 0.7644333,
+        "brier": 0.1585427,
+        "calibration_error": 0.0176103,
+        "loss_delta_95": [
+          -0.0008125,
+          6.27e-05
+        ],
+        "accuracy_delta_95": [
+          0.0009948,
+          0.0041534
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.52027,
+        "accuracy": 0.7214902,
+        "brier": 0.1750972,
+        "calibration_error": 0.0108677,
+        "loss_delta_95": [
+          -0.0003661,
+          0.0005314
+        ],
+        "accuracy_delta_95": [
+          -0.0018158,
+          0.0007701
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4758775,
+        "accuracy": 0.7639647,
+        "brier": 0.1571736,
+        "calibration_error": 0.0267973,
+        "loss_delta_95": [
+          -0.0008981,
+          0.0001101
+        ],
+        "accuracy_delta_95": [
+          -0.0011092,
+          0.0020185
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5054597,
+        "accuracy": 0.7387375,
+        "brier": 0.1681522,
+        "calibration_error": 0.0133277,
+        "loss_delta_95": [
+          -6.51e-05,
+          0.0011312
+        ],
+        "accuracy_delta_95": [
+          -0.0017042,
+          0.0015683
+        ]
+      }
+    }
+  },
+  "inactivity": {
+    "player": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.4566199,
+        "accuracy": 0.7762164,
+        "brier": 0.1503851,
+        "calibration_error": 0.0084858,
+        "loss_delta_95": [
+          -0.001387,
+          -0.0002806
+        ],
+        "accuracy_delta_95": [
+          -0.0009192,
+          0.0007943
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.4660758,
+        "accuracy": 0.772537,
+        "brier": 0.1535403,
+        "calibration_error": 0.0091967,
+        "loss_delta_95": [
+          -0.0009856,
+          -0.0002978
+        ],
+        "accuracy_delta_95": [
+          -0.0003897,
+          0.0008607
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.4658621,
+        "accuracy": 0.7723153,
+        "brier": 0.1536376,
+        "calibration_error": 0.0070143,
+        "loss_delta_95": [
+          -0.0010964,
+          -0.0001123
+        ],
+        "accuracy_delta_95": [
+          -0.000976,
+          0.0007665
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.444247,
+        "accuracy": 0.7849766,
+        "brier": 0.1457025,
+        "calibration_error": 0.019478,
+        "loss_delta_95": [
+          -0.0005325,
+          -7.68e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0009889,
+          0.0011248
+        ]
+      },
+      "changed_clubs": {
+        "games": 3486,
+        "clusters": 900,
+        "log_loss": 0.4097567,
+        "accuracy": 0.8138267,
+        "brier": 0.1312736,
+        "calibration_error": 0.0135865,
+        "loss_delta_95": [
+          -0.0025048,
+          -5.96e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0016054,
+          0.0039003
+        ]
+      },
+      "five_division_debuts": {
+        "games": 3155,
+        "clusters": 863,
+        "log_loss": 0.4648956,
+        "accuracy": 0.7806656,
+        "brier": 0.1516546,
+        "calibration_error": 0.0139815,
+        "loss_delta_95": [
+          -0.003724,
+          -0.0004921
+        ],
+        "accuracy_delta_95": [
+          -0.0012557,
+          0.0044253
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4576589,
+        "accuracy": 0.780219,
+        "brier": 0.1505944,
+        "calibration_error": 0.0183442,
+        "loss_delta_95": [
+          -0.0003045,
+          5.14e-05
+        ],
+        "accuracy_delta_95": [
+          -0.000476,
+          0.0010448
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.4662892,
+        "accuracy": 0.7727582,
+        "brier": 0.1534432,
+        "calibration_error": 0.011375,
+        "loss_delta_95": [
+          -0.0011596,
+          -0.0001984
+        ],
+        "accuracy_delta_95": [
+          -0.0003188,
+          0.0014691
+        ]
+      }
+    },
+    "forecast": {
+      "validation": {
+        "games": 16011,
+        "clusters": 603,
+        "log_loss": 0.5222424,
+        "accuracy": 0.7212854,
+        "brier": 0.1759282,
+        "calibration_error": 0.0076292,
+        "loss_delta_95": [
+          -0.0001315,
+          3.58e-05
+        ],
+        "accuracy_delta_95": [
+          -2.39e-05,
+          0.0003987
+        ]
+      },
+      "test": {
+        "games": 38215,
+        "clusters": 1411,
+        "log_loss": 0.5238236,
+        "accuracy": 0.7187492,
+        "brier": 0.1765058,
+        "calibration_error": 0.0090115,
+        "loss_delta_95": [
+          -7.76e-05,
+          3.2e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0002303,
+          0.0002826
+        ]
+      },
+      "2025": {
+        "games": 19090,
+        "clusters": 709,
+        "log_loss": 0.5275172,
+        "accuracy": 0.7156888,
+        "brier": 0.1779531,
+        "calibration_error": 0.0087075,
+        "loss_delta_95": [
+          -8.23e-05,
+          3.47e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0001065,
+          0.0006303
+        ]
+      },
+      "college": {
+        "games": 14064,
+        "clusters": 477,
+        "log_loss": 0.4865239,
+        "accuracy": 0.7573237,
+        "brier": 0.1612797,
+        "calibration_error": 0.0116242,
+        "loss_delta_95": [
+          -1.96e-05,
+          5.12e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0002787,
+          0.0002787
+        ]
+      },
+      "college_covered": {
+        "games": 13597,
+        "clusters": 477,
+        "log_loss": 0.4800149,
+        "accuracy": 0.7618592,
+        "brier": 0.1587571,
+        "calibration_error": 0.0152661,
+        "loss_delta_95": [
+          -2.76e-05,
+          4.31e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0002883,
+          0.0002883
+        ]
+      },
+      "2026": {
+        "games": 19125,
+        "clusters": 702,
+        "log_loss": 0.5201368,
+        "accuracy": 0.7218039,
+        "brier": 0.1750611,
+        "calibration_error": 0.0112938,
+        "loss_delta_95": [
+          -0.0001061,
+          5.1e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0005631,
+          0.0001448
+        ]
+      },
+      "other_covered": {
+        "games": 15396,
+        "clusters": 781,
+        "log_loss": 0.4761894,
+        "accuracy": 0.763575,
+        "brier": 0.1572285,
+        "calibration_error": 0.0270168,
+        "loss_delta_95": [
+          -0.0001563,
+          -8e-06
+        ],
+        "accuracy_delta_95": [
+          -0.0005184,
+          0.0006483
+        ]
+      },
+      "club": {
+        "games": 14717,
+        "clusters": 449,
+        "log_loss": 0.5048021,
+        "accuracy": 0.7387375,
+        "brier": 0.1678059,
+        "calibration_error": 0.0139722,
+        "loss_delta_95": [
+          -0.0002132,
+          -3.59e-05
+        ],
+        "accuracy_delta_95": [
+          -0.0006484,
+          0.0005125
+        ]
+      }
+    }
+  }
+}

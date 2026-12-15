@@ -506,7 +506,8 @@ def build():
     # and the page shows the flag only where it was actually measured.
     loo_path = DATA_DIR / "player_loo.csv"
     loo = {}
-    if loo_path.exists():
+    # A replay under an older model cannot validate the current ratings.
+    if loo_path.exists() and loo_path.stat().st_mtime >= (DATA_DIR / "player_elo.csv").stat().st_mtime:
         with open(loo_path, newline="") as f:
             loo = {r["player_id"]: float(r["loo"]) for r in csv.DictReader(f)}
 
@@ -2043,7 +2044,7 @@ $('#coachGames').onchange = drawCoaches;
 /* ---------- players ---------- */
 /* Leave-one-out verdict per rating, measured in analysis/identify.py for the
    top 1,000 only. It is a statement about IDENTIFIABILITY, not about the
-   player: within a roster every player takes the same delta, so a rating can
+   player: teammates share a game result, so a rating can
    drift somewhere the games never pin down. Where that has happened the band
    printed beside it understates the uncertainty, and saying so is more honest
    than inventing a wider one — converting a logloss delta into an Elo
@@ -2378,16 +2379,12 @@ const PLAYER_NOTE = IS_GLICKO
     `one rating across every division; the division filters describe where they ` +
     `played, not separate ratings. All ${NDIV} divisions share one scale, bridged ` +
     `by the ${GENDER_NOTE}`
-  : `Searching does not renumber anything — a player keeps the rank they hold in the ` +
-    `current list, so results come back sparse. The toggles do change the rank, ` +
-    `because they change who is being ranked; hover a rank to see the player's ` +
-    `position across all ${D.totalRated.toLocaleString()} rated players. ` +
-    `Bands are 90% intervals on the rating as an estimate of current skill. For ` +
-    `the top 1,000 each rating was re-tested by dropping the player from every ` +
-    `roster and replaying; the \"?\" marks results explained at least as well ` +
-    `without that player. Players below ${D.minGames} games are omitted while ` +
-    `the provisional multiplier is still moving their rating quickly. Ratings ` +
-    `never decay, so \"2026 rosters only\" is on by default. A player carries one ` +
+  : `New players start near the division average, adjusted for experienced teammates. ` +
+    `Ratings can move faster when a player changes lineups. The 90% bands estimate ` +
+    `uncertainty from replaying different samples of games. Players need ${D.minGames} ` +
+    `games to appear here. Search preserves rank within the selected filters. ` +
+    `Hover over a rank for the player's position among ${D.totalRated.toLocaleString()} ` +
+    `rated players. Ratings carry across seasons. A player carries one ` +
     `rating across every division; filters describe where they played. All ` +
     `${NDIV} divisions share one scale, bridged by the ${GENDER_NOTE}`;
 $('#pnote').textContent = PLAYER_NOTE;
