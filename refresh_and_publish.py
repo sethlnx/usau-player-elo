@@ -31,6 +31,8 @@ PUBLISHED_PATHS = (
     "data/player_roles.csv",
     "data/college_metrics.json",
     "data/college_strength.csv",
+    "data/team_strength.csv",
+    "data/team_strength_metrics.json",
     "data/team_elo.csv",
     "data/team_elo_best.csv",
     "data/team_elo_upcoming.csv",

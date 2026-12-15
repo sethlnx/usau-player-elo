@@ -34,7 +34,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from analysis.backtest import DB_PATH
-from analysis.college_strength import DIVISIONS as COLLEGE_DIVISIONS
 from analysis.box_scores import STAT_FIELDS as BOX_STAT_FIELDS
 from analysis.field_strength import TIER_NAMES as FIELD_TIER_NAMES
 from analysis.field_strength import classify as classify_strength
@@ -440,14 +439,15 @@ def build():
         "best": load_csv("team_elo_best.csv"),
         "upcoming": load_csv("team_elo_upcoming.csv"),
     }
-    forecast_path = DATA_DIR / "college_strength.csv"
-    forecast_divs = []
-    if RATING_NAME == "Elo" and forecast_path.exists():
-        college = load_csv(forecast_path.name)
-        forecast_divs = [DIVCODE[d] for d in COLLEGE_DIVISIONS]
+    forecast_paths = [DATA_DIR / name for name in ("college_strength.csv", "team_strength.csv")
+                      if RATING_NAME == "Elo" and (DATA_DIR / name).exists()]
+    forecasts = [r for path in forecast_paths for r in load_csv(path.name)]
+    divisions = {r["division"] for r in forecasts}
+    forecast_divs = sorted(DIVCODE[d] for d in divisions)
+    if forecasts:
         for basis, rows in clubs.items():
-            clubs[basis] = [r for r in rows if r["division"] not in COLLEGE_DIVISIONS]
-        clubs["completed"].extend(college)
+            clubs[basis] = [r for r in rows if r["division"] not in divisions]
+        clubs["completed"].extend(forecasts)
     coach_path = DATA_DIR / "coach_elo.csv"
     coaches = load_csv("coach_elo.csv") if coach_path.exists() else []
     coach_metrics_path = DATA_DIR / "coach_metrics.json"
@@ -487,7 +487,7 @@ def build():
         (role_path,) if role_path.exists() else ()
     )
     if forecast_divs:
-        version_inputs += (forecast_path,)
+        version_inputs += tuple(forecast_paths)
     asset_version = sidecar_version(version_inputs)
 
     # Gender-matching group, decided in identity.resolve and carried on
@@ -551,10 +551,8 @@ def build():
         row.append(0 if row[0] in played else 1)
         row.append(source)
     tourneys["strengthNotes"] = FIELD_TIER_NAMES
-    # College simulations use the same predictive ratings as the table.
-    # Other divisions retain the best roster with a completed fallback for
-    # unranked entrants. Ratings are local to each event's field so the
-    # sidecar remains self-contained and can be simulated offline.
+    # Forecast divisions have only current strengths. Keep the legacy
+    # roster preference for builds without the predictive model.
     rating_by_div = {}
     rating_by_name = collections.defaultdict(list)
     for row in clubs["best"] + clubs["completed"]:
@@ -581,7 +579,7 @@ def build():
         for global_team in det["t"]:
             name = tourneys["teams"][global_team]
             value = rating_by_div.get((name.strip().lower(), div))
-            if value is None:
+            if value is None and div not in forecast_divs:
                 candidates = rating_by_name.get(name.strip().lower(), [])
                 if len({candidate_div for candidate_div, _ in candidates}) == 1:
                     value = candidates[0][1]
@@ -1534,14 +1532,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pct = v => (v*100).toFixed(1) + '%';
-// Division wording lives HERE, once. NDIV describes the divisions a reader
-// can actually select in Rankings and Trends, not registered-but-unplayed
-// divisions. Tournaments adds selected official WFDF events to the USAU corpus.
-const NDIV = 'eighteen';
-const NDIV_LIST = "USAU club men's, mixed and women's; college men's and " +
-  "women's and their D-III counterparts; men's, women's and mixed at both " +
-  "masters and grand masters; great grand masters men's and women's; plus " +
-  "European open, mixed and women's";
+const NDIV = D.divs.length;
 
 /* The caveat that has to travel with any cross-gender comparison on this page.
    Men's and women's players never meet, so their ratings are commensurable
@@ -1572,7 +1563,7 @@ document.querySelectorAll('nav button').forEach(
   b => b.onclick = () => showTab(b.dataset.t));
 function drawRankings() {
   const type = $('#rtype').value;
-  $('#ryear').options[0].textContent = type === 'club' && $('#rdiv').value !== '50'
+  $('#ryear').options[0].textContent = type === 'club' && ($('#rdiv').value !== String(DIVCODE_UFA) || D.forecastDivs.includes(DIVCODE_UFA))
     ? 'Current strength' : 'All years';
   if (type !== 'club' && $('#rdiv').value === String(DIVCODE_UFA))
     $('#rdiv').value = 'all';
@@ -1590,14 +1581,11 @@ $('#ryear').onchange = drawRankings;
 const heldOut = D.metrics.held_out_2024_2025;
 $('#sub').textContent =
   (D.forecastDivs.length
-    ? 'College men’s and women’s ratings combine player Elo with opponent-adjusted results. '
+    ? `Current strength covers ${D.forecastDivs.length} divisions. Ratings combine opponent-adjusted results with player Elo where rosters are available. `
     : 'Team ratings use player Elo from event rosters. ') +
-  `Rankings and Trends span ` +
-  `${NDIV} USAU and EUF divisions — ${NDIV_LIST}. PUL, WUL, and UFA team ` +
-  `seasons are also available from the Rankings division picker; PUL and WUL ` +
-  `are available in Trends. Tournaments includes USAU and selected official WFDF events.` +
+  'Select a division to compare teams. Tournaments includes USAU and selected official WFDF events.' +
   (IS_GLICKO && PERIOD_LABEL ? ` Ratings update after ${PERIOD_LABEL}.` : '') +
-  (heldOut?.n ? ` Held-out 2024–25: ${(heldOut.accuracy * 100).toFixed(1)}% ` +
+  (heldOut?.n ? ` Player model, held-out 2024–25: ${(heldOut.accuracy * 100).toFixed(1)}% ` +
     `accuracy · ${heldOut.logloss.toFixed(3)} log loss over ` +
     `${heldOut.n.toLocaleString()} games.` : '') +
   ` Generated ${D.generated || ''}.`;
@@ -1844,7 +1832,10 @@ function renderRows(selector, rows, markup) {
 
 function drawClubs() {
   const ufa = String(DIVCODE_UFA) === $('#rdiv').value;
-  if (ufa) { drawUfa(); return; }
+  if (ufa && ($('#ryear').value !== 'all' || !D.forecastDivs.includes(DIVCODE_UFA))) {
+    drawUfa();
+    return;
+  }
   $('#clubTableWrap').hidden = false;
   $('#clubMatrix').hidden = $('#clubView').value !== 'matrix';
   $('#ufaRankings').hidden = true;
@@ -1858,19 +1849,18 @@ function drawClubs() {
   const div = $('#rdiv').value;
   const q = $('#cq').value.trim().toLowerCase();
   const matrixView = $('#clubView').value === 'matrix';
-  const college = D.forecastDivs.includes(+div);
-  const forecast = !historical && college;
   const mixedList = div === 'all' && D.forecastDivs.length > 0;
-  $('#basis').hidden = historical || college || mixedList;
+  const forecast = !historical && (D.forecastDivs.includes(+div) || mixedList);
+  $('#basis').hidden = historical || forecast;
   if ($('#basis').hidden) $('#basis').value = 'completed';
   const basis = $('#basis').value;
   $('#sizeHead').textContent = forecast ? 'Last 10' : 'Roster';
   $('#sourceHead').textContent = forecast ? 'Last played' : 'Roster event';
   $('#evidenceHead').hidden = !forecast;
-  $('#strengthNote').hidden = historical || matrixView || !(college || mixedList);
-  $('#strengthNote').textContent = forecast
-    ? 'Current strength estimates who would win at the next tournament. It combines player Elo from recent rosters with scoring margins adjusted for opponent strength. Last 10 covers up to ten games since August. Select a head-to-head opponent for win probabilities.'
-    : 'College men’s and women’s teams use current strength. Other teams use roster Elo. Select a division for meaningful comparisons.';
+  $('#strengthNote').hidden = !forecast || matrixView;
+  $('#strengthNote').textContent = mixedList
+    ? 'Compare ratings within a division. Select one division and a head-to-head opponent to see win probabilities.'
+    : 'Current strength estimates who would win today. Select a head-to-head opponent for win probabilities. Last 10 covers up to ten games this season.';
 
   if (historical && !viewReady('history', '#ccount', drawRankings)) return;
   if (matrixView && !viewReady('records', '#clubMatrix', drawRankings)) return;
@@ -1902,11 +1892,11 @@ function drawClubs() {
 
   if (selected && tierState('v', 'records') == null)
     faultTier('v', 'records', drawRankings);
-  const opponent = forecast && selected ? pop.find(r => r.row[6] === selected)?.row : null;
+  const opponent = forecast && !mixedList && selected ? pop.find(r => r.row[6] === selected)?.row : null;
   $('#winHead').hidden = !opponent;
   if (opponent) {
     $('#winHead').textContent = 'Win chance';
-    $('#strengthNote').textContent = `Win chance estimates each team's probability of beating ${opponent[1]} today. The time frame filters only past results. Fall predictions have been less reliable than spring predictions.`;
+    $('#strengthNote').textContent = `Win chance estimates each team's probability of beating ${opponent[1]} today. The time frame filters only past results.`;
   }
   const rankOf = new Map();
   pop.forEach((r, i) => rankOf.set(r, i + 1));
@@ -1950,8 +1940,8 @@ function drawClubs() {
       `<td><span class="tag">${esc(EDIVL[p[5]] || '')}</span></td>` +
       `<td class="n">${p[2].toFixed(0)}</td>` +
       (forecast
-        ? `<td class="n">${esc(p[8])}</td><td>${esc(p[7])}</td>` +
-          `<td title="${esc(p[4])} · ${p[3]} listed"><span class="tag">${esc(p[9])}</span></td>`
+        ? `<td class="n">${esc(p[8] || "—")}</td><td>${esc(p[7] || "—")}</td>` +
+          `<td title="${esc(p[4])} · ${p[3]} listed"><span class="tag">${esc(p[9] || "Roster only")}</span></td>`
         : `<td class="n">${p[3]}</td><td class="muted" style="font-size:13px">${esc(p[4])}</td>`) +
       (opponent ? `<td class="n"><b>${odds}</b></td>` : '') +
       h2hTeamCell(r, historical, selected, year, timeFrame) + `</tr>`;
@@ -1961,11 +1951,7 @@ function drawClubs() {
     ? `${rows.length} of ${pop.length} ${what} match`
     : `${pop.length.toLocaleString()} ${what}`;
   if (forecast) {
-    $('#cnote').textContent = 'Prior season means no results since August. Partial roster means fewer than ten players listed. Limited means fewer than seven games this season or a gap of over 90 days. These labels describe the data available, not win probabilities.';
-    return;
-  }
-  if (mixedList && !historical) {
-    $('#cnote').textContent = 'Roster size and event describe the latest listing. College estimates also use earlier rosters and team results. Cross-division Elo differences do not predict matchups.';
+    $('#cnote').textContent = 'Seasons start in August for school and college teams and January for others. Prior season means no games this season. Results only and Roster only indicate missing data. Partial roster means fewer than ten players listed. Limited means fewer than seven games this season or over 90 days since the last event.';
     return;
   }
   $('#cnote').textContent = (historical
@@ -2607,7 +2593,7 @@ const DIVTAG = ["men's", "college men's", "college men's D-III", 'mixed',
                 'beach grand masters mixed',
                 "beach great grand masters men's", "beach great grand masters women's",
                 'beach great grand masters mixed', 'beach legends mixed',
-                'UFA',
+                "league men's", 'league mixed', 'UFA',
                 "Canada grand masters mixed", "Canada grand masters open",
                 "Canada grand masters women's", 'Canada ouvert', 'Canada féminin',
                 'Canada mixte', "Canada open", "Canada women's", 'Canada mixed',
@@ -3251,7 +3237,8 @@ function openDetail(kind, key, opts) {
   } else {
     ckey = TK[key] || key;
     title = clubLabel(ckey);
-    if (UFA_BY_KEY.has(ckey)) {
+    if (UFA_BY_KEY.has(ckey) && ($('#ryear').value !== 'all' ||
+        !D.clubs.completed.some(r => r[6] === ckey && r[7]))) {
       const group = UFA_BY_KEY.get(ckey);
       const row = group.rows[group.rows.length - 1];
       parts.push(`Elo <b>${row.rating === null ? '—' : row.rating.toFixed(0)}</b>`,
@@ -3445,8 +3432,7 @@ const EDIVL = ["Club Men's", "College Men's", "College Men's D-III",
                "Beach Great Grand Masters Men's", "Beach Great Grand Masters Women's",
                'Beach Great Grand Masters Mixed', 'Beach Legends Mixed',
                "League Men's", 'League Mixed', 'UFA'];
-EDIVL[84] = 'PUL';
-EDIVL[85] = 'WUL';
+EDIVL.push(...DIVTAG.slice(EDIVL.length));
 
 /* Event geography is only city/state in the upstream record. Translate the
    venue state through USA Ultimate's division-specific region boundaries;

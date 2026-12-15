@@ -60,4 +60,6 @@ data/*
 
 # Current college forecasts and walk-forward evaluation
 !data/college_strength.csv
+!data/team_strength.csv
+!data/team_strength_metrics.json
 !data/college_metrics.json

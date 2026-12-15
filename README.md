@@ -13,19 +13,20 @@ opening rating falls out of whoever is on its roster.
 
 Full plan: `USAU_by_player_elo.md`.
 
-## College current strength
+## Current team strength
 
-Choose a men's or women's college division under **Teams**. The default
-estimates strength for the next tournament. Select a head-to-head opponent
-to see each team's win probability against it. Historical years and the
-team chart still show event roster Elo. The model covers the open and D-III
-tables for each gender. College mixed remains roster-based.
+Choose a division under **Teams** and select a head-to-head opponent for
+win probabilities. Current ratings estimate who would win today. Compare
+teams within a division. Historical years retain the original ratings.
 
-The table includes teams with a played event and listed roster in that
-division in the past 365 days. A program carries results between open and
-D-III events within its gender. August begins a new competitive year, except
-for the delayed 2021 championships. The last ten games and evidence labels
-describe coverage in that competitive year. They are not confidence intervals.
+The four men's and women's college tables keep their own model. Each
+program shares results between open and D-III events within its gender.
+These tables require a played event and listed roster in the last 365 days.
+Other divisions include teams with results in that window even without
+a usable roster. European season registrations also qualify. The last ten
+games cover the season starting in August for college and school teams
+(except the delayed 2021 college championships) and January elsewhere.
+Evidence labels describe data coverage.
 
 The model combines current player Elo from earlier rosters with team Elo
 and opponent-adjusted margins. Each appearance receives 62% of the weight
@@ -37,7 +38,24 @@ at turnover. A ridge logistic regression combines team differences without
 a home advantage. Within a division the usual Elo formula recovers its win
 probability. The 1400 reference point is arbitrary across divisions.
 
-### Next-tournament backtest
+### Other divisions, including college mixed
+
+The [team ratings](data/team_strength.csv) use a separate logistic fit for
+each division. A ridge penalty of 40 pulls coefficients toward a shared
+fit across these divisions, which supplies the entire model for divisions
+without training games. Missing rosters contribute neutral player ratings
+and a missing-roster indicator. Pro predictions update between game days,
+even when the source groups a season under one event ID.
+
+The [backtest](data/team_strength_metrics.json) uses the same training
+and evaluation years as the college model. Across 15,396 games in 2025–26
+with prior rosters on both sides, accuracy reached 76.35% and log loss
+was 0.4763. Latest-roster Elo reached 75.97% and 0.5004. Best-roster Elo
+reached 75.93% and 0.4984. Including cold starts, the new model scored
+69.62% and 0.5456 over 24,151 games. Results vary by division. European
+open, for example, had worse log loss than latest-roster Elo.
+
+### Men's and women's college backtest
 
 Every game in a tournament uses the same pre-event information. The tested
 roster baselines use only previously played events, including the most recent
@@ -501,17 +519,9 @@ The site reads the published rating and history artifacts plus the UFA roster
 database and identity links; it never replays the model, so the page cannot
 drift from the generated ratings.
 
-Every tab now spans the same seven divisions, and every tab defaults to all of
-them. **Clubs** used to show one division at a time, ranked within it, on the
-grounds that a merged 1..n invites a comparison the games cannot settle. It
-now offers "All divisions" like the others: the seven share one rating scale,
-bridged through mixed, so one list is arithmetically sound even where it is
-not a prediction — club men's and college teams never play, so #4 above #5
-across that line settles nothing. The number shown is the club's position in
-whatever is selected, with its rank inside its own division on the tooltip,
-exactly as the player table works. For college men's and women's teams, the current table uses the
-predictive model described above. The roster alternatives remain available
-for other divisions. **Players**
+The **Teams** table uses the predictive model described above. Searching
+preserves rank within the selected population. Select a division for
+matchup probabilities. **Players**
 follows the "2026 rosters only" toggle: with it on you get players in the
 division NOW, with it off anyone who ever played it. Nobody is listed in two
 CLUB divisions at once — men's, mixed and women's are alternatives, so the
@@ -798,14 +808,9 @@ USAU sometimes files a club's A and B squads under one name, 76 of them at a
 single event, and a club cannot beat itself. A club also gets
 **rosters by season** behind a disclosure, tabbed newest-first. One table per
 season, sorted strongest first, carrying each player's overall rank and Elo.
-Past seasons show the union of every played event's listed squad — a club
-re-registers each tournament — with an `Ev` column saying how many a player was
-listed for. **The current season shows the best full-strength roster reported to
-USAU instead**: the same squad `team_elo_best.csv` rates the club off, which may
-be registered for an event not yet played. Truck Stop's 2026 tab is its 23-man
-U.S. Open registration with twelve players at `Ev 0` — registered, not yet
-played with. Clubs with no current club-division registration (college teams)
-fall back to the union. Every name in the panel is itself a link, with a
+For teams with forecasts, each season shows the union of listed squads
+at played events. The `Ev` column counts appearances on those rosters.
+Every name in the panel is itself a link, with a
 `‹ Back` stack, and the open subject is reflected in the URL hash
 (`#p/<player_id>`, `#c/<club key>`) so it is shareable and the browser Back
 button works. A player below the 30-game floor has no rank or Elo to show and is
@@ -1248,9 +1253,11 @@ club dimensions; masters divisions use the existing masters dimensions.
 Same-player bridges propagate observed ratings between corpora, but do not
 prove that the continent-wide scale is calibrated. Six EUF scored games touch
 an unavailable roster and use the engine's existing ghost-team behavior.
-Current European team tables use the captured 2026 season roster in the
-completed and best views; European teams are omitted from the next-event view
-because EUCS does not expose event-specific upcoming rosters.
+European forecasts use the captured season registration when it is newer
+than the last available roster. For linked clubs the more recent of EUCS
+and world club competition supplies team form. Registrations without any
+scored history are marked **Roster only**. The backtest excludes these
+supplemental registrations.
 
 `python -m scraper.euf --audit` blocks publication for duplicate source
 mappings, invalid played games, blocking source disagreements, or provenance
