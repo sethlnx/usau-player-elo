@@ -5,13 +5,27 @@ import unittest
 from pathlib import Path
 
 from analysis.backtest import DB_PATH
-from analysis.site import (_played_event_ids, bucket_urls, load_csv,
+from analysis.site import (_played_event_ids, bucket_urls, college_finals, load_csv,
                            load_player_box_score_payload,
                            load_player_metric_payload, load_ufa_payload,
                            sidecar_version, ufa_game_ratings)
 
 
 class SiteAssetContractTests(unittest.TestCase):
+    def test_college_finals_match_champion_and_skip_unplayed_games(self):
+        events = [[i, "A & B", 2026, div, "", day, "", 4, 0, 0, 1]
+                  for i, div, day in [(7, 1, "2026-10-01"), (8, 5, "2026-11-01"),
+                                      (9, 0, "2026-12-01"), (10, 1, "2026-12-02")]]
+        detail = {i: {"t": [0, 1], "b": [
+            ["champ", 0, [[[0, 1, 15, 8, 0]]]],
+            ["champ", 0, [[[0, 1, 7, 13 if i != 3 else None, 0]]]]]}
+                  for i in range(4)}
+        html = college_finals({"events": events, "detail": detail, "teams": ["X", "Y"]})
+        self.assertEqual(html.count("<a "), 2)
+        self.assertLess(html.index("#t/8"), html.index("#t/7"))
+        self.assertIn("A &amp; B", html)
+        self.assertIn("<strong>Y</strong><b>13</b>", html)
+
     def test_played_events_require_a_nonzero_complete_score(self):
         con = sqlite3.connect(":memory:")
         self.addCleanup(con.close)

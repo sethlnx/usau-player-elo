@@ -25,6 +25,7 @@ Usage: python -m analysis.site   ->   docs/index.html + history.js + t/<season>.
 
 import collections
 import hashlib
+from html import escape
 import csv
 import json
 import re
@@ -356,6 +357,45 @@ def write_buckets(directory, global_name, buckets):
 
 
 
+def college_finals(tourneys):
+    """Link the four latest championship scores to their full brackets."""
+    labels = {DIVCODE[key]: label for key, label in (
+        ("college", "Men’s"), ("college-women", "Women’s"),
+        ("college-d3", "Men’s D-III"), ("college-women-d3", "Women’s D-III"),
+        ("college-mixed", "Mixed"))}
+    cards = []
+    for ix, event in sorted(enumerate(tourneys["events"]),
+                            key=lambda pair: pair[1][5] or pair[1][4], reverse=True):
+        if event[3] not in labels or event[10] < 0:
+            continue
+        detail = tourneys["detail"][ix]
+        for kind, rank, rounds in detail["b"]:
+            if kind != "champ" or rank or not rounds or len(rounds[-1]) != 1:
+                continue
+            game = rounds[-1][0]
+            if not game or None in game[2:4] or game[2] == game[3]:
+                continue
+            a, b, x, y, _ = game
+            if x < y:
+                a, b, x, y = b, a, y, x
+            # Multiple flights can have finals. Match the tournament card.
+            if detail["t"][a] != event[10]:
+                continue
+            winner, runner = (escape(tourneys["teams"][detail["t"][i]]) for i in (a, b))
+            cards.append(
+                f'<a href="#t/{escape(str(event[0]))}">'
+                f'<small>{escape(event[1])} · {labels[event[3]]}</small>'
+                f'<span><strong>{winner}</strong><b>{x}</b></span>'
+                f'<span>{runner}<b>{y}</b></span></a>')
+            break
+        if len(cards) == 4:
+            break
+    if not cards:
+        return ""
+    return ('<div class="college-finals"><h2>Latest college finals</h2><div>'
+            + "".join(cards) + "</div></div>")
+
+
 def build():
     con = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
     euf_db = DB_PATH.parent / "euf.db"
@@ -466,6 +506,7 @@ def build():
 
     # Tournament detail out of the payload and into per-season files. Keys are
     # event indices into `tourneys.events`, which stays inline.
+    finals = college_finals(tourneys)
     tdetail = tourneys.pop("detail")
     tourney_sources = tourneys.pop("eventSources")
     tbuckets = collections.defaultdict(dict)
@@ -655,6 +696,7 @@ def build():
     # an actual 461. history_split owns the encoding, so it does the counting.
     lo, hi = trend_series_range(hcore)
     OUT.write_text(TEMPLATE
+                   .replace("__COLLEGE_FINALS__", finals)
                    .replace("__DATA__", json.dumps(payload, separators=(",", ":")))
                    .replace("__SIMULATOR__", (Path(__file__).with_name(
                        "tournament_sim.js")).read_text())
@@ -728,6 +770,15 @@ nav button:hover{color:var(--ink)}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:550}
 main{max-width:1180px;margin:0 auto;padding:20px}
 section{display:none} section.on{display:block}
+.college-finals{margin-bottom:18px}
+.college-finals h2{font-size:15px;margin:0 0 8px}
+.college-finals>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.college-finals a{border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+  color:var(--ink);text-decoration:none;font-size:13px;overflow-wrap:anywhere}
+.college-finals a:hover,.college-finals a:focus-visible{border-color:var(--accent)}
+.college-finals small{display:block;color:var(--ink-2);font-size:12px;margin-bottom:6px}
+.college-finals span{display:flex;justify-content:space-between;gap:8px;line-height:1.6}
+.college-finals b{font-variant-numeric:tabular-nums}
 /* Boot state. First paint lands in ~300ms but the inline payload is a couple
    of megabytes behind it, so without this the page sits there showing empty
    tables and reads as broken rather than as loading. The class is on <html>
@@ -1211,6 +1262,7 @@ button.dpin.on{border-color:var(--accent);color:var(--ink)}
 
 
 <section id="rankings" class="on">
+  __COLLEGE_FINALS__
   <div class="bar">
     <select id="rtype">
       <option value="club">Club teams</option>

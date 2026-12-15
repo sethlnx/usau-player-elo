@@ -44,6 +44,15 @@ nav button:hover{color:var(--ink)}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:550}
 main{max-width:1180px;margin:0 auto;padding:20px}
 section{display:none} section.on{display:block}
+.college-finals{margin-bottom:18px}
+.college-finals h2{font-size:15px;margin:0 0 8px}
+.college-finals>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.college-finals a{border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+  color:var(--ink);text-decoration:none;font-size:13px;overflow-wrap:anywhere}
+.college-finals a:hover,.college-finals a:focus-visible{border-color:var(--accent)}
+.college-finals small{display:block;color:var(--ink-2);font-size:12px;margin-bottom:6px}
+.college-finals span{display:flex;justify-content:space-between;gap:8px;line-height:1.6}
+.college-finals b{font-variant-numeric:tabular-nums}
 /* Boot state. First paint lands in ~300ms but the inline payload is a couple
    of megabytes behind it, so without this the page sits there showing empty
    tables and reads as broken rather than as loading. The class is on <html>
@@ -527,6 +536,7 @@ button.dpin.on{border-color:var(--accent);color:var(--ink)}
 
 
 <section id="rankings" class="on">
+  <div class="college-finals"><h2>Latest college finals</h2><div><a href="#t/5345"><small>Blue Ridge Finale 2026 · Women’s</small><span><strong>North Carolina (Pleiades)</strong><b>13</b></span><span>Pittsburgh (Danger)<b>7</b></span></a><a href="#t/3836"><small>The Lobster Pot 2026 · Men’s</small><span><strong>Brown (Brownian Motion)</strong><b>12</b></span><span>Vermont (Chill)<b>8</b></span></a><a href="#t/5344"><small>The Lobster Pot 2026 · Women’s</small><span><strong>Boston College (Boston College)</strong><b>15</b></span><span>Syracuse (Fox Force Seven)<b>1</b></span></a><a href="#t/9001588"><small>The Lobster Pot 2026 · Mixed</small><span><strong>Hamilton (Hot Saucers)</strong><b>10</b></span><span>Clark (Woo Town Killer Bees )<b>8</b></span></a></div></div>
   <div class="bar">
     <select id="rtype">
       <option value="club">Club teams</option>
