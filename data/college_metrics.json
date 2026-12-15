@@ -1,0 +1,725 @@
+{
+  "weights": {
+    "weighted": -0.0435716627,
+    "team_elo": 0.0034498205,
+    "margin": 1.5701406427,
+    "fast_margin": -0.6445830302,
+    "season_weighted": 0.4837499035,
+    "size_adjusted": -0.1389838068,
+    "has_roster": 0.8069597528,
+    "slow_margin": 0.9526463064
+  },
+  "scores": {
+    "validation": {
+      "latest": {
+        "games": 6560,
+        "log_loss": 0.50529,
+        "accuracy": 0.74954,
+        "brier": 0.16801,
+        "calibration_error": 0.03084
+      },
+      "best": {
+        "games": 6560,
+        "log_loss": 0.50452,
+        "accuracy": 0.74985,
+        "brier": 0.16764,
+        "calibration_error": 0.03056
+      },
+      "weighted": {
+        "games": 6560,
+        "log_loss": 0.49956,
+        "accuracy": 0.75351,
+        "brier": 0.16586,
+        "calibration_error": 0.02959
+      },
+      "team_elo": {
+        "games": 6560,
+        "log_loss": 0.50553,
+        "accuracy": 0.74512,
+        "brier": 0.16938,
+        "calibration_error": 0.01521
+      },
+      "margin": {
+        "games": 6560,
+        "log_loss": 0.48012,
+        "accuracy": 0.76448,
+        "brier": 0.15894,
+        "calibration_error": 0.02568
+      },
+      "weighted_team": {
+        "games": 6560,
+        "log_loss": 0.49555,
+        "accuracy": 0.7529,
+        "brier": 0.16533,
+        "calibration_error": 0.02049
+      },
+      "slow": {
+        "games": 6560,
+        "log_loss": 0.4795,
+        "accuracy": 0.76631,
+        "brier": 0.15882,
+        "calibration_error": 0.0228
+      },
+      "blended_margin": {
+        "games": 6560,
+        "log_loss": 0.47829,
+        "accuracy": 0.76357,
+        "brier": 0.15847,
+        "calibration_error": 0.02025
+      },
+      "simple": {
+        "games": 6560,
+        "log_loss": 0.47608,
+        "accuracy": 0.76372,
+        "brier": 0.1579,
+        "calibration_error": 0.01871
+      },
+      "full": {
+        "games": 6560,
+        "log_loss": 0.47315,
+        "accuracy": 0.76433,
+        "brier": 0.15655,
+        "calibration_error": 0.02589
+      },
+      "combined": {
+        "games": 6560,
+        "log_loss": 0.47438,
+        "accuracy": 0.76387,
+        "brier": 0.15703,
+        "calibration_error": 0.02488
+      }
+    },
+    "test": {
+      "latest": {
+        "games": 13597,
+        "log_loss": 0.5092,
+        "accuracy": 0.7473,
+        "brier": 0.16936,
+        "calibration_error": 0.03015
+      },
+      "best": {
+        "games": 13597,
+        "log_loss": 0.5091,
+        "accuracy": 0.74641,
+        "brier": 0.16926,
+        "calibration_error": 0.02917
+      },
+      "weighted": {
+        "games": 13597,
+        "log_loss": 0.50275,
+        "accuracy": 0.75259,
+        "brier": 0.16684,
+        "calibration_error": 0.031
+      },
+      "team_elo": {
+        "games": 13597,
+        "log_loss": 0.51535,
+        "accuracy": 0.73987,
+        "brier": 0.17285,
+        "calibration_error": 0.00753
+      },
+      "margin": {
+        "games": 13597,
+        "log_loss": 0.48581,
+        "accuracy": 0.75987,
+        "brier": 0.1605,
+        "calibration_error": 0.02256
+      },
+      "weighted_team": {
+        "games": 13597,
+        "log_loss": 0.50329,
+        "accuracy": 0.74972,
+        "brier": 0.16783,
+        "calibration_error": 0.01462
+      },
+      "slow": {
+        "games": 13597,
+        "log_loss": 0.48886,
+        "accuracy": 0.75752,
+        "brier": 0.16209,
+        "calibration_error": 0.01463
+      },
+      "blended_margin": {
+        "games": 13597,
+        "log_loss": 0.48612,
+        "accuracy": 0.7559,
+        "brier": 0.16105,
+        "calibration_error": 0.02171
+      },
+      "simple": {
+        "games": 13597,
+        "log_loss": 0.48361,
+        "accuracy": 0.75796,
+        "brier": 0.16038,
+        "calibration_error": 0.01445
+      },
+      "full": {
+        "games": 13597,
+        "log_loss": 0.48001,
+        "accuracy": 0.76186,
+        "brier": 0.15875,
+        "calibration_error": 0.01516
+      },
+      "combined": {
+        "games": 13597,
+        "log_loss": 0.48084,
+        "accuracy": 0.76237,
+        "brier": 0.15904,
+        "calibration_error": 0.01654
+      }
+    },
+    "all_test": {
+      "latest": {
+        "games": 14064,
+        "log_loss": 0.52045,
+        "accuracy": 0.74033,
+        "brier": 0.17379,
+        "calibration_error": 0.02261
+      },
+      "best": {
+        "games": 14064,
+        "log_loss": 0.51992,
+        "accuracy": 0.73976,
+        "brier": 0.17352,
+        "calibration_error": 0.02204
+      },
+      "weighted": {
+        "games": 14064,
+        "log_loss": 0.51437,
+        "accuracy": 0.74573,
+        "brier": 0.17138,
+        "calibration_error": 0.02353
+      },
+      "team_elo": {
+        "games": 14064,
+        "log_loss": 0.52212,
+        "accuracy": 0.73471,
+        "brier": 0.17566,
+        "calibration_error": 0.00607
+      },
+      "margin": {
+        "games": 14064,
+        "log_loss": 0.49313,
+        "accuracy": 0.75469,
+        "brier": 0.16339,
+        "calibration_error": 0.01718
+      },
+      "weighted_team": {
+        "games": 14064,
+        "log_loss": 0.5124,
+        "accuracy": 0.74339,
+        "brier": 0.17149,
+        "calibration_error": 0.00939
+      },
+      "slow": {
+        "games": 14064,
+        "log_loss": 0.49627,
+        "accuracy": 0.75178,
+        "brier": 0.16502,
+        "calibration_error": 0.00934
+      },
+      "blended_margin": {
+        "games": 14064,
+        "log_loss": 0.49374,
+        "accuracy": 0.75014,
+        "brier": 0.16406,
+        "calibration_error": 0.01691
+      },
+      "simple": {
+        "games": 14064,
+        "log_loss": 0.48993,
+        "accuracy": 0.75277,
+        "brier": 0.16286,
+        "calibration_error": 0.01202
+      },
+      "full": {
+        "games": 14064,
+        "log_loss": 0.48651,
+        "accuracy": 0.75732,
+        "brier": 0.16127,
+        "calibration_error": 0.01152
+      },
+      "combined": {
+        "games": 14064,
+        "log_loss": 0.48728,
+        "accuracy": 0.75796,
+        "brier": 0.16154,
+        "calibration_error": 0.01262
+      }
+    },
+    "early": {
+      "latest": {
+        "games": 3577,
+        "log_loss": 0.54453,
+        "accuracy": 0.72127,
+        "brier": 0.18326,
+        "calibration_error": 0.01857
+      },
+      "best": {
+        "games": 3577,
+        "log_loss": 0.54549,
+        "accuracy": 0.7196,
+        "brier": 0.1837,
+        "calibration_error": 0.0172
+      },
+      "weighted": {
+        "games": 3577,
+        "log_loss": 0.53972,
+        "accuracy": 0.72463,
+        "brier": 0.18147,
+        "calibration_error": 0.01461
+      },
+      "team_elo": {
+        "games": 3577,
+        "log_loss": 0.55695,
+        "accuracy": 0.71373,
+        "brier": 0.18869,
+        "calibration_error": 0.00566
+      },
+      "margin": {
+        "games": 3577,
+        "log_loss": 0.53144,
+        "accuracy": 0.7291,
+        "brier": 0.17734,
+        "calibration_error": 0.0191
+      },
+      "weighted_team": {
+        "games": 3577,
+        "log_loss": 0.54329,
+        "accuracy": 0.72127,
+        "brier": 0.18309,
+        "calibration_error": 0.00417
+      },
+      "slow": {
+        "games": 3577,
+        "log_loss": 0.53906,
+        "accuracy": 0.72435,
+        "brier": 0.18036,
+        "calibration_error": 0.02046
+      },
+      "blended_margin": {
+        "games": 3577,
+        "log_loss": 0.53432,
+        "accuracy": 0.7277,
+        "brier": 0.17847,
+        "calibration_error": 0.01887
+      },
+      "simple": {
+        "games": 3577,
+        "log_loss": 0.52983,
+        "accuracy": 0.73022,
+        "brier": 0.17729,
+        "calibration_error": 0.01281
+      },
+      "full": {
+        "games": 3577,
+        "log_loss": 0.52573,
+        "accuracy": 0.73413,
+        "brier": 0.17562,
+        "calibration_error": 0.0107
+      },
+      "combined": {
+        "games": 3577,
+        "log_loss": 0.52501,
+        "accuracy": 0.73274,
+        "brier": 0.17535,
+        "calibration_error": 0.01279
+      }
+    },
+    "fall": {
+      "latest": {
+        "games": 578,
+        "log_loss": 0.65754,
+        "accuracy": 0.6263,
+        "brier": 0.22789,
+        "calibration_error": 0.10098
+      },
+      "best": {
+        "games": 578,
+        "log_loss": 0.65562,
+        "accuracy": 0.62803,
+        "brier": 0.22705,
+        "calibration_error": 0.09987
+      },
+      "weighted": {
+        "games": 578,
+        "log_loss": 0.65923,
+        "accuracy": 0.62976,
+        "brier": 0.22799,
+        "calibration_error": 0.10063
+      },
+      "team_elo": {
+        "games": 578,
+        "log_loss": 0.67673,
+        "accuracy": 0.6263,
+        "brier": 0.2364,
+        "calibration_error": 0.09322
+      },
+      "margin": {
+        "games": 578,
+        "log_loss": 0.6613,
+        "accuracy": 0.65398,
+        "brier": 0.22881,
+        "calibration_error": 0.08965
+      },
+      "weighted_team": {
+        "games": 578,
+        "log_loss": 0.67021,
+        "accuracy": 0.63668,
+        "brier": 0.23248,
+        "calibration_error": 0.0957
+      },
+      "slow": {
+        "games": 578,
+        "log_loss": 0.66131,
+        "accuracy": 0.62976,
+        "brier": 0.23072,
+        "calibration_error": 0.10661
+      },
+      "blended_margin": {
+        "games": 578,
+        "log_loss": 0.65812,
+        "accuracy": 0.63149,
+        "brier": 0.22904,
+        "calibration_error": 0.10282
+      },
+      "simple": {
+        "games": 578,
+        "log_loss": 0.6551,
+        "accuracy": 0.62976,
+        "brier": 0.22807,
+        "calibration_error": 0.10378
+      },
+      "full": {
+        "games": 578,
+        "log_loss": 0.65685,
+        "accuracy": 0.63495,
+        "brier": 0.228,
+        "calibration_error": 0.10308
+      },
+      "combined": {
+        "games": 578,
+        "log_loss": 0.65889,
+        "accuracy": 0.64533,
+        "brier": 0.22853,
+        "calibration_error": 0.09179
+      }
+    },
+    "college": {
+      "latest": {
+        "games": 7336,
+        "log_loss": 0.53202,
+        "accuracy": 0.72615,
+        "brier": 0.17897,
+        "calibration_error": 0.01755
+      },
+      "best": {
+        "games": 7336,
+        "log_loss": 0.53138,
+        "accuracy": 0.72437,
+        "brier": 0.17862,
+        "calibration_error": 0.01879
+      },
+      "weighted": {
+        "games": 7336,
+        "log_loss": 0.52569,
+        "accuracy": 0.73364,
+        "brier": 0.17642,
+        "calibration_error": 0.01747
+      },
+      "team_elo": {
+        "games": 7336,
+        "log_loss": 0.54243,
+        "accuracy": 0.71824,
+        "brier": 0.18406,
+        "calibration_error": 0.00856
+      },
+      "margin": {
+        "games": 7336,
+        "log_loss": 0.51579,
+        "accuracy": 0.73869,
+        "brier": 0.17228,
+        "calibration_error": 0.03249
+      },
+      "weighted_team": {
+        "games": 7336,
+        "log_loss": 0.52963,
+        "accuracy": 0.7301,
+        "brier": 0.17871,
+        "calibration_error": 0.00865
+      },
+      "slow": {
+        "games": 7336,
+        "log_loss": 0.51571,
+        "accuracy": 0.73882,
+        "brier": 0.17273,
+        "calibration_error": 0.02412
+      },
+      "blended_margin": {
+        "games": 7336,
+        "log_loss": 0.51495,
+        "accuracy": 0.73555,
+        "brier": 0.17237,
+        "calibration_error": 0.03208
+      },
+      "simple": {
+        "games": 7336,
+        "log_loss": 0.51109,
+        "accuracy": 0.73828,
+        "brier": 0.17121,
+        "calibration_error": 0.0165
+      },
+      "full": {
+        "games": 7336,
+        "log_loss": 0.50736,
+        "accuracy": 0.74209,
+        "brier": 0.16949,
+        "calibration_error": 0.02071
+      },
+      "combined": {
+        "games": 7336,
+        "log_loss": 0.50851,
+        "accuracy": 0.74141,
+        "brier": 0.16996,
+        "calibration_error": 0.02313
+      }
+    },
+    "college-d3": {
+      "latest": {
+        "games": 1090,
+        "log_loss": 0.46451,
+        "accuracy": 0.78991,
+        "brier": 0.15161,
+        "calibration_error": 0.05475
+      },
+      "best": {
+        "games": 1090,
+        "log_loss": 0.4644,
+        "accuracy": 0.78624,
+        "brier": 0.1515,
+        "calibration_error": 0.05068
+      },
+      "weighted": {
+        "games": 1090,
+        "log_loss": 0.45489,
+        "accuracy": 0.79174,
+        "brier": 0.14783,
+        "calibration_error": 0.052
+      },
+      "team_elo": {
+        "games": 1090,
+        "log_loss": 0.45204,
+        "accuracy": 0.79266,
+        "brier": 0.14651,
+        "calibration_error": 0.04824
+      },
+      "margin": {
+        "games": 1090,
+        "log_loss": 0.4475,
+        "accuracy": 0.79083,
+        "brier": 0.1452,
+        "calibration_error": 0.04563
+      },
+      "weighted_team": {
+        "games": 1090,
+        "log_loss": 0.44512,
+        "accuracy": 0.79083,
+        "brier": 0.14409,
+        "calibration_error": 0.04196
+      },
+      "slow": {
+        "games": 1090,
+        "log_loss": 0.43519,
+        "accuracy": 0.79908,
+        "brier": 0.14023,
+        "calibration_error": 0.0499
+      },
+      "blended_margin": {
+        "games": 1090,
+        "log_loss": 0.43978,
+        "accuracy": 0.78991,
+        "brier": 0.14229,
+        "calibration_error": 0.04716
+      },
+      "simple": {
+        "games": 1090,
+        "log_loss": 0.43691,
+        "accuracy": 0.79725,
+        "brier": 0.14164,
+        "calibration_error": 0.03805
+      },
+      "full": {
+        "games": 1090,
+        "log_loss": 0.43416,
+        "accuracy": 0.80367,
+        "brier": 0.14037,
+        "calibration_error": 0.04464
+      },
+      "combined": {
+        "games": 1090,
+        "log_loss": 0.43681,
+        "accuracy": 0.80275,
+        "brier": 0.14123,
+        "calibration_error": 0.04437
+      }
+    },
+    "college-women": {
+      "latest": {
+        "games": 4581,
+        "log_loss": 0.49153,
+        "accuracy": 0.7625,
+        "brier": 0.16179,
+        "calibration_error": 0.04165
+      },
+      "best": {
+        "games": 4581,
+        "log_loss": 0.49206,
+        "accuracy": 0.76403,
+        "brier": 0.16198,
+        "calibration_error": 0.04202
+      },
+      "weighted": {
+        "games": 4581,
+        "log_loss": 0.48581,
+        "accuracy": 0.7649,
+        "brier": 0.15971,
+        "calibration_error": 0.04009
+      },
+      "team_elo": {
+        "games": 4581,
+        "log_loss": 0.49854,
+        "accuracy": 0.75551,
+        "brier": 0.16583,
+        "calibration_error": 0.01309
+      },
+      "margin": {
+        "games": 4581,
+        "log_loss": 0.45655,
+        "accuracy": 0.78083,
+        "brier": 0.14899,
+        "calibration_error": 0.01094
+      },
+      "weighted_team": {
+        "games": 4581,
+        "log_loss": 0.48542,
+        "accuracy": 0.76446,
+        "brier": 0.16042,
+        "calibration_error": 0.02099
+      },
+      "slow": {
+        "games": 4581,
+        "log_loss": 0.46859,
+        "accuracy": 0.77101,
+        "brier": 0.15401,
+        "calibration_error": 0.01081
+      },
+      "blended_margin": {
+        "games": 4581,
+        "log_loss": 0.46157,
+        "accuracy": 0.77407,
+        "brier": 0.15145,
+        "calibration_error": 0.01013
+      },
+      "simple": {
+        "games": 4581,
+        "log_loss": 0.46127,
+        "accuracy": 0.77298,
+        "brier": 0.15168,
+        "calibration_error": 0.0086
+      },
+      "full": {
+        "games": 4581,
+        "log_loss": 0.45712,
+        "accuracy": 0.77756,
+        "brier": 0.14986,
+        "calibration_error": 0.01219
+      },
+      "combined": {
+        "games": 4581,
+        "log_loss": 0.45705,
+        "accuracy": 0.77909,
+        "brier": 0.14978,
+        "calibration_error": 0.01369
+      }
+    },
+    "college-women-d3": {
+      "latest": {
+        "games": 590,
+        "log_loss": 0.44527,
+        "accuracy": 0.81356,
+        "brier": 0.14144,
+        "calibration_error": 0.09428
+      },
+      "best": {
+        "games": 590,
+        "log_loss": 0.44696,
+        "accuracy": 0.81017,
+        "brier": 0.14218,
+        "calibration_error": 0.09256
+      },
+      "weighted": {
+        "games": 590,
+        "log_loss": 0.43732,
+        "accuracy": 0.82034,
+        "brier": 0.13833,
+        "calibration_error": 0.09365
+      },
+      "team_elo": {
+        "games": 590,
+        "log_loss": 0.42608,
+        "accuracy": 0.78983,
+        "brier": 0.13668,
+        "calibration_error": 0.06321
+      },
+      "margin": {
+        "games": 590,
+        "log_loss": 0.41109,
+        "accuracy": 0.80339,
+        "brier": 0.13182,
+        "calibration_error": 0.02336
+      },
+      "weighted_team": {
+        "games": 590,
+        "log_loss": 0.42198,
+        "accuracy": 0.80339,
+        "brier": 0.13403,
+        "calibration_error": 0.05237
+      },
+      "slow": {
+        "games": 590,
+        "log_loss": 0.41159,
+        "accuracy": 0.80847,
+        "brier": 0.13285,
+        "calibration_error": 0.015
+      },
+      "blended_margin": {
+        "games": 590,
+        "log_loss": 0.40399,
+        "accuracy": 0.80508,
+        "brier": 0.12953,
+        "calibration_error": 0.0319
+      },
+      "simple": {
+        "games": 590,
+        "log_loss": 0.40172,
+        "accuracy": 0.81356,
+        "brier": 0.12799,
+        "calibration_error": 0.04039
+      },
+      "full": {
+        "games": 590,
+        "log_loss": 0.40224,
+        "accuracy": 0.80847,
+        "brier": 0.12821,
+        "calibration_error": 0.0421
+      },
+      "combined": {
+        "games": 590,
+        "log_loss": 0.40293,
+        "accuracy": 0.81864,
+        "brier": 0.12808,
+        "calibration_error": 0.03999
+      }
+    }
+  }
+}

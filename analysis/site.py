@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from analysis.backtest import DB_PATH
+from analysis.college_strength import DIVISIONS as COLLEGE_DIVISIONS
 from analysis.box_scores import STAT_FIELDS as BOX_STAT_FIELDS
 from analysis.field_strength import TIER_NAMES as FIELD_TIER_NAMES
 from analysis.field_strength import classify as classify_strength
@@ -433,6 +434,14 @@ def build():
         "best": load_csv("team_elo_best.csv"),
         "upcoming": load_csv("team_elo_upcoming.csv"),
     }
+    forecast_path = DATA_DIR / "college_strength.csv"
+    forecast_divs = []
+    if RATING_NAME == "Elo" and forecast_path.exists():
+        college = load_csv(forecast_path.name)
+        forecast_divs = [DIVCODE[d] for d in COLLEGE_DIVISIONS]
+        for basis, rows in clubs.items():
+            clubs[basis] = [r for r in rows if r["division"] not in COLLEGE_DIVISIONS]
+        clubs["completed"].extend(college)
     coach_path = DATA_DIR / "coach_elo.csv"
     coaches = load_csv("coach_elo.csv") if coach_path.exists() else []
     coach_metrics_path = DATA_DIR / "coach_metrics.json"
@@ -471,6 +480,8 @@ def build():
     version_inputs = (DB_PATH, euf_db, hist_path) + (
         (role_path,) if role_path.exists() else ()
     )
+    if forecast_divs:
+        version_inputs += (forecast_path,)
     asset_version = sidecar_version(version_inputs)
 
     # Gender-matching group, decided in identity.resolve and carried on
@@ -534,8 +545,8 @@ def build():
         row.append(0 if row[0] in played else 1)
         row.append(source)
     tourneys["strengthNotes"] = FIELD_TIER_NAMES
-    # Tournament forecasts use the strongest current roster rating when it
-    # exists, falling back to the latest completed roster for older or
+    # College simulations use the same predictive ratings as the table.
+    # Other divisions retain the best roster with a completed fallback for
     # unranked entrants. Ratings are local to each event's field so the
     # sidecar remains self-contained and can be simulated offline.
     rating_by_div = {}
@@ -648,9 +659,13 @@ def build():
         # Club rows carry both names: `club` as USAU prints it and `club_key`,
         # the model identity the drill-down opens on. Ranks are per division,
         # so the table shows one division at a time.
+        "forecastDivs": forecast_divs,
+        "forecastScales": {d: scale_by_div[d] for d in forecast_divs},
         "clubs": {k: [[int(r["rank"]), r["club"], float(r["elo"]),
                        int(r["roster_size"]), r["roster_event"],
                        DIVCODE.get(r["division"], 0), r["club_key"]]
+                      + ([r["last_played"], r["record"], r["evidence"]]
+                         if "last_played" in r else [])
                       for r in v] for k, v in clubs.items()},
         "coaches": [[r["coach"], r["coach_key"], float(r["impact_elo"]),
                      float(r["results_elo"]), int(r["games"]), int(r["teams"]),
@@ -1265,7 +1280,7 @@ button.dpin.on{border-color:var(--accent);color:var(--ink)}
   __COLLEGE_FINALS__
   <div class="bar">
     <select id="rtype">
-      <option value="club">Club teams</option>
+      <option value="club">Teams</option>
       <option value="player">Players</option>
       <option value="coach">Coaches</option>
     </select>
@@ -1276,7 +1291,7 @@ button.dpin.on{border-color:var(--accent);color:var(--ink)}
   </div>
   <div id="clubRankings">
     <div class="bar">
-      <input type="search" id="cq" placeholder="Search club…" autocomplete="off">
+      <input type="search" id="cq" placeholder="Search team…" autocomplete="off">
       <select id="clubView" aria-label="Club rankings view">
         <option value="ranking">Ranking table</option>
         <option value="matrix">Results matrix</option>
@@ -1305,10 +1320,13 @@ button.dpin.on{border-color:var(--accent);color:var(--ink)}
       </span>
       <span class="count" id="ccount"></span>
     </div>
+    <p class="note" id="strengthNote" hidden></p>
     <div id="clubTableWrap">
       <table><thead><tr>
         <th class="n">#</th><th>Club</th><th>Division</th><th class="n">Elo</th>
-        <th class="n">Roster</th><th>Rated off</th>
+        <th class="n" id="sizeHead">Roster</th><th id="sourceHead">Rated off</th>
+        <th id="evidenceHead" hidden>Evidence</th>
+        <th class="n" id="winHead" hidden>Win chance</th>
         <th class="n" id="h2hHead" hidden>W–L</th>
       </tr></thead><tbody id="ctb"></tbody></table>
       <p class="note" id="h2hNote" hidden></p>
@@ -1560,6 +1578,8 @@ document.querySelectorAll('nav button').forEach(
   b => b.onclick = () => showTab(b.dataset.t));
 function drawRankings() {
   const type = $('#rtype').value;
+  $('#ryear').options[0].textContent = type === 'club' && $('#rdiv').value !== '50'
+    ? 'Current strength' : 'All years';
   if (type !== 'club' && $('#rdiv').value === String(DIVCODE_UFA))
     $('#rdiv').value = 'all';
   $('#clubRankings').hidden = type !== 'club';
@@ -1575,8 +1595,10 @@ $('#ryear').onchange = drawRankings;
 
 const heldOut = D.metrics.held_out_2024_2025;
 $('#sub').textContent =
-  `Every player carries a personal Elo across seasons; a club's rating is the ` +
-  `softmax-weighted mean of its event roster. Rankings and Trends span ` +
+  (D.forecastDivs.length
+    ? 'College men’s and women’s ratings combine player Elo with opponent-adjusted results. '
+    : 'Team ratings use player Elo from event rosters. ') +
+  `Rankings and Trends span ` +
   `${NDIV} USAU and EUF divisions — ${NDIV_LIST}. PUL, WUL, and UFA team ` +
   `seasons are also available from the Rankings division picker; PUL and WUL ` +
   `are available in Trends. Tournaments includes USAU and selected official WFDF events.` +
@@ -1779,7 +1801,8 @@ function drawUfa() {
   $('#ufaRankings').hidden = false;
   $('#cnote').hidden = true;
   $('#ufanote').hidden = false;
-  $('#basis').disabled = true;
+  $('#basis').hidden = true;
+  $('#strengthNote').hidden = true;
   $('#clubView').disabled = true;
   $('#h2hControl').hidden = true;
   $('#ufatb').innerHTML = rows.map(r => {
@@ -1815,12 +1838,24 @@ function drawClubs() {
   $('#basis').disabled = false;
   $('#clubView').disabled = false;
   $('#h2hControl').hidden = $('#clubView').value === 'matrix';
-  const basis = $('#basis').value;
   const year = $('#ryear').value;
   const historical = year !== 'all';
   const div = $('#rdiv').value;
   const q = $('#cq').value.trim().toLowerCase();
   const matrixView = $('#clubView').value === 'matrix';
+  const college = D.forecastDivs.includes(+div);
+  const forecast = !historical && college;
+  const mixedList = div === 'all' && D.forecastDivs.length > 0;
+  $('#basis').hidden = historical || college || mixedList;
+  if ($('#basis').hidden) $('#basis').value = 'completed';
+  const basis = $('#basis').value;
+  $('#sizeHead').textContent = forecast ? 'Last 10' : 'Roster';
+  $('#sourceHead').textContent = forecast ? 'Last played' : 'Roster event';
+  $('#evidenceHead').hidden = !forecast;
+  $('#strengthNote').hidden = historical || matrixView || !(college || mixedList);
+  $('#strengthNote').textContent = forecast
+    ? 'Current strength estimates who would win at the next tournament. It combines player Elo from recent rosters with scoring margins adjusted for opponent strength. Last 10 covers up to ten games since August. Select a head-to-head opponent for win probabilities.'
+    : 'College men’s and women’s teams use current strength. Other teams use roster Elo. Select a division for meaningful comparisons.';
 
   if (historical && !HREADY) {
     $('#ccount').textContent = 'Loading club history…';
@@ -1853,6 +1888,12 @@ function drawClubs() {
   const timeFrame = $('#h2hTimeframe').value;
   const selected = matrixView ? '' : updateH2HControls(pop, historical, year);
 
+  const opponent = forecast && selected ? pop.find(r => r.row[6] === selected)?.row : null;
+  $('#winHead').hidden = !opponent;
+  if (opponent) {
+    $('#winHead').textContent = 'Win chance';
+    $('#strengthNote').textContent = `Win chance estimates each team's probability of beating ${opponent[1]} today. The time frame filters only past results. Fall predictions have been less reliable than spring predictions.`;
+  }
   const rankOf = new Map();
   pop.forEach((r, i) => rankOf.set(r, i + 1));
   const rows = q ? pop.filter(r => {
@@ -1887,19 +1928,34 @@ function drawClubs() {
         h2hTeamCell(r, historical, selected, year, timeFrame) + `</tr>`;
     }
     const p = r.row;
+    const odds = opponent && p[6] !== selected
+      ? (100 / (1 + 10 ** ((opponent[2] - p[2]) / D.forecastScales[p[5]]))).toFixed(1) + '%'
+      : '—';
     const scope = div === 'all' ? 'the overall list' : `${DIVLABEL[p[5]]} clubs`;
     return `<tr><td class="rk" title="#${rankOf.get(r)} of ${scope}">` +
       `${rankOf.get(r)}</td>` +
       `<td><span class="nmlink" data-club="${esc(p[6])}">${esc(p[1])}</span></td>` +
       `<td><span class="tag">${esc(EDIVL[p[5]] || '')}</span></td>` +
-      `<td class="n">${p[2].toFixed(0)}</td><td class="n">${p[3]}</td>` +
-      `<td class="muted" style="font-size:13px">${esc(p[4])}</td>` +
+      `<td class="n">${p[2].toFixed(0)}</td>` +
+      (forecast
+        ? `<td class="n">${esc(p[8])}</td><td>${esc(p[7])}</td>` +
+          `<td title="${esc(p[4])} · ${p[3]} listed"><span class="tag">${esc(p[9])}</span></td>`
+        : `<td class="n">${p[3]}</td><td class="muted" style="font-size:13px">${esc(p[4])}</td>`) +
+      (opponent ? `<td class="n"><b>${odds}</b></td>` : '') +
       h2hTeamCell(r, historical, selected, year, timeFrame) + `</tr>`;
   }).join('');
   const what = div === 'all' ? 'clubs' : `${DIVLABEL[div]} clubs`;
   $('#ccount').textContent = q
     ? `${rows.length} of ${pop.length} ${what} match`
     : `${pop.length.toLocaleString()} ${what}`;
+  if (forecast) {
+    $('#cnote').textContent = 'Prior season means no results since August. Partial roster means fewer than ten players listed. Limited means fewer than seven games this season or a gap of over 90 days. These labels describe the data available, not win probabilities.';
+    return;
+  }
+  if (mixedList && !historical) {
+    $('#cnote').textContent = 'Roster size and event describe the latest listing. College estimates also use earlier rosters and team results. Cross-division Elo differences do not predict matchups.';
+    return;
+  }
   $('#cnote').textContent = (historical
     ? `Showing each club after its last ${year} event in ` +
       `${div === 'all' ? 'all divisions' : EDIVL[div]}.`
@@ -2433,7 +2489,7 @@ function applyHistory(h) {
   const ryear = $('#ryear');
   if (ryear) {
     const selected = ryear.value;
-    ryear.innerHTML = '<option value="all">All years</option>' +
+    ryear.innerHTML = `<option value="all">${ryear.options[0].textContent}</option>` +
       [...SEASONS].reverse().map(y =>
         `<option value="${y}">${y}</option>`).join('');
     ryear.value = SEASONS.includes(+selected) ? selected : 'all';
@@ -3048,7 +3104,8 @@ function ufaRosterPane(ckey, season) {
 function rosterPane(ckey, season) {
   if (UFA_BY_KEY.has(ckey)) return ufaRosterPane(ckey, season);
   const grp = rosterSeasons(ckey).find(g => g.season === season) || {eis: []};
-  const br = season === BSEASON ? BR[ckey] : null;
+  const forecast = grp.eis.some(i => D.forecastDivs.includes(HEV[i][3]));
+  const br = season === BSEASON && !forecast ? BR[ckey] : null;
   const seen = new Map();
   grp.eis.forEach(ei => rosterOf(ckey + '|' + ei).forEach(
     i => seen.set(i, (seen.get(i) || 0) + 1)));
@@ -3214,15 +3271,14 @@ function openDetail(kind, key, opts) {
                  `roster ${row.roster.length}`,
                  `${row.wins}–${row.losses} in ${row.year}`);
     } else {
-      // A college team, or a club inactive in 2026, is in no basis table at all;
-      // it still has a trajectory, so show that and omit the rank. Matched on
-      // the model KEY, never the printed name: three divisions share names, and
-      // matching "Phoenix" by name opens the men's row on the women's club.
+      // Prefer the selected division when one program plays both open and D-III events.
       const tbl = D.clubs[$('#basis').value] || [];
-      const row = tbl.find(r => r[6] === ckey);
+      const row = tbl.find(r => r[6] === ckey && r[5] === +$('#rdiv').value)
+        || tbl.find(r => r[6] === ckey);
       if (row) {
         const n = tbl.filter(r => r[5] === row[5]).length;
-        parts.push(`Elo <b>${row[2].toFixed(0)}</b>`, `roster ${row[3]}`,
+        parts.push(`${row[7] ? 'Current strength' : 'Elo'} <b>${row[2].toFixed(0)}</b>`,
+                   row[7] ? `last played ${esc(row[7])} · ${esc(row[9])}` : `roster ${row[3]}`,
                    `#${row[0]} of ${n} ${DIVLABEL[row[5]]} clubs`);
       }
     }
@@ -3233,7 +3289,7 @@ function openDetail(kind, key, opts) {
   const peak = pts.length ? Math.max(...pts.map(p => p.elo)) : null;
   const peakAt = pts.find(p => p.elo === peak);
   if (peak !== null) parts.push(
-    `peak <b>${peak}</b> after ${esc(peakAt.event)} (${peakAt.date})`);
+    `${kind === 'c' && !UFA_BY_KEY.has(ckey) ? 'Historical roster peak' : 'peak'} <b>${peak}</b> after ${esc(peakAt.event)} (${peakAt.date})`);
   const pinHead = kind === 'p'
     ? `<button class="act dpin${PINNED.has(String(key)) ? ' on' : ''}" data-pinid="${esc(String(key))}">` +
       `${PINNED.has(String(key)) ? '\u{1F4CC} Pinned' : '\u{1F4CC} Pin'}</button>`
@@ -3249,6 +3305,8 @@ function openDetail(kind, key, opts) {
       : kind === 'c' && UFA_BY_KEY.has(ckey)
         ? `Each point is the rating after one UFA game. ${pts.length} games on record; ` +
           `click one in the table for its score`
+        : kind === 'c' && pts.some(p => D.forecastDivs.includes(p.div))
+        ? 'The chart shows roster Elo after each event. Current strength also accounts for opponent-adjusted results. Open an event for scores.'
         : `Each point is the rating after that event — a weekend tournament is one ` +
           `step, not one point per game. ${pts.length} event${pts.length === 1 ? '' : 's'} ` +
           `on record; click one in the table for the games behind it`) +

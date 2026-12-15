@@ -448,7 +448,7 @@ def load_maps(con):
 
 
 def replay(model_kind: str, games, rosters, clubs, cfg: EloConfig,
-           stat_events=None, on_game=None, on_stats=None):
+           stat_events=None, on_game=None, on_stats=None, before_day=None):
     """Returns records of (season, expected, outcome) and the final model.
 
     stat_events (from load_stat_events) are ingested strictly walk-forward:
@@ -478,6 +478,7 @@ def replay(model_kind: str, games, rosters, clubs, cfg: EloConfig,
     records = []
     max_season = None
 
+    previous_day = None
     for g in games:
         gdate = g.get("date") or g["sort"][0]
         while si < len(stats) and stats[si][0] < gdate:
@@ -496,6 +497,9 @@ def replay(model_kind: str, games, rosters, clubs, cfg: EloConfig,
                     model.new_season()
         max_season = g["season"] if max_season is None else max(max_season, g["season"])
 
+        if before_day is not None and previous_day != gdate:
+            before_day(gdate, model)
+            previous_day = gdate
         season = g["season"]
         division = g.get("division", "club-men")
         if model_kind == "player":

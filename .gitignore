@@ -57,3 +57,7 @@ data/*
 # UFA -> USAU identity links, and its manual review queue
 !data/ufa_links.csv
 !data/ufa_link_audit.csv
+
+# Current college forecasts and walk-forward evaluation
+!data/college_strength.csv
+!data/college_metrics.json

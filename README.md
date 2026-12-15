@@ -13,6 +13,63 @@ opening rating falls out of whoever is on its roster.
 
 Full plan: `USAU_by_player_elo.md`.
 
+## College current strength
+
+Choose a men's or women's college division under **Teams**. The default
+estimates strength for the next tournament. Select a head-to-head opponent
+to see each team's win probability against it. Historical years and the
+team chart still show event roster Elo. The model covers the open and D-III
+tables for each gender. College mixed remains roster-based.
+
+The table includes teams with a played event and listed roster in that
+division in the past 365 days. A program carries results between open and
+D-III events within its gender. August begins a new competitive year, except
+for the delayed 2021 championships. The last ten games and evidence labels
+describe coverage in that competitive year. They are not confidence intervals.
+
+The model combines current player Elo from earlier rosters with team Elo
+and opponent-adjusted margins. Each appearance receives 62% of the weight
+of the next more recent one, with a 0.35 multiplier per season boundary and
+a squared size discount below 14 players. The roster window extends 400 days
+back from the latest listing. Team results update at three speeds using score
+difference divided by total points. All three estimates regress toward average
+at turnover. A ridge logistic regression combines team differences without
+a home advantage. Within a division the usual Elo formula recovers its win
+probability. The 1400 reference point is arbitrary across divisions.
+
+### Next-tournament backtest
+
+Every game in a tournament uses the same pre-event information. The tested
+roster baselines use only previously played events, including the most recent
+year with a listing for teams returning after an offseason. The best-roster
+baseline requires at least 80% of that year's largest squad. Ties update
+ratings but are excluded from binary scoring. The first two years warm up
+the model. We fit on 2016–23, compared candidates on 2024 log loss and refit
+through 2024. The table covers 13,597 games in 2025–26 with prior rosters on
+both sides. All baselines receive their own fitted probability scale.
+
+| Predictor | Accuracy | Log loss | Brier score |
+| --- | ---: | ---: | ---: |
+| Latest roster | 74.73% | 0.5092 | 0.1694 |
+| Best full roster | 74.64% | 0.5091 | 0.1693 |
+| Weighted rosters | 75.26% | 0.5028 | 0.1668 |
+| Team Elo | 73.99% | 0.5154 | 0.1729 |
+| Current strength | 76.19% | 0.4800 | 0.1588 |
+
+The new model improved log loss in all four divisions. On 578 fall games
+alone, log loss was 0.6569 versus 0.6575 for latest and 0.6556 for best.
+Fall probabilities were overconfident. Treat them cautiously. The holdout
+applies to this new model. The underlying player ratings and resolved
+identities come from the existing project, which has used historical data
+for its own model development.
+
+Running `python -m analysis.rankings` writes [college strengths](data/college_strength.csv)
+and [coefficients and scores](data/college_metrics.json). The report includes
+all 14,064 test games with cold starts, January–February and fall subsets,
+and calibration error in ten-point favorite probability bins.
+`python -m analysis.site` uses the same strengths for the table and tournament
+simulations. Simulations of past events use today's strengths.
+
 ## Coach ratings
 
 USAU's GraphQL team metadata supplies the published coaching staff. Two
@@ -452,12 +509,9 @@ bridged through mixed, so one list is arithmetically sound even where it is
 not a prediction — club men's and college teams never play, so #4 above #5
 across that line settles nothing. The number shown is the club's position in
 whatever is selected, with its rank inside its own division on the tooltip,
-exactly as the player table works. College's three roster bases carry less
-information than a club division's, because a college squad is registered for
-the season more often than for the event: in 2025, 57% of D-III clubs and 18%
-of college ones filed an identical roster at every event they entered, against
-1-4% across the club divisions. Less discriminating, not meaningless — the
-other 43% and 82% do vary. **Players**
+exactly as the player table works. For college men's and women's teams, the current table uses the
+predictive model described above. The roster alternatives remain available
+for other divisions. **Players**
 follows the "2026 rosters only" toggle: with it on you get players in the
 division NOW, with it off anyone who ever played it. Nobody is listed in two
 CLUB divisions at once — men's, mixed and women's are alternatives, so the

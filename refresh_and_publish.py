@@ -29,6 +29,8 @@ PUBLISHED_PATHS = (
     "data/coach_elo.csv",
     "data/coach_metrics.json",
     "data/player_roles.csv",
+    "data/college_metrics.json",
+    "data/college_strength.csv",
     "data/team_elo.csv",
     "data/team_elo_best.csv",
     "data/team_elo_upcoming.csv",
@@ -74,6 +76,7 @@ def pipeline_commands(seasons: Sequence[int]) -> tuple[tuple[str, ...], ...]:
             "tests/test_refresh.py",
             "tests/test_tournaments.py",
             "tests/test_site_assets.py",
+            "tests/test_college_strength.py",
         ),
     )
 

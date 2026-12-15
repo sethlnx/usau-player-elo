@@ -9,6 +9,7 @@ Usage: python -m analysis.rankings
 """
 
 import csv
+from datetime import date
 import json
 import math
 import sqlite3
@@ -18,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from analysis.college_strength import CollegeReplay, publish as publish_college
 from analysis.backtest import (DB_PATH, load_games, load_maps,
                                load_stat_events, load_ufa_games, replay)
 from analysis.coaches import MIN_GAMES as COACH_MIN_GAMES, CoachRatings, load_assignments
@@ -1368,9 +1370,11 @@ def main(cfg: EloConfig | None = None, replay_fn=replay,
             snaps[("p", pid)][eid] = (round(rating), prev_club or club or "")
             last_rating[pid] = rating
 
+    college = CollegeReplay(con, games, rosters, clubs) if replay_fn is replay else None
     records, model = replay_fn(
         "player", games, rosters, clubs, cfg, stat_events, on_game=capture,
         on_stats=capture_stats,
+        **({"before_day": college.before_day} if college else {}),
     )
 
     latest = last_appearance(con)
@@ -1585,6 +1589,10 @@ def main(cfg: EloConfig | None = None, replay_fn=replay,
                 total += len(rated)
         print(f"wrote {team_out} ({total} teams across {len(TEAM_DIVISIONS)} "
               f"divisions, season {season}, {basis} rosters)")
+    if college:
+        as_of = date.today().isoformat()
+        publish_college(college.snapshot(model, as_of), output_dir, cfg.division_scale,
+                        college.listings(as_of, team_display))
     write_history(
         con, games, rosters, clubs, snaps, game_deltas, model, season,
         coach_snaps, coach_names, european, output_dir,
