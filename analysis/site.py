@@ -64,6 +64,7 @@ BOX_GLOBAL = "__USAU_BOX_SCORES__"
 # every rebuild churns the whole directory; per-season is ten files of 12-65 KB
 # and a session that stays inside one year pays once.
 TDET_DIR = OUT.parent / "t"
+NATIONALS_ARCHIVE = Path(__file__).resolve().parents[1] / "data/club_nationals_archive.json"
 TDET_GLOBAL = "__USAU_TDET__"
 
 SIDECAR_GENERATORS = (
@@ -370,6 +371,37 @@ def college_finals(tourneys):
             + "".join(cards) + "</div></div>")
 
 
+def add_archived_results(tourneys, buckets):
+    """Append to the browser only, after ratings, forecasts and history are frozen."""
+    events, teams, series = (tourneys[k] for k in ('events', 'teams', 'series'))
+    names = {name: i for i, name in enumerate(teams)}
+    club_codes = {DIVCODE['club-' + d] for d in ('men', 'women', 'mixed')}
+    sid = next((e[9] for e in events if e[3] in club_codes and
+                e[1] == 'USA Ultimate National Championships'), len(series))
+    if sid == len(series):
+        series.append(['Club Nationals', []])
+    series[sid][0] = 'Club Nationals'
+    siblings = series[sid][1]
+    existing = {(events[i][2], events[i][3]) for i in siblings}
+    for record in json.loads(NATIONALS_ARCHIVE.read_text(encoding='utf-8')):
+        year, division = record['year'], record['division']
+        code = DIVCODE['club-' + division]
+        if (year, code) in existing:
+            continue  # Prefer a fully imported event if one becomes available.
+        champion = record['places'][0][1]
+        if champion not in names:
+            names[champion] = len(teams)
+            teams.append(champion)
+        i = len(events)
+        name = 'UPA Championships' if year < 2010 else 'USA Ultimate National Championships'
+        events.append([f'nationals-{year}-{division}', name, year, code,
+                       record['start'], record['end'], 'Sarasota, FL', len(record['places']),
+                       4, sid, names[champion], None, '', 0, 'archive'])
+        siblings.append(i)
+        buckets[year][i] = {'archive': record}
+    siblings.sort(key=lambda i: (events[i][2], events[i][3]))
+
+
 def write_views(directory, payload, core):
     """Move optional screens off the critical path. Fingerprint each independently."""
     payload["seasons"] = sorted({e[2] for e in core["events"]}, reverse=True)
@@ -483,7 +515,7 @@ def build():
     ufa = load_ufa_payload(
         con, {int(r["player_id"]): r for r in all_players}, history, role_rows,
     )
-    version_inputs = (DB_PATH, euf_db, hist_path) + (
+    version_inputs = (DB_PATH, euf_db, hist_path, NATIONALS_ARCHIVE) + (
         (role_path,) if role_path.exists() else ()
     )
     if forecast_divs:
@@ -608,6 +640,8 @@ def build():
         name = tourneys["teams"][row[10]] if row[10] >= 0 else None
         event_meta[i] = [(verdict or [None, ""])[0], (verdict or [None, ""])[1],
                          alias.get(name, name)]
+
+    add_archived_results(tourneys, tbuckets)
 
     # The trajectory corpus, sliced into a resident core and three lazy tiers.
     # Player names come from the ranked table rather than history.json's own
@@ -1831,6 +1865,11 @@ function renderRows(selector, rows, markup) {
   append();
 }
 
+function coverageNote(year, div) {
+  return +year >= 2011 && +year <= 2013 && ['all', '0', '3', '4'].includes(String(div))
+    ? ` Club coverage: ${+year === 2011 ? 'Nationals only' : 'U.S. Open and Nationals only'}.`
+    : '';
+}
 function drawClubs() {
   const ufa = String(DIVCODE_UFA) === $('#rdiv').value;
   if (ufa && ($('#ryear').value !== 'all' || !D.forecastDivs.includes(DIVCODE_UFA))) {
@@ -1957,7 +1996,7 @@ function drawClubs() {
   }
   $('#cnote').textContent = (historical
     ? `Showing each club after its last ${year} event in ` +
-      `${div === 'all' ? 'all divisions' : EDIVL[div]}.`
+      `${div === 'all' ? 'all divisions' : EDIVL[div]}.` + coverageNote(year, div)
     : CNOTE[basis] + ' ' + COLLEGE_NOTE) + EU_ROSTER_NOTE;
 }
 $('#h2hTeam').onchange = drawClubs;
@@ -2337,7 +2376,7 @@ function drawPlayers() {
     const division = div === 'all' ? 'all divisions' : EDIVL[div];
     $('#pnote').textContent =
       `Showing each player's Elo after their last ${year} event in ${division}. ` +
-      `Historical uncertainty bands are not available.`;
+      `Historical uncertainty bands are not available.` + coverageNote(year, div);
   } else if (statsOn) {
     $('#pnote').textContent =
       `${PLAYER_STATS_META.season || 2026} cumulative UFA player statistics through ` +
@@ -3545,7 +3584,7 @@ const strCell = e => strChip(e[3], e[11], e[12]);
 
 /* The division's own ladder, with the event's rung marked. A letter whose
    threshold is invisible is a riddle, and these thresholds MOVE: an S is the
-   weakest championship that division has held, a different average Elo in
+   weakest championship in the calibration period (club: 2014+), a different average Elo in
    college than in club men's. D has no threshold — it is "below C". */
 function strBar(div, letter) {
   const cuts = STRCUT[div];
@@ -3604,6 +3643,7 @@ function drawEvents() {
       ` - ${esc(e[1])}</div>` +
       `<div class="evloc">${esc(e[6] || 'Location unavailable')}</div>` +
       `<div class="evfacts"><span class="evfact"><b>Winner</b> ${ch}</span>` +
+      (e[14] === 'archive' ? '<span class="evfact">Results only</span>' : '') +
       `<span class="evfact"><b>Teams</b> ${e[7]}</span>` +
       `<span class="evfact"><b>Editions</b> ${n}</span></div></button>`;
   }).join('');
@@ -3667,6 +3707,20 @@ function evTeamCell(name) {
     ? `<span class="nmlink" data-club="${esc(k)}">${esc(name)}</span>` : esc(name);
 }
 
+function archiveTable(record) {
+  const render = ([stage, a, b, x, y]) =>
+    `<tr><td>${esc(stage)}</td><td>${esc(a)}</td><td class="n">${x}–${y}</td><td>${esc(b)}</td></tr>`;
+  const final = record.games.find(g => g[0] === 'Final');
+  const rest = record.games.filter(g => g !== final);
+  return `<h3 class="sect">Championship final</h3><table><tbody>${render(final)}</tbody></table>` +
+    `<h3 class="sect">Final standings</h3><table><thead><tr><th>Place</th><th>Team</th></tr></thead>` +
+    `<tbody>${record.places.map(([rank, team]) =>
+      `<tr><td>${esc(rank)}</td><td>${esc(team)}</td></tr>`).join('')}</tbody></table>` +
+    `<details><summary>Other reported scores (${rest.length})</summary><div class="evscroll">` +
+    `<table><thead><tr><th>Stage</th><th>Team</th><th class="n">Score</th><th>Team</th></tr></thead>` +
+    `<tbody>${rest.map(render).join('')}</tbody></table></div></details>`;
+}
+
 /* The header is drawable from the event row alone — date, place, division,
    tier, size and champion all live there — so it paints at once and only the
    games wait on the season bucket. `curEvent` is claimed up front rather than
@@ -3681,7 +3735,9 @@ function drawTournament(i) {
                  `${e[7]} teams`].filter(Boolean).map(esc);
   // The grade gets the same chip it has in the list, and says out loud that
   // the bar it cleared is this DIVISION's, since that bar moves.
-  const grade = e[12]
+  const grade = e[14] === 'archive'
+    ? 'Results only · Incomplete rosters. These games do not affect Elo.'
+    : e[12]
     ? `<span class="fs fs${e[12]}">${e[12]}</span> ${e[11]} ` +
       `<span class="muted">average Elo \u00b7 ${EDIVL[e[3]]} field</span>`
     : `<span class="muted">field ungraded</span>`;
@@ -3689,7 +3745,7 @@ function drawTournament(i) {
                         : 'no champion on record');
   $('#tvhead').innerHTML = `<h2>${esc(e[1])}</h2>` +
     `<div class="meta">${facts.join(' \u00b7 ')}</div>` +
-    `<div class="meta fsline">${grade}${strBar(e[3], e[12])}</div>`;
+    `<div class="meta fsline">${grade}${e[14] === 'archive' ? '' : strBar(e[3], e[12])}</div>`;
   if (!det) {
     const st = tierState('t', e[2]), settled = st === 'ok' || st === 'fail';
     const retry = settled && !TREFRESH.has('t/' + e[2]);
@@ -3709,10 +3765,10 @@ function drawTournament(i) {
     return;
   }
   const nm = l => ETM[det.t[l]];
-  let html = '';
+  let html = det.archive ? archiveTable(det.archive) : '';
   // Pools, lettered in playing order. A pool whose teams have already played
   // in an earlier one is a placement round robin, and says so.
-  if (det.p.length) {
+  if (det.p?.length) {
     html += `<h3 class="sect">Pool play <span class="muted">\u2014 recovered ` +
       `from the results; USAU publishes no pool labels worth the name</span></h3>` +
       `<div class="grid">` + det.p.map(([later, gs], pi) => {
@@ -3742,7 +3798,7 @@ function drawTournament(i) {
   // merged — the 2026 Lehigh men's draw shows "Championship bracket" and
   // "Championship bracket · flight 2" instead of the same heading twice.
   const seen = {};
-  html += det.b.map(b => {
+  html += (det.b || []).map(b => {
     const n = (seen[b[0]] = (seen[b[0]] || 0) + 1);
     const total = det.b.filter(x => x[0] === b[0]).length;
     return evBracket(b[0], b[1], b[2], nm, det, total > 1 ? n : 0);
@@ -3750,7 +3806,7 @@ function drawTournament(i) {
 
   // What is left is only what no bracket claimed: crossovers, play-ins, and
   // anything the label placed nowhere.
-  const extra = det.o;
+  const extra = det.o || [];
   if (extra.length) {
     html += `<h3 class="sect">Placement &amp; other games <span class="muted">` +
       `\u2014 crossovers, play-ins, and anything the organiser's own label ` +
@@ -3766,7 +3822,7 @@ function drawTournament(i) {
           `<td class="n">${Math.max(g[2], g[3])}\u2013${Math.min(g[2], g[3])}</td></tr>`;
       }).join('') + `</tbody></table>`;
   }
-  if (!det.p.length && !det.b.length && !det.o.length)
+  if (!det.archive && !det.p.length && !det.b.length && !det.o.length)
     html += `<p class="muted">No completed games on record for this event.</p>`;
 
   // The series history. Shown whenever there is more than this instance —
@@ -3819,6 +3875,11 @@ function drawTournament(i) {
     $('#scount').textContent = $('#sbody').children.length;
   };
   if (sd) $('#scount').textContent = $('#sbody').children.length;
+  if (det.archive) {
+    $('#tvnote').innerHTML = `Sources: <a href="${esc(det.archive.standings)}">USA Ultimate standings</a>` +
+      ` · <a href="${esc(det.archive.scores)}">Ultiarchive scores</a>. Only reported scores are shown.`;
+    return;
+  }
   $('#tvnote').innerHTML =
     `USAU publishes a flat fixture list per event and nothing about its shape, ` +
     `so the shape here is <b>recovered</b>. A pool is a set of teams that have ` +
@@ -4596,6 +4657,7 @@ $('#tnote').textContent =
 
 function eventNotes() {
 $('#enote').innerHTML =
+  `Club Nationals from 2005–2010 are results only. Club ratings start with 2011 Nationals. ` +
   `Every event in the corpus with a completed game, plus scheduled future ` +
   `events whose games have not started: ${EVS.length.toLocaleString()} across ` +
   `${ESER.length.toLocaleString()} tournament series. Click a row for that ` +
@@ -4620,7 +4682,7 @@ $('#enote').innerHTML +=
   `results are not evidence of a tournament.<br>` +
   `<b>The bars are per division</b>, pinned at both ends to that division's ` +
   `own record. <span class="fs fsS">S</span> is the <i>weakest national ` +
-  `championship it has ever held</i>, so every Nationals is S and stays one — ` +
+  `championship in the calibration period</i> (club: 2014 onward) — ` +
   `a thinner championship later becomes the new floor rather than dropping ` +
   `out. <span class="fs fsC">C</span> is its <i>median event</i>, and A and B ` +
   `split the gap. So an S says "the average team here was as strong as the ` +

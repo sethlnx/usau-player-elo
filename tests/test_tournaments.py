@@ -1,11 +1,26 @@
 import sqlite3
 import unittest
 
-from analysis.tournaments import build, decompose
+from analysis.tournaments import build, decompose, series_key
 from scraper.build_db import SCHEMA
 
 
 class TournamentPublicationTests(unittest.TestCase):
+    def test_club_nationals_series_excludes_college(self):
+        key = series_key('USA Ultimate National Championships 2021')
+        self.assertEqual(key, series_key('2024 USA Ultimate Club Championships'))
+        self.assertEqual(key, series_key('2025 USA Ultimate Club Nationals'))
+        self.assertNotEqual(key, series_key('D-I College Championships'))
+
+    def test_play_in_does_not_hide_first_place_final(self):
+        games = [dict(home='A', away='B', hs=15, done=True, stage='1st Place',
+                      ord=2, **{'as': 10}),
+                 dict(home='C', away='D', hs=15, done=True, stage='Pro Flight Play-In / 7th Place',
+                      ord=1, br='Play-in', bround=0, place=None, **{'as': 9})]
+        _, brackets, _ = decompose(games)
+        self.assertEqual({kind: rounds[-1][0]['home'] for kind, _, rounds in brackets},
+                         {'champ': 'A', '7th': 'C'})
+
     def setUp(self):
         self.con = sqlite3.connect(":memory:")
         self.con.executescript(SCHEMA)

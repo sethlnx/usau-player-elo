@@ -175,6 +175,10 @@ def cutoffs(history, scores):
     for i, m in scores.items():
         by_div[events[i][3]].append(m)
         name = events[i][1]
+        # 2011–13 club coverage is Nationals / US Open only. These draws
+        # have no regular-season lead-in and must not reset the S floor.
+        if events[i][3] in (0, 3, 4) and events[i][2] < 2014:
+            continue
         if CHAMPIONSHIP_RE.search(name) and not NOT_CHAMPIONSHIP_RE.search(name):
             champs[events[i][3]].append(m)
     overall = min([m for ms in champs.values() for m in ms] or [0])

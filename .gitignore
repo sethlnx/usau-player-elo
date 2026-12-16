@@ -66,3 +66,6 @@ data/*
 
 # Player model comparison on the frozen evaluation windows
 !data/player_experiments.json
+
+# Reviewed results only. No incomplete UPA roster records enter the model.
+!data/club_nationals_archive.json

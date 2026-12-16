@@ -3,14 +3,14 @@
     "beach-grandmasters-men": {
       "training_games": 146,
       "weights": {
-        "weighted": 0.007897946,
-        "team_elo": 0.2246685548,
-        "margin": 1.4654201446,
-        "fast_margin": -0.529808334,
-        "season_weighted": 0.1884174017,
-        "size_adjusted": 0.0233074948,
-        "has_roster": 0.2685126991,
-        "slow_margin": 1.0985174638
+        "weighted": 0.0047512631,
+        "team_elo": 0.2166900969,
+        "margin": 1.4072228318,
+        "fast_margin": -0.5046139636,
+        "season_weighted": 0.1908253185,
+        "size_adjusted": 0.0262587265,
+        "has_roster": 0.2744546244,
+        "slow_margin": 1.1732344275
       },
       "test": {},
       "all_test": {}
@@ -18,555 +18,555 @@
     "beach-grandmasters-mixed": {
       "training_games": 64,
       "weights": {
-        "weighted": 0.0113113673,
-        "team_elo": 0.2167043117,
-        "margin": 1.4291369786,
-        "fast_margin": -0.550810725,
-        "season_weighted": 0.2538844712,
-        "size_adjusted": 0.1073750111,
-        "has_roster": 0.379244594,
-        "slow_margin": 1.0760728809
+        "weighted": 0.0086589792,
+        "team_elo": 0.2084629323,
+        "margin": 1.3706610429,
+        "fast_margin": -0.5257065628,
+        "season_weighted": 0.2572942504,
+        "size_adjusted": 0.1115495151,
+        "has_roster": 0.3861963543,
+        "slow_margin": 1.1506206737
       },
       "test": {
         "latest": {
           "games": 20,
-          "log_loss": 0.45522,
+          "log_loss": 0.46234,
           "accuracy": 0.9,
-          "brier": 0.14368,
-          "calibration_error": 0.20668
+          "brier": 0.14651,
+          "calibration_error": 0.20441
         },
         "best": {
           "games": 20,
-          "log_loss": 0.4545,
+          "log_loss": 0.46166,
           "accuracy": 0.9,
-          "brier": 0.14342,
-          "calibration_error": 0.20584
+          "brier": 0.14626,
+          "calibration_error": 0.20353
         },
         "weighted": {
           "games": 20,
-          "log_loss": 0.45833,
+          "log_loss": 0.46631,
           "accuracy": 0.9,
-          "brier": 0.14525,
-          "calibration_error": 0.20822
+          "brier": 0.14844,
+          "calibration_error": 0.20638
         },
         "team_elo": {
           "games": 20,
-          "log_loss": 0.58906,
+          "log_loss": 0.58891,
           "accuracy": 0.75,
-          "brier": 0.20049,
-          "calibration_error": 0.16214
+          "brier": 0.20042,
+          "calibration_error": 0.1622
         },
         "blended_margin": {
           "games": 20,
-          "log_loss": 0.60753,
+          "log_loss": 0.60808,
           "accuracy": 0.75,
-          "brier": 0.20941,
-          "calibration_error": 0.29358
+          "brier": 0.20966,
+          "calibration_error": 0.30372
         },
         "full": {
           "games": 20,
-          "log_loss": 0.51432,
+          "log_loss": 0.52004,
           "accuracy": 0.8,
-          "brier": 0.16987,
-          "calibration_error": 0.11443
+          "brier": 0.17187,
+          "calibration_error": 0.13891
         }
       },
       "all_test": {
         "team_elo": {
           "games": 64,
-          "log_loss": 0.65832,
+          "log_loss": 0.65842,
           "accuracy": 0.64844,
-          "brier": 0.23268,
-          "calibration_error": 0.10301
+          "brier": 0.23272,
+          "calibration_error": 0.10291
         },
         "full": {
           "games": 64,
-          "log_loss": 0.75149,
+          "log_loss": 0.755,
           "accuracy": 0.61719,
-          "brier": 0.26229,
-          "calibration_error": 0.13805
+          "brier": 0.26373,
+          "calibration_error": 0.14458
         }
       }
     },
     "beach-greatgrandmasters-men": {
       "training_games": 77,
       "weights": {
-        "weighted": -0.1653290318,
-        "team_elo": 0.2281234892,
-        "margin": 1.4388632779,
-        "fast_margin": -0.5433258041,
-        "season_weighted": 0.2243302325,
-        "size_adjusted": 0.0774126426,
-        "has_roster": 0.2771842683,
-        "slow_margin": 1.091706424
+        "weighted": -0.1691996111,
+        "team_elo": 0.2201719371,
+        "margin": 1.3806271587,
+        "fast_margin": -0.5181056168,
+        "season_weighted": 0.2266823562,
+        "size_adjusted": 0.0805023564,
+        "has_roster": 0.2841345011,
+        "slow_margin": 1.1663950618
       },
       "test": {
         "latest": {
           "games": 24,
-          "log_loss": 0.49835,
+          "log_loss": 0.49101,
           "accuracy": 0.75,
-          "brier": 0.16064,
-          "calibration_error": 0.09725
+          "brier": 0.15754,
+          "calibration_error": 0.17117
         },
         "best": {
           "games": 24,
-          "log_loss": 0.49795,
+          "log_loss": 0.49056,
           "accuracy": 0.75,
-          "brier": 0.1605,
-          "calibration_error": 0.09722
+          "brier": 0.15738,
+          "calibration_error": 0.17068
         },
         "weighted": {
           "games": 24,
-          "log_loss": 0.49434,
-          "accuracy": 0.79167,
-          "brier": 0.15871,
-          "calibration_error": 0.12178
+          "log_loss": 0.48675,
+          "accuracy": 0.83333,
+          "brier": 0.15552,
+          "calibration_error": 0.15866
         },
         "team_elo": {
           "games": 24,
-          "log_loss": 0.53337,
+          "log_loss": 0.53325,
           "accuracy": 0.75,
           "brier": 0.18013,
-          "calibration_error": 0.11076
+          "calibration_error": 0.11065
         },
         "blended_margin": {
           "games": 24,
-          "log_loss": 0.49154,
+          "log_loss": 0.49171,
           "accuracy": 0.66667,
-          "brier": 0.16593,
-          "calibration_error": 0.1504
+          "brier": 0.16604,
+          "calibration_error": 0.14963
         },
         "full": {
           "games": 24,
-          "log_loss": 0.47216,
+          "log_loss": 0.473,
           "accuracy": 0.66667,
-          "brier": 0.15656,
-          "calibration_error": 0.16668
+          "brier": 0.1569,
+          "calibration_error": 0.16677
         }
       },
       "all_test": {
         "team_elo": {
           "games": 48,
-          "log_loss": 0.59462,
+          "log_loss": 0.59461,
           "accuracy": 0.69792,
-          "brier": 0.20549,
-          "calibration_error": 0.06675
+          "brier": 0.2055,
+          "calibration_error": 0.06689
         },
         "full": {
           "games": 48,
-          "log_loss": 0.57414,
+          "log_loss": 0.57452,
           "accuracy": 0.63542,
-          "brier": 0.19707,
-          "calibration_error": 0.09866
+          "brier": 0.19719,
+          "calibration_error": 0.09875
         }
       }
     },
     "beach-masters-men": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 9,
-          "log_loss": 0.38929,
+          "log_loss": 0.389,
           "accuracy": 0.88889,
-          "brier": 0.11572,
-          "calibration_error": 0.16345
+          "brier": 0.1158,
+          "calibration_error": 0.16128
         },
         "best": {
           "games": 9,
-          "log_loss": 0.38804,
+          "log_loss": 0.38771,
           "accuracy": 0.88889,
-          "brier": 0.11532,
-          "calibration_error": 0.1622
+          "brier": 0.11538,
+          "calibration_error": 0.15997
         },
         "weighted": {
           "games": 9,
-          "log_loss": 0.3852,
+          "log_loss": 0.38491,
           "accuracy": 0.88889,
-          "brier": 0.1144,
-          "calibration_error": 0.15935
+          "brier": 0.11449,
+          "calibration_error": 0.15711
         },
         "team_elo": {
           "games": 9,
-          "log_loss": 0.44951,
+          "log_loss": 0.44849,
           "accuracy": 0.88889,
-          "brier": 0.13613,
-          "calibration_error": 0.2367
+          "brier": 0.13572,
+          "calibration_error": 0.23595
         },
         "blended_margin": {
           "games": 9,
-          "log_loss": 0.35466,
+          "log_loss": 0.3537,
           "accuracy": 1.0,
-          "brier": 0.0995,
-          "calibration_error": 0.28595
+          "brier": 0.09918,
+          "calibration_error": 0.28521
         },
         "full": {
           "games": 9,
-          "log_loss": 0.35557,
+          "log_loss": 0.35478,
           "accuracy": 0.88889,
-          "brier": 0.10086,
-          "calibration_error": 0.28517
+          "brier": 0.10052,
+          "calibration_error": 0.2846
         }
       },
       "all_test": {
         "team_elo": {
           "games": 49,
-          "log_loss": 0.62035,
+          "log_loss": 0.62006,
           "accuracy": 0.62245,
-          "brier": 0.21587,
-          "calibration_error": 0.06263
+          "brier": 0.21576,
+          "calibration_error": 0.06256
         },
         "full": {
           "games": 49,
-          "log_loss": 0.59641,
+          "log_loss": 0.59678,
           "accuracy": 0.66327,
-          "brier": 0.20798,
-          "calibration_error": 0.08342
+          "brier": 0.20813,
+          "calibration_error": 0.09131
         }
       }
     },
     "beach-masters-mixed": {
       "training_games": 253,
       "weights": {
-        "weighted": 0.0084911912,
-        "team_elo": 0.2714013387,
-        "margin": 1.4962998523,
-        "fast_margin": -0.498391598,
-        "season_weighted": 0.2343196432,
-        "size_adjusted": 0.0788593289,
-        "has_roster": 0.1442323821,
-        "slow_margin": 1.1206260545
+        "weighted": 0.0059007267,
+        "team_elo": 0.2643300205,
+        "margin": 1.438852808,
+        "fast_margin": -0.4727351167,
+        "season_weighted": 0.2359294852,
+        "size_adjusted": 0.0810175357,
+        "has_roster": 0.1494248144,
+        "slow_margin": 1.195758608
       },
       "test": {
         "latest": {
           "games": 47,
-          "log_loss": 0.53402,
+          "log_loss": 0.53822,
           "accuracy": 0.80851,
-          "brier": 0.17757,
-          "calibration_error": 0.16062
+          "brier": 0.17898,
+          "calibration_error": 0.14541
         },
         "best": {
           "games": 47,
-          "log_loss": 0.53393,
+          "log_loss": 0.53812,
           "accuracy": 0.80851,
-          "brier": 0.17754,
-          "calibration_error": 0.14777
+          "brier": 0.17895,
+          "calibration_error": 0.1453
         },
         "weighted": {
           "games": 47,
-          "log_loss": 0.53933,
-          "accuracy": 0.76596,
-          "brier": 0.17993,
-          "calibration_error": 0.099
+          "log_loss": 0.54372,
+          "accuracy": 0.80851,
+          "brier": 0.18146,
+          "calibration_error": 0.13709
         },
         "team_elo": {
           "games": 47,
-          "log_loss": 0.56595,
+          "log_loss": 0.56584,
           "accuracy": 0.6383,
-          "brier": 0.19411,
-          "calibration_error": 0.09649
+          "brier": 0.19409,
+          "calibration_error": 0.09601
         },
         "blended_margin": {
           "games": 47,
-          "log_loss": 0.50345,
-          "accuracy": 0.74468,
-          "brier": 0.16819,
-          "calibration_error": 0.09797
+          "log_loss": 0.50318,
+          "accuracy": 0.7234,
+          "brier": 0.16816,
+          "calibration_error": 0.09828
         },
         "full": {
           "games": 47,
-          "log_loss": 0.49741,
+          "log_loss": 0.49856,
           "accuracy": 0.74468,
-          "brier": 0.16708,
-          "calibration_error": 0.11025
+          "brier": 0.16733,
+          "calibration_error": 0.10696
         }
       },
       "all_test": {
         "team_elo": {
           "games": 84,
-          "log_loss": 0.59554,
+          "log_loss": 0.59545,
           "accuracy": 0.64286,
-          "brier": 0.20695,
-          "calibration_error": 0.03883
+          "brier": 0.20693,
+          "calibration_error": 0.0398
         },
         "full": {
           "games": 84,
-          "log_loss": 0.55954,
+          "log_loss": 0.55985,
           "accuracy": 0.66667,
-          "brier": 0.19444,
-          "calibration_error": 0.06074
+          "brier": 0.19443,
+          "calibration_error": 0.05687
         }
       }
     },
     "beach-masters-women": {
       "training_games": 25,
       "weights": {
-        "weighted": -0.1499055941,
-        "team_elo": 0.1965570058,
-        "margin": 1.4200597489,
-        "fast_margin": -0.5626401012,
-        "season_weighted": 0.1410325983,
-        "size_adjusted": -0.0054768619,
-        "has_roster": 0.3511090565,
-        "slow_margin": 1.0715456511
+        "weighted": -0.1527890061,
+        "team_elo": 0.1880547402,
+        "margin": 1.3613435635,
+        "fast_margin": -0.5378291136,
+        "season_weighted": 0.1442806607,
+        "size_adjusted": -0.0014640746,
+        "has_roster": 0.3573943771,
+        "slow_margin": 1.1459894149
       },
       "test": {},
       "all_test": {
         "team_elo": {
           "games": 18,
-          "log_loss": 0.63353,
+          "log_loss": 0.63331,
           "accuracy": 0.61111,
-          "brier": 0.22124,
-          "calibration_error": 0.05252
+          "brier": 0.22114,
+          "calibration_error": 0.05221
         },
         "full": {
           "games": 18,
-          "log_loss": 0.63253,
+          "log_loss": 0.63265,
           "accuracy": 0.61111,
-          "brier": 0.2208,
-          "calibration_error": 0.05111
+          "brier": 0.22085,
+          "calibration_error": 0.05129
         }
       }
     },
     "beach-men": {
       "training_games": 220,
       "weights": {
-        "weighted": 0.0192295565,
-        "team_elo": 0.2100791864,
-        "margin": 1.439624846,
-        "fast_margin": -0.5542110058,
-        "season_weighted": 0.1559239579,
-        "size_adjusted": 0.0356514764,
-        "has_roster": 0.3055742369,
-        "slow_margin": 1.0834700453
+        "weighted": 0.0167614698,
+        "team_elo": 0.202414631,
+        "margin": 1.3816449519,
+        "fast_margin": -0.5284816149,
+        "season_weighted": 0.1615842361,
+        "size_adjusted": 0.0384600344,
+        "has_roster": 0.3109081588,
+        "slow_margin": 1.1581920069
       },
       "test": {
         "latest": {
           "games": 9,
-          "log_loss": 0.37989,
+          "log_loss": 0.37145,
           "accuracy": 0.88889,
-          "brier": 0.10723,
-          "calibration_error": 0.18789
+          "brier": 0.10468,
+          "calibration_error": 0.17987
         },
         "best": {
           "games": 9,
-          "log_loss": 0.37967,
+          "log_loss": 0.37122,
           "accuracy": 0.88889,
-          "brier": 0.10715,
-          "calibration_error": 0.18772
+          "brier": 0.1046,
+          "calibration_error": 0.17969
         },
         "weighted": {
           "games": 9,
-          "log_loss": 0.37666,
+          "log_loss": 0.36864,
           "accuracy": 0.88889,
-          "brier": 0.10569,
-          "calibration_error": 0.187
+          "brier": 0.10334,
+          "calibration_error": 0.17931
         },
         "team_elo": {
           "games": 9,
-          "log_loss": 0.3494,
+          "log_loss": 0.34829,
           "accuracy": 1.0,
-          "brier": 0.09197,
-          "calibration_error": 0.28866
+          "brier": 0.09155,
+          "calibration_error": 0.28785
         },
         "blended_margin": {
           "games": 9,
-          "log_loss": 0.33349,
+          "log_loss": 0.33147,
           "accuracy": 1.0,
-          "brier": 0.08534,
-          "calibration_error": 0.27816
+          "brier": 0.08454,
+          "calibration_error": 0.27672
         },
         "full": {
           "games": 9,
-          "log_loss": 0.30377,
+          "log_loss": 0.30034,
           "accuracy": 1.0,
-          "brier": 0.07662,
-          "calibration_error": 0.25369
+          "brier": 0.07565,
+          "calibration_error": 0.25085
         }
       },
       "all_test": {
         "team_elo": {
           "games": 76,
-          "log_loss": 0.62613,
+          "log_loss": 0.62604,
           "accuracy": 0.64474,
-          "brier": 0.21876,
-          "calibration_error": 0.06267
+          "brier": 0.21873,
+          "calibration_error": 0.06263
         },
         "full": {
           "games": 76,
-          "log_loss": 0.67486,
+          "log_loss": 0.6783,
           "accuracy": 0.59211,
-          "brier": 0.2387,
-          "calibration_error": 0.08389
+          "brier": 0.23997,
+          "calibration_error": 0.08446
         }
       }
     },
     "beach-mixed": {
       "training_games": 437,
       "weights": {
-        "weighted": 0.038384694,
-        "team_elo": 0.1598087546,
-        "margin": 1.3815356098,
-        "fast_margin": -0.6125916724,
-        "season_weighted": 0.0848257948,
-        "size_adjusted": -0.0521194569,
-        "has_roster": 0.1787947362,
-        "slow_margin": 1.0431141337
+        "weighted": 0.0343299013,
+        "team_elo": 0.1531702641,
+        "margin": 1.3247172416,
+        "fast_margin": -0.5864153545,
+        "season_weighted": 0.0864557081,
+        "size_adjusted": -0.0502660928,
+        "has_roster": 0.1866148426,
+        "slow_margin": 1.1183888873
       },
       "test": {
         "latest": {
           "games": 28,
-          "log_loss": 0.61104,
-          "accuracy": 0.75,
-          "brier": 0.21054,
-          "calibration_error": 0.15868
+          "log_loss": 0.61018,
+          "accuracy": 0.64286,
+          "brier": 0.21033,
+          "calibration_error": 0.07126
         },
         "best": {
           "games": 28,
-          "log_loss": 0.61067,
-          "accuracy": 0.75,
-          "brier": 0.21038,
-          "calibration_error": 0.15809
+          "log_loss": 0.60985,
+          "accuracy": 0.64286,
+          "brier": 0.21019,
+          "calibration_error": 0.07124
         },
         "weighted": {
           "games": 28,
-          "log_loss": 0.61067,
-          "accuracy": 0.75,
-          "brier": 0.21044,
-          "calibration_error": 0.17237
+          "log_loss": 0.60923,
+          "accuracy": 0.71429,
+          "brier": 0.20996,
+          "calibration_error": 0.13087
         },
         "team_elo": {
           "games": 28,
-          "log_loss": 0.54482,
+          "log_loss": 0.54448,
           "accuracy": 0.67857,
-          "brier": 0.18341,
-          "calibration_error": 0.18772
+          "brier": 0.1833,
+          "calibration_error": 0.18741
         },
         "blended_margin": {
           "games": 28,
-          "log_loss": 0.48369,
+          "log_loss": 0.48289,
           "accuracy": 0.71429,
-          "brier": 0.15624,
-          "calibration_error": 0.24959
+          "brier": 0.15595,
+          "calibration_error": 0.24891
         },
         "full": {
           "games": 28,
-          "log_loss": 0.51469,
+          "log_loss": 0.51453,
           "accuracy": 0.71429,
-          "brier": 0.16881,
-          "calibration_error": 0.12365
+          "brier": 0.16882,
+          "calibration_error": 0.12356
         }
       },
       "all_test": {
         "team_elo": {
           "games": 104,
-          "log_loss": 0.6195,
+          "log_loss": 0.61934,
           "accuracy": 0.58654,
-          "brier": 0.2161,
-          "calibration_error": 0.12758
+          "brier": 0.21604,
+          "calibration_error": 0.1274
         },
         "full": {
           "games": 104,
-          "log_loss": 0.57403,
+          "log_loss": 0.5739,
           "accuracy": 0.69231,
-          "brier": 0.19517,
-          "calibration_error": 0.09388
+          "brier": 0.19514,
+          "calibration_error": 0.09308
         }
       }
     },
     "beach-women": {
       "training_games": 153,
       "weights": {
-        "weighted": 0.0812389901,
-        "team_elo": 0.2129240798,
-        "margin": 1.4281350121,
-        "fast_margin": -0.5509937295,
-        "season_weighted": 0.2954675481,
-        "size_adjusted": 0.114860074,
-        "has_roster": 0.3888620514,
-        "slow_margin": 1.0754942124
+        "weighted": 0.0795064816,
+        "team_elo": 0.2050836564,
+        "margin": 1.3700553865,
+        "fast_margin": -0.5256700246,
+        "season_weighted": 0.2989465626,
+        "size_adjusted": 0.1191874782,
+        "has_roster": 0.3952556272,
+        "slow_margin": 1.1502765328
       },
       "test": {
         "latest": {
           "games": 16,
-          "log_loss": 0.64953,
+          "log_loss": 0.65577,
           "accuracy": 0.625,
-          "brier": 0.22916,
-          "calibration_error": 0.11958
+          "brier": 0.23164,
+          "calibration_error": 0.09279
         },
         "best": {
           "games": 16,
-          "log_loss": 0.64953,
+          "log_loss": 0.65579,
           "accuracy": 0.625,
-          "brier": 0.22916,
-          "calibration_error": 0.11958
+          "brier": 0.23165,
+          "calibration_error": 0.09274
         },
         "weighted": {
           "games": 16,
-          "log_loss": 0.65729,
-          "accuracy": 0.5625,
-          "brier": 0.23284,
-          "calibration_error": 0.07312
+          "log_loss": 0.66221,
+          "accuracy": 0.625,
+          "brier": 0.23462,
+          "calibration_error": 0.08774
         },
         "team_elo": {
           "games": 16,
-          "log_loss": 0.68043,
+          "log_loss": 0.68061,
           "accuracy": 0.625,
-          "brier": 0.24293,
-          "calibration_error": 0.04902
+          "brier": 0.243,
+          "calibration_error": 0.04893
         },
         "blended_margin": {
           "games": 16,
-          "log_loss": 0.62824,
+          "log_loss": 0.62857,
           "accuracy": 0.5,
-          "brier": 0.22238,
-          "calibration_error": 0.28339
+          "brier": 0.22256,
+          "calibration_error": 0.28299
         },
         "full": {
           "games": 16,
-          "log_loss": 0.67704,
+          "log_loss": 0.67895,
           "accuracy": 0.5,
-          "brier": 0.24337,
-          "calibration_error": 0.2386
+          "brier": 0.24331,
+          "calibration_error": 0.24076
         }
       },
       "all_test": {
         "team_elo": {
           "games": 48,
-          "log_loss": 0.70903,
+          "log_loss": 0.70923,
           "accuracy": 0.5,
-          "brier": 0.2575,
-          "calibration_error": 0.07664
+          "brier": 0.25759,
+          "calibration_error": 0.07701
         },
         "full": {
           "games": 48,
-          "log_loss": 0.75721,
+          "log_loss": 0.75954,
           "accuracy": 0.54167,
-          "brier": 0.26893,
-          "calibration_error": 0.1669
+          "brier": 0.26935,
+          "calibration_error": 0.16306
         }
       }
     },
     "canada-advanced": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -589,14 +589,14 @@
     "canada-advanced-intermediate": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -619,14 +619,14 @@
     "canada-beginner": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -649,14 +649,14 @@
     "canada-beginner-intermediate": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -679,14 +679,14 @@
     "canada-intermediate": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -709,14 +709,14 @@
     "canada-junior": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -739,14 +739,14 @@
     "canada-junior-mixed": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -769,44 +769,44 @@
     "canada-junior-open": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
         "team_elo": {
           "games": 142,
-          "log_loss": 0.66922,
+          "log_loss": 0.66918,
           "accuracy": 0.53873,
-          "brier": 0.23878,
-          "calibration_error": 0.01978
+          "brier": 0.23876,
+          "calibration_error": 0.01965
         },
         "full": {
           "games": 142,
-          "log_loss": 0.66854,
+          "log_loss": 0.66855,
           "accuracy": 0.55282,
-          "brier": 0.2386,
-          "calibration_error": 0.02915
+          "brier": 0.23861,
+          "calibration_error": 0.03477
         }
       }
     },
     "canada-junior-open-a": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -829,14 +829,14 @@
     "canada-junior-open-b": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -859,44 +859,44 @@
     "canada-junior-women": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
         "team_elo": {
           "games": 115,
-          "log_loss": 0.66584,
+          "log_loss": 0.66577,
           "accuracy": 0.56957,
-          "brier": 0.23716,
-          "calibration_error": 0.02464
+          "brier": 0.23714,
+          "calibration_error": 0.02512
         },
         "full": {
           "games": 115,
-          "log_loss": 0.64901,
+          "log_loss": 0.64891,
           "accuracy": 0.6087,
-          "brier": 0.22916,
-          "calibration_error": 0.06149
+          "brier": 0.22913,
+          "calibration_error": 0.06136
         }
       }
     },
     "canada-junior-women-a": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -919,14 +919,14 @@
     "canada-junior-women-b": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -949,14 +949,14 @@
     "canada-masters-mixed": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -979,14 +979,14 @@
     "canada-masters-open": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1009,14 +1009,14 @@
     "canada-masters-women": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1039,87 +1039,87 @@
     "canada-mixed": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 4,
-          "log_loss": 0.21297,
+          "log_loss": 0.20798,
           "accuracy": 1.0,
-          "brier": 0.03891,
-          "calibration_error": 0.19018
+          "brier": 0.03738,
+          "calibration_error": 0.18616
         },
         "best": {
           "games": 4,
-          "log_loss": 0.21095,
+          "log_loss": 0.20589,
           "accuracy": 1.0,
-          "brier": 0.03829,
-          "calibration_error": 0.18856
+          "brier": 0.03675,
+          "calibration_error": 0.18446
         },
         "weighted": {
           "games": 4,
-          "log_loss": 0.20637,
+          "log_loss": 0.20134,
           "accuracy": 1.0,
-          "brier": 0.03689,
-          "calibration_error": 0.18485
+          "brier": 0.03538,
+          "calibration_error": 0.18077
         },
         "team_elo": {
           "games": 4,
-          "log_loss": 0.20086,
+          "log_loss": 0.1993,
           "accuracy": 1.0,
-          "brier": 0.03426,
-          "calibration_error": 0.18108
+          "brier": 0.0338,
+          "calibration_error": 0.17981
         },
         "blended_margin": {
           "games": 4,
-          "log_loss": 0.3073,
+          "log_loss": 0.30583,
           "accuracy": 1.0,
-          "brier": 0.07103,
-          "calibration_error": 0.26349
+          "brier": 0.07048,
+          "calibration_error": 0.26238
         },
         "full": {
           "games": 4,
-          "log_loss": 0.21133,
+          "log_loss": 0.20761,
           "accuracy": 1.0,
-          "brier": 0.03715,
-          "calibration_error": 0.18981
+          "brier": 0.03605,
+          "calibration_error": 0.18677
         }
       },
       "all_test": {
         "team_elo": {
           "games": 584,
-          "log_loss": 0.67891,
+          "log_loss": 0.67905,
           "accuracy": 0.54452,
-          "brier": 0.2426,
-          "calibration_error": 0.04077
+          "brier": 0.24265,
+          "calibration_error": 0.03988
         },
         "full": {
           "games": 584,
-          "log_loss": 0.68192,
+          "log_loss": 0.68222,
           "accuracy": 0.55137,
-          "brier": 0.24275,
-          "calibration_error": 0.01905
+          "brier": 0.2428,
+          "calibration_error": 0.01923
         }
       }
     },
     "canada-mixed-masters": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1142,87 +1142,87 @@
     "canada-open": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 3,
-          "log_loss": 0.36471,
+          "log_loss": 0.36049,
           "accuracy": 1.0,
-          "brier": 0.09852,
-          "calibration_error": 0.29843
+          "brier": 0.09693,
+          "calibration_error": 0.29532
         },
         "best": {
           "games": 3,
-          "log_loss": 0.363,
+          "log_loss": 0.35871,
           "accuracy": 1.0,
-          "brier": 0.09787,
-          "calibration_error": 0.29717
+          "brier": 0.09626,
+          "calibration_error": 0.29401
         },
         "weighted": {
           "games": 3,
-          "log_loss": 0.35911,
+          "log_loss": 0.35481,
           "accuracy": 1.0,
-          "brier": 0.09641,
-          "calibration_error": 0.29431
+          "brier": 0.09481,
+          "calibration_error": 0.29113
         },
         "team_elo": {
           "games": 3,
-          "log_loss": 0.37365,
+          "log_loss": 0.37238,
           "accuracy": 1.0,
-          "brier": 0.10243,
-          "calibration_error": 0.30416
+          "brier": 0.10194,
+          "calibration_error": 0.30322
         },
         "blended_margin": {
           "games": 3,
-          "log_loss": 0.2408,
+          "log_loss": 0.23909,
           "accuracy": 1.0,
-          "brier": 0.04959,
-          "calibration_error": 0.21087
+          "brier": 0.04902,
+          "calibration_error": 0.20953
         },
         "full": {
           "games": 3,
-          "log_loss": 0.23451,
+          "log_loss": 0.23206,
           "accuracy": 1.0,
-          "brier": 0.04776,
-          "calibration_error": 0.2057
+          "brier": 0.04701,
+          "calibration_error": 0.20373
         }
       },
       "all_test": {
         "team_elo": {
           "games": 321,
-          "log_loss": 0.6653,
+          "log_loss": 0.66528,
           "accuracy": 0.54984,
           "brier": 0.23691,
-          "calibration_error": 0.0267
+          "calibration_error": 0.02652
         },
         "full": {
           "games": 321,
-          "log_loss": 0.66377,
+          "log_loss": 0.66379,
           "accuracy": 0.57165,
-          "brier": 0.23549,
-          "calibration_error": 0.0311
+          "brier": 0.23548,
+          "calibration_error": 0.0272
         }
       }
     },
     "canada-open-a": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1245,14 +1245,14 @@
     "canada-open-b": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1275,14 +1275,14 @@
     "canada-senior": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1305,72 +1305,72 @@
     "canada-women": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 1,
-          "log_loss": 0.33133,
+          "log_loss": 0.32632,
           "accuracy": 1.0,
-          "brier": 0.07954,
-          "calibration_error": 0.28203
+          "brier": 0.07752,
+          "calibration_error": 0.27843
         },
         "best": {
           "games": 1,
-          "log_loss": 0.32931,
+          "log_loss": 0.32421,
           "accuracy": 1.0,
-          "brier": 0.07872,
-          "calibration_error": 0.28058
+          "brier": 0.07667,
+          "calibration_error": 0.2769
         },
         "weighted": {
           "games": 1,
-          "log_loss": 0.32469,
+          "log_loss": 0.31958,
           "accuracy": 1.0,
-          "brier": 0.07687,
-          "calibration_error": 0.27725
+          "brier": 0.07483,
+          "calibration_error": 0.27354
         },
         "team_elo": {
           "games": 1,
-          "log_loss": 0.24382,
+          "log_loss": 0.24219,
           "accuracy": 1.0,
-          "brier": 0.04682,
-          "calibration_error": 0.21637
+          "brier": 0.04627,
+          "calibration_error": 0.2151
         },
         "blended_margin": {
           "games": 1,
-          "log_loss": 0.27786,
+          "log_loss": 0.27547,
           "accuracy": 1.0,
-          "brier": 0.05885,
-          "calibration_error": 0.2426
+          "brier": 0.05798,
+          "calibration_error": 0.24079
         },
         "full": {
           "games": 1,
-          "log_loss": 0.2575,
+          "log_loss": 0.25314,
           "accuracy": 1.0,
-          "brier": 0.05154,
-          "calibration_error": 0.22702
+          "brier": 0.05001,
+          "calibration_error": 0.22364
         }
       },
       "all_test": {
         "team_elo": {
           "games": 258,
-          "log_loss": 0.67922,
+          "log_loss": 0.67931,
           "accuracy": 0.56202,
-          "brier": 0.24318,
-          "calibration_error": 0.04117
+          "brier": 0.24321,
+          "calibration_error": 0.04122
         },
         "full": {
           "games": 258,
-          "log_loss": 0.67555,
+          "log_loss": 0.67579,
           "accuracy": 0.56977,
-          "brier": 0.2404,
+          "brier": 0.24044,
           "calibration_error": 0.03566
         }
       }
@@ -1378,14 +1378,14 @@
     "canada-women-masters": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {
@@ -1406,935 +1406,935 @@
       }
     },
     "club-men": {
-      "training_games": 18534,
+      "training_games": 19132,
       "weights": {
-        "weighted": 0.0974483319,
-        "team_elo": -0.3725248596,
-        "margin": 1.408012928,
-        "fast_margin": -0.7302419244,
-        "season_weighted": 0.3845649737,
-        "size_adjusted": 0.1165125269,
-        "has_roster": 0.1898552186,
-        "slow_margin": 1.1392022819
+        "weighted": 0.101633802,
+        "team_elo": -0.3757078154,
+        "margin": 1.3388898906,
+        "fast_margin": -0.7052343344,
+        "season_weighted": 0.3902768967,
+        "size_adjusted": 0.1170884594,
+        "has_roster": 0.1875558522,
+        "slow_margin": 1.1998699072
       },
       "test": {
         "latest": {
-          "games": 4651,
-          "log_loss": 0.49487,
-          "accuracy": 0.76199,
-          "brier": 0.16272,
-          "calibration_error": 0.02773
+          "games": 4666,
+          "log_loss": 0.49247,
+          "accuracy": 0.76575,
+          "brier": 0.16182,
+          "calibration_error": 0.02654
         },
         "best": {
-          "games": 4651,
-          "log_loss": 0.48876,
-          "accuracy": 0.76177,
-          "brier": 0.16082,
-          "calibration_error": 0.03056
+          "games": 4666,
+          "log_loss": 0.48645,
+          "accuracy": 0.76254,
+          "brier": 0.16,
+          "calibration_error": 0.02587
         },
         "weighted": {
-          "games": 4651,
-          "log_loss": 0.48829,
-          "accuracy": 0.76758,
-          "brier": 0.16048,
-          "calibration_error": 0.03344
+          "games": 4666,
+          "log_loss": 0.48574,
+          "accuracy": 0.76982,
+          "brier": 0.1596,
+          "calibration_error": 0.03094
         },
         "team_elo": {
-          "games": 4651,
-          "log_loss": 0.53402,
-          "accuracy": 0.72393,
-          "brier": 0.17979,
-          "calibration_error": 0.01404
+          "games": 4666,
+          "log_loss": 0.52866,
+          "accuracy": 0.72825,
+          "brier": 0.1776,
+          "calibration_error": 0.01362
         },
         "blended_margin": {
-          "games": 4651,
-          "log_loss": 0.50414,
-          "accuracy": 0.745,
-          "brier": 0.16794,
-          "calibration_error": 0.01749
+          "games": 4666,
+          "log_loss": 0.4995,
+          "accuracy": 0.75182,
+          "brier": 0.1659,
+          "calibration_error": 0.02
         },
         "full": {
-          "games": 4651,
-          "log_loss": 0.47337,
-          "accuracy": 0.77252,
-          "brier": 0.15535,
-          "calibration_error": 0.03127
+          "games": 4666,
+          "log_loss": 0.47166,
+          "accuracy": 0.77454,
+          "brier": 0.15473,
+          "calibration_error": 0.02868
         }
       },
       "all_test": {
         "team_elo": {
           "games": 5909,
-          "log_loss": 0.56419,
-          "accuracy": 0.69775,
-          "brier": 0.19235,
-          "calibration_error": 0.00565
+          "log_loss": 0.55977,
+          "accuracy": 0.70054,
+          "brier": 0.19049,
+          "calibration_error": 0.00794
         },
         "full": {
           "games": 5909,
-          "log_loss": 0.51003,
-          "accuracy": 0.74124,
-          "brier": 0.16955,
-          "calibration_error": 0.01619
+          "log_loss": 0.50846,
+          "accuracy": 0.74285,
+          "brier": 0.16887,
+          "calibration_error": 0.0126
         }
       }
     },
     "club-mixed": {
-      "training_games": 23103,
+      "training_games": 23643,
       "weights": {
-        "weighted": -0.0980339868,
-        "team_elo": -0.2542366606,
-        "margin": 1.3212256802,
-        "fast_margin": -0.6438544615,
-        "season_weighted": 0.3653975789,
-        "size_adjusted": 0.3438841748,
-        "has_roster": -0.0337083903,
-        "slow_margin": 1.0404783277
+        "weighted": -0.1000593403,
+        "team_elo": -0.273573245,
+        "margin": 1.2582057837,
+        "fast_margin": -0.6195734756,
+        "season_weighted": 0.3717755294,
+        "size_adjusted": 0.3535961703,
+        "has_roster": -0.0166873637,
+        "slow_margin": 1.1167085359
       },
       "test": {
         "latest": {
-          "games": 5080,
-          "log_loss": 0.49244,
-          "accuracy": 0.75984,
-          "brier": 0.16283,
-          "calibration_error": 0.04023
+          "games": 5091,
+          "log_loss": 0.48975,
+          "accuracy": 0.76233,
+          "brier": 0.16177,
+          "calibration_error": 0.03914
         },
         "best": {
-          "games": 5080,
-          "log_loss": 0.49298,
-          "accuracy": 0.75945,
-          "brier": 0.16299,
-          "calibration_error": 0.04101
+          "games": 5091,
+          "log_loss": 0.49041,
+          "accuracy": 0.76154,
+          "brier": 0.16199,
+          "calibration_error": 0.03969
         },
         "weighted": {
-          "games": 5080,
-          "log_loss": 0.48981,
-          "accuracy": 0.75984,
-          "brier": 0.16171,
-          "calibration_error": 0.0399
+          "games": 5091,
+          "log_loss": 0.48746,
+          "accuracy": 0.76272,
+          "brier": 0.16082,
+          "calibration_error": 0.03937
         },
         "team_elo": {
-          "games": 5080,
-          "log_loss": 0.52088,
-          "accuracy": 0.73425,
-          "brier": 0.17487,
-          "calibration_error": 0.00897
+          "games": 5091,
+          "log_loss": 0.51517,
+          "accuracy": 0.73817,
+          "brier": 0.17263,
+          "calibration_error": 0.00991
         },
         "blended_margin": {
-          "games": 5080,
-          "log_loss": 0.49703,
-          "accuracy": 0.75591,
-          "brier": 0.16472,
-          "calibration_error": 0.02946
+          "games": 5091,
+          "log_loss": 0.49127,
+          "accuracy": 0.75899,
+          "brier": 0.16265,
+          "calibration_error": 0.02879
         },
         "full": {
-          "games": 5080,
-          "log_loss": 0.47957,
-          "accuracy": 0.76555,
-          "brier": 0.15813,
-          "calibration_error": 0.0323
+          "games": 5091,
+          "log_loss": 0.47692,
+          "accuracy": 0.76566,
+          "brier": 0.15732,
+          "calibration_error": 0.02871
         }
       },
       "all_test": {
         "team_elo": {
           "games": 6265,
-          "log_loss": 0.55163,
-          "accuracy": 0.70215,
-          "brier": 0.18759,
-          "calibration_error": 0.00364
+          "log_loss": 0.54711,
+          "accuracy": 0.70599,
+          "brier": 0.18578,
+          "calibration_error": 0.00353
         },
         "full": {
           "games": 6265,
-          "log_loss": 0.51638,
-          "accuracy": 0.72913,
-          "brier": 0.17311,
-          "calibration_error": 0.01745
+          "log_loss": 0.51425,
+          "accuracy": 0.72961,
+          "brier": 0.17237,
+          "calibration_error": 0.0146
         }
       }
     },
     "club-women": {
-      "training_games": 8225,
+      "training_games": 8551,
       "weights": {
-        "weighted": 0.204167136,
-        "team_elo": -0.2709914697,
-        "margin": 1.224560272,
-        "fast_margin": -0.5946252048,
-        "season_weighted": 0.2858278624,
-        "size_adjusted": 0.2312184931,
-        "has_roster": -0.1969958972,
-        "slow_margin": 1.0131860979
+        "weighted": 0.2026847458,
+        "team_elo": -0.2710311119,
+        "margin": 1.1676477027,
+        "fast_margin": -0.5601300912,
+        "season_weighted": 0.2894486937,
+        "size_adjusted": 0.2388524037,
+        "has_roster": -0.1802255307,
+        "slow_margin": 1.1036035102
       },
       "test": {
         "latest": {
           "games": 1919,
-          "log_loss": 0.40325,
-          "accuracy": 0.81709,
-          "brier": 0.12819,
-          "calibration_error": 0.03855
+          "log_loss": 0.40045,
+          "accuracy": 0.81813,
+          "brier": 0.12786,
+          "calibration_error": 0.03228
         },
         "best": {
           "games": 1919,
-          "log_loss": 0.40153,
-          "accuracy": 0.81344,
-          "brier": 0.12758,
-          "calibration_error": 0.04588
+          "log_loss": 0.39818,
+          "accuracy": 0.81397,
+          "brier": 0.1268,
+          "calibration_error": 0.04442
         },
         "weighted": {
           "games": 1919,
-          "log_loss": 0.40191,
-          "accuracy": 0.81761,
-          "brier": 0.12783,
-          "calibration_error": 0.03878
+          "log_loss": 0.39882,
+          "accuracy": 0.81605,
+          "brier": 0.12728,
+          "calibration_error": 0.03058
         },
         "team_elo": {
           "games": 1919,
-          "log_loss": 0.4554,
-          "accuracy": 0.78218,
-          "brier": 0.14955,
-          "calibration_error": 0.0226
+          "log_loss": 0.44886,
+          "accuracy": 0.7827,
+          "brier": 0.1473,
+          "calibration_error": 0.02023
         },
         "blended_margin": {
           "games": 1919,
-          "log_loss": 0.4118,
-          "accuracy": 0.80719,
-          "brier": 0.13277,
-          "calibration_error": 0.0319
+          "log_loss": 0.40576,
+          "accuracy": 0.81292,
+          "brier": 0.13065,
+          "calibration_error": 0.03022
         },
         "full": {
           "games": 1919,
-          "log_loss": 0.3823,
+          "log_loss": 0.37946,
           "accuracy": 0.82126,
-          "brier": 0.12221,
-          "calibration_error": 0.03226
+          "brier": 0.12165,
+          "calibration_error": 0.02551
         }
       },
       "all_test": {
         "team_elo": {
           "games": 2543,
-          "log_loss": 0.51358,
-          "accuracy": 0.72827,
-          "brier": 0.17257,
-          "calibration_error": 0.00753
+          "log_loss": 0.50988,
+          "accuracy": 0.72945,
+          "brier": 0.17105,
+          "calibration_error": 0.007
         },
         "full": {
           "games": 2543,
-          "log_loss": 0.46394,
+          "log_loss": 0.46321,
           "accuracy": 0.7617,
-          "brier": 0.15081,
-          "calibration_error": 0.01414
+          "brier": 0.1504,
+          "calibration_error": 0.01375
         }
       }
     },
     "college-mixed": {
       "training_games": 826,
       "weights": {
-        "weighted": 0.0077775707,
-        "team_elo": 0.1888275544,
-        "margin": 1.3836721364,
-        "fast_margin": -0.6708629155,
-        "season_weighted": 0.0900866592,
-        "size_adjusted": 0.0471749095,
-        "has_roster": 0.3723108123,
-        "slow_margin": 1.0695802371
+        "weighted": 0.0063926687,
+        "team_elo": 0.1801024703,
+        "margin": 1.3247626205,
+        "fast_margin": -0.6463289927,
+        "season_weighted": 0.0916478314,
+        "size_adjusted": 0.0486056891,
+        "has_roster": 0.3748903475,
+        "slow_margin": 1.1435676145
       },
       "test": {
         "latest": {
           "games": 42,
-          "log_loss": 0.55695,
+          "log_loss": 0.55638,
           "accuracy": 0.61905,
-          "brier": 0.19056,
-          "calibration_error": 0.19617
+          "brier": 0.19041,
+          "calibration_error": 0.1958
         },
         "best": {
           "games": 42,
-          "log_loss": 0.55686,
+          "log_loss": 0.55629,
           "accuracy": 0.61905,
-          "brier": 0.19054,
-          "calibration_error": 0.19604
+          "brier": 0.19039,
+          "calibration_error": 0.19566
         },
         "weighted": {
           "games": 42,
-          "log_loss": 0.55596,
+          "log_loss": 0.55531,
           "accuracy": 0.61905,
-          "brier": 0.18996,
-          "calibration_error": 0.21747
+          "brier": 0.18978,
+          "calibration_error": 0.21711
         },
         "team_elo": {
           "games": 42,
-          "log_loss": 0.55112,
+          "log_loss": 0.55096,
           "accuracy": 0.69048,
-          "brier": 0.18693,
-          "calibration_error": 0.08482
+          "brier": 0.18689,
+          "calibration_error": 0.08456
         },
         "blended_margin": {
           "games": 42,
-          "log_loss": 0.55423,
+          "log_loss": 0.55428,
           "accuracy": 0.69048,
-          "brier": 0.18741,
-          "calibration_error": 0.05946
+          "brier": 0.18742,
+          "calibration_error": 0.0592
         },
         "full": {
           "games": 42,
-          "log_loss": 0.54966,
+          "log_loss": 0.54937,
           "accuracy": 0.69048,
-          "brier": 0.1865,
-          "calibration_error": 0.09773
+          "brier": 0.18638,
+          "calibration_error": 0.09781
         }
       },
       "all_test": {
         "team_elo": {
           "games": 64,
-          "log_loss": 0.57884,
+          "log_loss": 0.5787,
           "accuracy": 0.6875,
-          "brier": 0.19832,
-          "calibration_error": 0.04947
+          "brier": 0.19828,
+          "calibration_error": 0.02833
         },
         "full": {
           "games": 64,
-          "log_loss": 0.57795,
+          "log_loss": 0.57778,
           "accuracy": 0.6875,
-          "brier": 0.1977,
-          "calibration_error": 0.03678
+          "brier": 0.19764,
+          "calibration_error": 0.03677
         }
       }
     },
     "euf-mixed": {
       "training_games": 52,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 141,
-          "log_loss": 0.56928,
+          "log_loss": 0.56856,
           "accuracy": 0.70922,
-          "brier": 0.19406,
-          "calibration_error": 0.04051
+          "brier": 0.19387,
+          "calibration_error": 0.03791
         },
         "best": {
           "games": 141,
-          "log_loss": 0.56897,
+          "log_loss": 0.56825,
           "accuracy": 0.70922,
-          "brier": 0.19397,
-          "calibration_error": 0.03945
+          "brier": 0.19378,
+          "calibration_error": 0.03686
         },
         "weighted": {
           "games": 141,
-          "log_loss": 0.56789,
+          "log_loss": 0.56716,
           "accuracy": 0.71631,
-          "brier": 0.19332,
-          "calibration_error": 0.04572
+          "brier": 0.19312,
+          "calibration_error": 0.04306
         },
         "team_elo": {
           "games": 141,
-          "log_loss": 0.57845,
+          "log_loss": 0.57828,
           "accuracy": 0.7234,
-          "brier": 0.19776,
-          "calibration_error": 0.09028
+          "brier": 0.1977,
+          "calibration_error": 0.09004
         },
         "blended_margin": {
           "games": 141,
-          "log_loss": 0.62792,
+          "log_loss": 0.62794,
           "accuracy": 0.68794,
           "brier": 0.21857,
-          "calibration_error": 0.06987
+          "calibration_error": 0.06535
         },
         "full": {
           "games": 141,
-          "log_loss": 0.58761,
-          "accuracy": 0.69504,
-          "brier": 0.20132,
-          "calibration_error": 0.07174
+          "log_loss": 0.58718,
+          "accuracy": 0.68794,
+          "brier": 0.20114,
+          "calibration_error": 0.06113
         }
       },
       "all_test": {
         "team_elo": {
           "games": 231,
-          "log_loss": 0.6272,
+          "log_loss": 0.62718,
           "accuracy": 0.66234,
           "brier": 0.22012,
-          "calibration_error": 0.07531
+          "calibration_error": 0.07511
         },
         "full": {
           "games": 231,
-          "log_loss": 0.59101,
-          "accuracy": 0.67532,
-          "brier": 0.20288,
-          "calibration_error": 0.04572
+          "log_loss": 0.59023,
+          "accuracy": 0.671,
+          "brier": 0.20256,
+          "calibration_error": 0.03924
         }
       }
     },
     "euf-open": {
       "training_games": 52,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 175,
-          "log_loss": 0.59075,
+          "log_loss": 0.58857,
           "accuracy": 0.70857,
-          "brier": 0.20186,
-          "calibration_error": 0.04937
+          "brier": 0.20086,
+          "calibration_error": 0.05265
         },
         "best": {
           "games": 175,
-          "log_loss": 0.59056,
+          "log_loss": 0.58839,
           "accuracy": 0.70857,
-          "brier": 0.20178,
-          "calibration_error": 0.04837
+          "brier": 0.20078,
+          "calibration_error": 0.04965
         },
         "weighted": {
           "games": 175,
-          "log_loss": 0.58926,
-          "accuracy": 0.69714,
-          "brier": 0.20132,
-          "calibration_error": 0.04409
+          "log_loss": 0.58719,
+          "accuracy": 0.70286,
+          "brier": 0.20039,
+          "calibration_error": 0.04882
         },
         "team_elo": {
           "games": 175,
-          "log_loss": 0.65991,
+          "log_loss": 0.66013,
           "accuracy": 0.62857,
-          "brier": 0.23146,
-          "calibration_error": 0.04105
+          "brier": 0.23152,
+          "calibration_error": 0.04846
         },
         "blended_margin": {
           "games": 175,
-          "log_loss": 0.65199,
+          "log_loss": 0.65207,
           "accuracy": 0.62857,
-          "brier": 0.23057,
-          "calibration_error": 0.03712
+          "brier": 0.23061,
+          "calibration_error": 0.03714
         },
         "full": {
           "games": 175,
-          "log_loss": 0.61627,
-          "accuracy": 0.65143,
-          "brier": 0.21355,
-          "calibration_error": 0.06043
+          "log_loss": 0.61502,
+          "accuracy": 0.65714,
+          "brier": 0.21296,
+          "calibration_error": 0.05178
         }
       },
       "all_test": {
         "team_elo": {
           "games": 339,
-          "log_loss": 0.69003,
+          "log_loss": 0.69027,
           "accuracy": 0.55015,
-          "brier": 0.2471,
-          "calibration_error": 0.05302
+          "brier": 0.24718,
+          "calibration_error": 0.05354
         },
         "full": {
           "games": 339,
-          "log_loss": 0.62672,
-          "accuracy": 0.62979,
-          "brier": 0.21886,
-          "calibration_error": 0.024
+          "log_loss": 0.62554,
+          "accuracy": 0.63274,
+          "brier": 0.21831,
+          "calibration_error": 0.0289
         }
       }
     },
     "euf-women": {
       "training_games": 52,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {
         "latest": {
           "games": 121,
-          "log_loss": 0.56361,
+          "log_loss": 0.56242,
           "accuracy": 0.71074,
-          "brier": 0.19069,
-          "calibration_error": 0.04923
+          "brier": 0.19022,
+          "calibration_error": 0.03738
         },
         "best": {
           "games": 121,
-          "log_loss": 0.56332,
+          "log_loss": 0.56212,
           "accuracy": 0.71074,
-          "brier": 0.19058,
-          "calibration_error": 0.04839
+          "brier": 0.19012,
+          "calibration_error": 0.03649
         },
         "weighted": {
           "games": 121,
-          "log_loss": 0.56192,
+          "log_loss": 0.56061,
           "accuracy": 0.72727,
-          "brier": 0.19,
-          "calibration_error": 0.05473
+          "brier": 0.18948,
+          "calibration_error": 0.05238
         },
         "team_elo": {
           "games": 121,
-          "log_loss": 0.54244,
+          "log_loss": 0.54214,
           "accuracy": 0.75207,
-          "brier": 0.18284,
-          "calibration_error": 0.06978
+          "brier": 0.18275,
+          "calibration_error": 0.06895
         },
         "blended_margin": {
           "games": 121,
-          "log_loss": 0.55518,
+          "log_loss": 0.5549,
           "accuracy": 0.73554,
-          "brier": 0.18773,
-          "calibration_error": 0.0897
+          "brier": 0.18766,
+          "calibration_error": 0.08277
         },
         "full": {
           "games": 121,
-          "log_loss": 0.53632,
+          "log_loss": 0.53565,
           "accuracy": 0.72727,
-          "brier": 0.18129,
-          "calibration_error": 0.05629
+          "brier": 0.18109,
+          "calibration_error": 0.04561
         }
       },
       "all_test": {
         "team_elo": {
           "games": 182,
-          "log_loss": 0.57746,
+          "log_loss": 0.57724,
           "accuracy": 0.70055,
-          "brier": 0.19823,
-          "calibration_error": 0.05653
+          "brier": 0.19817,
+          "calibration_error": 0.05187
         },
         "full": {
           "games": 182,
-          "log_loss": 0.54827,
+          "log_loss": 0.54747,
           "accuracy": 0.71154,
-          "brier": 0.18575,
-          "calibration_error": 0.04746
+          "brier": 0.18549,
+          "calibration_error": 0.04579
         }
       }
     },
     "grandmasters-men": {
       "training_games": 953,
       "weights": {
-        "weighted": 0.2211031126,
-        "team_elo": -0.0009489718,
-        "margin": 1.3185653738,
-        "fast_margin": -0.6759641616,
-        "season_weighted": 0.19799371,
-        "size_adjusted": 0.0445964543,
-        "has_roster": 0.144206858,
-        "slow_margin": 0.9941826373
+        "weighted": 0.2182053797,
+        "team_elo": -0.0108065669,
+        "margin": 1.259948598,
+        "fast_margin": -0.6512442244,
+        "season_weighted": 0.2004184491,
+        "size_adjusted": 0.0476861058,
+        "has_roster": 0.14987124,
+        "slow_margin": 1.0672263861
       },
       "test": {
         "latest": {
           "games": 165,
-          "log_loss": 0.46672,
-          "accuracy": 0.75758,
-          "brier": 0.15545,
-          "calibration_error": 0.07194
+          "log_loss": 0.4653,
+          "accuracy": 0.78182,
+          "brier": 0.15451,
+          "calibration_error": 0.13436
         },
         "best": {
           "games": 165,
-          "log_loss": 0.46464,
-          "accuracy": 0.75758,
-          "brier": 0.15486,
-          "calibration_error": 0.08927
+          "log_loss": 0.46319,
+          "accuracy": 0.78182,
+          "brier": 0.15388,
+          "calibration_error": 0.13584
         },
         "weighted": {
           "games": 165,
-          "log_loss": 0.46087,
-          "accuracy": 0.76364,
-          "brier": 0.1528,
-          "calibration_error": 0.05742
+          "log_loss": 0.45984,
+          "accuracy": 0.77576,
+          "brier": 0.15209,
+          "calibration_error": 0.06756
         },
         "team_elo": {
           "games": 165,
-          "log_loss": 0.48184,
+          "log_loss": 0.48174,
           "accuracy": 0.75758,
-          "brier": 0.16019,
-          "calibration_error": 0.08866
+          "brier": 0.16017,
+          "calibration_error": 0.08849
         },
         "blended_margin": {
           "games": 165,
-          "log_loss": 0.47393,
-          "accuracy": 0.75152,
-          "brier": 0.15981,
-          "calibration_error": 0.10376
+          "log_loss": 0.47371,
+          "accuracy": 0.74545,
+          "brier": 0.1598,
+          "calibration_error": 0.11178
         },
         "full": {
           "games": 165,
-          "log_loss": 0.44675,
+          "log_loss": 0.44589,
           "accuracy": 0.75152,
-          "brier": 0.14893,
-          "calibration_error": 0.06378
+          "brier": 0.14846,
+          "calibration_error": 0.06536
         }
       },
       "all_test": {
         "team_elo": {
           "games": 301,
-          "log_loss": 0.55273,
+          "log_loss": 0.55267,
           "accuracy": 0.67774,
-          "brier": 0.18952,
-          "calibration_error": 0.02792
+          "brier": 0.18951,
+          "calibration_error": 0.0278
         },
         "full": {
           "games": 301,
-          "log_loss": 0.52368,
+          "log_loss": 0.52356,
           "accuracy": 0.68771,
-          "brier": 0.17855,
-          "calibration_error": 0.0329
+          "brier": 0.17839,
+          "calibration_error": 0.03341
         }
       }
     },
     "grandmasters-mixed": {
       "training_games": 181,
       "weights": {
-        "weighted": 0.1173745254,
-        "team_elo": 0.22629623,
-        "margin": 1.4464057294,
-        "fast_margin": -0.527987299,
-        "season_weighted": 0.2997667013,
-        "size_adjusted": 0.1532572412,
-        "has_roster": 0.4184378048,
-        "slow_margin": 1.0820398881
+        "weighted": 0.1141675481,
+        "team_elo": 0.2182596023,
+        "margin": 1.3877833576,
+        "fast_margin": -0.5032186988,
+        "season_weighted": 0.3034270347,
+        "size_adjusted": 0.1576822995,
+        "has_roster": 0.425520253,
+        "slow_margin": 1.156569356
       },
       "test": {
         "latest": {
           "games": 90,
-          "log_loss": 0.40894,
-          "accuracy": 0.78889,
-          "brier": 0.12865,
-          "calibration_error": 0.06701
+          "log_loss": 0.41866,
+          "accuracy": 0.81111,
+          "brier": 0.13186,
+          "calibration_error": 0.06711
         },
         "best": {
           "games": 90,
-          "log_loss": 0.41037,
-          "accuracy": 0.8,
-          "brier": 0.12894,
-          "calibration_error": 0.05622
+          "log_loss": 0.4205,
+          "accuracy": 0.82222,
+          "brier": 0.13233,
+          "calibration_error": 0.0614
         },
         "weighted": {
           "games": 90,
-          "log_loss": 0.40957,
-          "accuracy": 0.81111,
-          "brier": 0.12924,
-          "calibration_error": 0.04814
+          "log_loss": 0.42036,
+          "accuracy": 0.82222,
+          "brier": 0.1329,
+          "calibration_error": 0.05243
         },
         "team_elo": {
           "games": 90,
-          "log_loss": 0.44067,
+          "log_loss": 0.4404,
           "accuracy": 0.75556,
-          "brier": 0.14433,
-          "calibration_error": 0.08472
+          "brier": 0.14429,
+          "calibration_error": 0.08425
         },
         "blended_margin": {
           "games": 90,
-          "log_loss": 0.42218,
+          "log_loss": 0.42196,
           "accuracy": 0.78889,
-          "brier": 0.13799,
-          "calibration_error": 0.03718
+          "brier": 0.13801,
+          "calibration_error": 0.03648
         },
         "full": {
           "games": 90,
-          "log_loss": 0.3869,
+          "log_loss": 0.39344,
           "accuracy": 0.82222,
-          "brier": 0.12822,
-          "calibration_error": 0.05848
+          "brier": 0.13038,
+          "calibration_error": 0.06267
         }
       },
       "all_test": {
         "team_elo": {
           "games": 167,
-          "log_loss": 0.52801,
+          "log_loss": 0.52782,
           "accuracy": 0.67066,
-          "brier": 0.18029,
-          "calibration_error": 0.05432
+          "brier": 0.18026,
+          "calibration_error": 0.054
         },
         "full": {
           "games": 167,
-          "log_loss": 0.48419,
+          "log_loss": 0.48888,
           "accuracy": 0.73054,
-          "brier": 0.16558,
-          "calibration_error": 0.05191
+          "brier": 0.16723,
+          "calibration_error": 0.0506
         }
       }
     },
     "grandmasters-women": {
       "training_games": 271,
       "weights": {
-        "weighted": -0.1532463713,
-        "team_elo": 0.2314945357,
-        "margin": 1.4284371341,
-        "fast_margin": -0.5596891328,
-        "season_weighted": 0.2455038363,
-        "size_adjusted": 0.0989943762,
-        "has_roster": 0.2215811048,
-        "slow_margin": 1.088391793
+        "weighted": -0.1576259337,
+        "team_elo": 0.2238488224,
+        "margin": 1.3707873397,
+        "fast_margin": -0.5340302014,
+        "season_weighted": 0.2473325149,
+        "size_adjusted": 0.1015877796,
+        "has_roster": 0.2283009024,
+        "slow_margin": 1.1632306317
       },
       "test": {
         "latest": {
           "games": 47,
-          "log_loss": 0.40439,
+          "log_loss": 0.40263,
           "accuracy": 0.91489,
-          "brier": 0.12041,
-          "calibration_error": 0.20656
+          "brier": 0.11973,
+          "calibration_error": 0.20474
         },
         "best": {
           "games": 47,
-          "log_loss": 0.40555,
+          "log_loss": 0.40368,
           "accuracy": 0.91489,
-          "brier": 0.12087,
-          "calibration_error": 0.20735
+          "brier": 0.12014,
+          "calibration_error": 0.20545
         },
         "weighted": {
           "games": 47,
-          "log_loss": 0.40446,
+          "log_loss": 0.40262,
           "accuracy": 0.89362,
-          "brier": 0.12075,
-          "calibration_error": 0.1834
+          "brier": 0.12007,
+          "calibration_error": 0.18141
         },
         "team_elo": {
           "games": 47,
-          "log_loss": 0.41491,
+          "log_loss": 0.41444,
           "accuracy": 0.82979,
-          "brier": 0.13009,
-          "calibration_error": 0.08647
+          "brier": 0.12996,
+          "calibration_error": 0.08578
         },
         "blended_margin": {
           "games": 47,
-          "log_loss": 0.33187,
+          "log_loss": 0.33141,
           "accuracy": 0.85106,
-          "brier": 0.10255,
-          "calibration_error": 0.07847
+          "brier": 0.10251,
+          "calibration_error": 0.09468
         },
         "full": {
           "games": 47,
-          "log_loss": 0.34572,
+          "log_loss": 0.34568,
           "accuracy": 0.85106,
-          "brier": 0.10582,
-          "calibration_error": 0.09084
+          "brier": 0.10581,
+          "calibration_error": 0.09081
         }
       },
       "all_test": {
         "team_elo": {
           "games": 99,
-          "log_loss": 0.52184,
+          "log_loss": 0.52154,
           "accuracy": 0.69697,
-          "brier": 0.17607,
-          "calibration_error": 0.04934
+          "brier": 0.17599,
+          "calibration_error": 0.04907
         },
         "full": {
           "games": 99,
-          "log_loss": 0.50476,
+          "log_loss": 0.50486,
           "accuracy": 0.70707,
-          "brier": 0.17202,
-          "calibration_error": 0.04797
+          "brier": 0.17206,
+          "calibration_error": 0.04793
         }
       }
     },
     "greatgrandmasters-men": {
       "training_games": 576,
       "weights": {
-        "weighted": 0.0284993791,
-        "team_elo": 0.1284560652,
-        "margin": 1.4288168871,
-        "fast_margin": -0.5088216158,
-        "season_weighted": 0.2895079085,
-        "size_adjusted": 0.1405760724,
-        "has_roster": 0.1736315884,
-        "slow_margin": 1.0456324211
+        "weighted": 0.0244178278,
+        "team_elo": 0.1201683493,
+        "margin": 1.370466718,
+        "fast_margin": -0.4842278735,
+        "season_weighted": 0.2911832044,
+        "size_adjusted": 0.1430122865,
+        "has_roster": 0.1778548182,
+        "slow_margin": 1.1198562734
       },
       "test": {
         "latest": {
           "games": 188,
-          "log_loss": 0.43306,
+          "log_loss": 0.43275,
           "accuracy": 0.79787,
-          "brier": 0.13798,
-          "calibration_error": 0.08353
+          "brier": 0.13786,
+          "calibration_error": 0.08611
         },
         "best": {
           "games": 188,
-          "log_loss": 0.43301,
+          "log_loss": 0.43265,
           "accuracy": 0.79787,
-          "brier": 0.13777,
-          "calibration_error": 0.08291
+          "brier": 0.1377,
+          "calibration_error": 0.08546
         },
         "weighted": {
           "games": 188,
-          "log_loss": 0.42953,
-          "accuracy": 0.7766,
-          "brier": 0.13678,
-          "calibration_error": 0.07713
+          "log_loss": 0.42916,
+          "accuracy": 0.78191,
+          "brier": 0.13669,
+          "calibration_error": 0.07148
         },
         "team_elo": {
           "games": 188,
-          "log_loss": 0.45661,
+          "log_loss": 0.45646,
           "accuracy": 0.78723,
-          "brier": 0.14695,
-          "calibration_error": 0.04225
+          "brier": 0.1469,
+          "calibration_error": 0.04183
         },
         "blended_margin": {
           "games": 188,
-          "log_loss": 0.42207,
+          "log_loss": 0.42178,
           "accuracy": 0.82979,
-          "brier": 0.13409,
-          "calibration_error": 0.0701
+          "brier": 0.13401,
+          "calibration_error": 0.06925
         },
         "full": {
           "games": 188,
-          "log_loss": 0.41463,
+          "log_loss": 0.41444,
           "accuracy": 0.7766,
-          "brier": 0.13192,
-          "calibration_error": 0.05849
+          "brier": 0.13188,
+          "calibration_error": 0.05823
         }
       },
       "all_test": {
         "team_elo": {
           "games": 267,
-          "log_loss": 0.5046,
+          "log_loss": 0.50448,
           "accuracy": 0.74157,
-          "brier": 0.16736,
-          "calibration_error": 0.03955
+          "brier": 0.16733,
+          "calibration_error": 0.03919
         },
         "full": {
           "games": 267,
-          "log_loss": 0.47203,
+          "log_loss": 0.47179,
           "accuracy": 0.73408,
-          "brier": 0.15542,
-          "calibration_error": 0.04405
+          "brier": 0.15538,
+          "calibration_error": 0.04389
         }
       }
     },
     "greatgrandmasters-women": {
       "training_games": 35,
       "weights": {
-        "weighted": 0.0096687017,
-        "team_elo": 0.2042521949,
-        "margin": 1.4352502859,
-        "fast_margin": -0.5463663761,
-        "season_weighted": 0.2527346053,
-        "size_adjusted": 0.1062251452,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0787871524
+        "weighted": 0.0069397592,
+        "team_elo": 0.1959003376,
+        "margin": 1.3766036426,
+        "fast_margin": -0.5214951891,
+        "season_weighted": 0.2560907964,
+        "size_adjusted": 0.1103460611,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1532680894
       },
       "test": {
         "latest": {
           "games": 22,
-          "log_loss": 0.34427,
+          "log_loss": 0.34359,
           "accuracy": 0.81818,
-          "brier": 0.10099,
-          "calibration_error": 0.20005
+          "brier": 0.10111,
+          "calibration_error": 0.19895
         },
         "best": {
           "games": 22,
-          "log_loss": 0.34356,
+          "log_loss": 0.34284,
           "accuracy": 0.81818,
-          "brier": 0.10081,
-          "calibration_error": 0.1995
+          "brier": 0.10092,
+          "calibration_error": 0.19837
         },
         "weighted": {
           "games": 22,
-          "log_loss": 0.34586,
+          "log_loss": 0.34504,
           "accuracy": 0.81818,
-          "brier": 0.10246,
-          "calibration_error": 0.19858
+          "brier": 0.10249,
+          "calibration_error": 0.19741
         },
         "team_elo": {
           "games": 22,
-          "log_loss": 0.40371,
+          "log_loss": 0.40276,
           "accuracy": 0.86364,
-          "brier": 0.11886,
-          "calibration_error": 0.21034
+          "brier": 0.11852,
+          "calibration_error": 0.20949
         },
         "blended_margin": {
           "games": 22,
-          "log_loss": 0.30204,
+          "log_loss": 0.30099,
           "accuracy": 0.86364,
-          "brier": 0.09254,
-          "calibration_error": 0.11906
+          "brier": 0.09232,
+          "calibration_error": 0.11835
         },
         "full": {
           "games": 22,
-          "log_loss": 0.28878,
+          "log_loss": 0.28872,
           "accuracy": 0.86364,
-          "brier": 0.09033,
-          "calibration_error": 0.1504
+          "brier": 0.09042,
+          "calibration_error": 0.14999
         }
       },
       "all_test": {
         "team_elo": {
           "games": 44,
-          "log_loss": 0.52855,
+          "log_loss": 0.52812,
           "accuracy": 0.76136,
-          "brier": 0.17471,
-          "calibration_error": 0.088
+          "brier": 0.17456,
+          "calibration_error": 0.08721
         },
         "full": {
           "games": 44,
-          "log_loss": 0.62509,
+          "log_loss": 0.62686,
           "accuracy": 0.67045,
-          "brier": 0.21591,
-          "calibration_error": 0.20672
+          "brier": 0.21645,
+          "calibration_error": 0.20688
         }
       }
     },
     "hs-boys": {
       "training_games": 8335,
       "weights": {
-        "weighted": 0.1627153449,
-        "team_elo": 0.1629888441,
-        "margin": 1.1553753997,
-        "fast_margin": -0.3609072887,
-        "season_weighted": -0.0303561479,
-        "size_adjusted": -0.1275008657,
-        "has_roster": 0.4285577163,
-        "slow_margin": 0.7588453259
+        "weighted": 0.1629569336,
+        "team_elo": 0.1548992448,
+        "margin": 1.1026124952,
+        "fast_margin": -0.3392384204,
+        "season_weighted": -0.0307445306,
+        "size_adjusted": -0.1276266596,
+        "has_roster": 0.4282911596,
+        "slow_margin": 0.8224625965
       },
       "test": {
         "latest": {
           "games": 858,
-          "log_loss": 0.64002,
-          "accuracy": 0.67832,
-          "brier": 0.22392,
-          "calibration_error": 0.11711
+          "log_loss": 0.64013,
+          "accuracy": 0.67949,
+          "brier": 0.22398,
+          "calibration_error": 0.11811
         },
         "best": {
           "games": 858,
-          "log_loss": 0.64009,
+          "log_loss": 0.64022,
           "accuracy": 0.67949,
-          "brier": 0.22394,
-          "calibration_error": 0.11898
+          "brier": 0.224,
+          "calibration_error": 0.1188
         },
         "weighted": {
           "games": 858,
-          "log_loss": 0.63798,
-          "accuracy": 0.67949,
-          "brier": 0.22295,
-          "calibration_error": 0.11663
+          "log_loss": 0.63802,
+          "accuracy": 0.68182,
+          "brier": 0.22297,
+          "calibration_error": 0.11876
         },
         "team_elo": {
           "games": 858,
-          "log_loss": 0.5859,
+          "log_loss": 0.58589,
           "accuracy": 0.68298,
           "brier": 0.20163,
-          "calibration_error": 0.02823
+          "calibration_error": 0.0296
         },
         "blended_margin": {
           "games": 858,
-          "log_loss": 0.58083,
-          "accuracy": 0.66667,
-          "brier": 0.19973,
-          "calibration_error": 0.03702
+          "log_loss": 0.5808,
+          "accuracy": 0.66783,
+          "brier": 0.19974,
+          "calibration_error": 0.03585
         },
         "full": {
           "games": 858,
-          "log_loss": 0.57598,
+          "log_loss": 0.57604,
           "accuracy": 0.67949,
-          "brier": 0.19726,
-          "calibration_error": 0.02816
+          "brier": 0.19729,
+          "calibration_error": 0.0297
         }
       },
       "all_test": {
@@ -2343,13 +2343,13 @@
           "log_loss": 0.6475,
           "accuracy": 0.59215,
           "brier": 0.22891,
-          "calibration_error": 0.02959
+          "calibration_error": 0.0296
         },
         "full": {
           "games": 1975,
-          "log_loss": 0.63413,
+          "log_loss": 0.63415,
           "accuracy": 0.61494,
-          "brier": 0.22271,
+          "brier": 0.22272,
           "calibration_error": 0.0117
         }
       }
@@ -2357,379 +2357,379 @@
     "hs-girls": {
       "training_games": 2284,
       "weights": {
-        "weighted": 0.0730801363,
-        "team_elo": 0.0403668077,
-        "margin": 1.2346387627,
-        "fast_margin": -0.2810377854,
-        "season_weighted": 0.0465024163,
-        "size_adjusted": -0.1177224314,
-        "has_roster": 0.4245196228,
-        "slow_margin": 0.8209902878
+        "weighted": 0.0741556675,
+        "team_elo": 0.0291145818,
+        "margin": 1.1757808085,
+        "fast_margin": -0.2581493087,
+        "season_weighted": 0.0471922754,
+        "size_adjusted": -0.1180706971,
+        "has_roster": 0.4301234849,
+        "slow_margin": 0.8901970737
       },
       "test": {
         "latest": {
           "games": 211,
-          "log_loss": 0.62702,
-          "accuracy": 0.69194,
-          "brier": 0.21758,
-          "calibration_error": 0.1285
+          "log_loss": 0.62641,
+          "accuracy": 0.69668,
+          "brier": 0.21729,
+          "calibration_error": 0.13278
         },
         "best": {
           "games": 211,
-          "log_loss": 0.62563,
-          "accuracy": 0.69194,
-          "brier": 0.21693,
-          "calibration_error": 0.12656
+          "log_loss": 0.625,
+          "accuracy": 0.69668,
+          "brier": 0.21663,
+          "calibration_error": 0.13082
         },
         "weighted": {
           "games": 211,
-          "log_loss": 0.62777,
-          "accuracy": 0.70142,
-          "brier": 0.21798,
-          "calibration_error": 0.13655
+          "log_loss": 0.62713,
+          "accuracy": 0.70616,
+          "brier": 0.21767,
+          "calibration_error": 0.14083
         },
         "team_elo": {
           "games": 211,
-          "log_loss": 0.59323,
+          "log_loss": 0.59322,
           "accuracy": 0.67773,
-          "brier": 0.20396,
-          "calibration_error": 0.03045
+          "brier": 0.20395,
+          "calibration_error": 0.03038
         },
         "blended_margin": {
           "games": 211,
-          "log_loss": 0.55447,
+          "log_loss": 0.55488,
           "accuracy": 0.72038,
-          "brier": 0.18894,
-          "calibration_error": 0.04588
+          "brier": 0.18912,
+          "calibration_error": 0.04774
         },
         "full": {
           "games": 211,
-          "log_loss": 0.54485,
+          "log_loss": 0.54489,
           "accuracy": 0.72038,
-          "brier": 0.18434,
-          "calibration_error": 0.02518
+          "brier": 0.18437,
+          "calibration_error": 0.02457
         }
       },
       "all_test": {
         "team_elo": {
           "games": 516,
-          "log_loss": 0.63419,
+          "log_loss": 0.63418,
           "accuracy": 0.61822,
           "brier": 0.22257,
-          "calibration_error": 0.02225
+          "calibration_error": 0.0222
         },
         "full": {
           "games": 516,
-          "log_loss": 0.6225,
+          "log_loss": 0.62275,
           "accuracy": 0.62597,
-          "brier": 0.21837,
-          "calibration_error": 0.02192
+          "brier": 0.21849,
+          "calibration_error": 0.02233
         }
       }
     },
     "hs-mixed": {
       "training_games": 1278,
       "weights": {
-        "weighted": -0.020241401,
-        "team_elo": 0.0661570178,
-        "margin": 1.3058495818,
-        "fast_margin": -0.5939897248,
-        "season_weighted": 0.1759898159,
-        "size_adjusted": -0.0729207244,
-        "has_roster": 0.4909701886,
-        "slow_margin": 0.9409018555
+        "weighted": -0.0198824993,
+        "team_elo": 0.0569664432,
+        "margin": 1.2458660237,
+        "fast_margin": -0.5717838697,
+        "season_weighted": 0.1764220666,
+        "size_adjusted": -0.0719469015,
+        "has_roster": 0.4963170725,
+        "slow_margin": 1.0135149153
       },
       "test": {
         "latest": {
           "games": 105,
-          "log_loss": 0.65637,
+          "log_loss": 0.6561,
           "accuracy": 0.60952,
-          "brier": 0.23184,
-          "calibration_error": 0.06078
+          "brier": 0.23172,
+          "calibration_error": 0.06034
         },
         "best": {
           "games": 105,
-          "log_loss": 0.6566,
+          "log_loss": 0.65632,
           "accuracy": 0.59048,
-          "brier": 0.23197,
-          "calibration_error": 0.04148
+          "brier": 0.23184,
+          "calibration_error": 0.041
         },
         "weighted": {
           "games": 105,
-          "log_loss": 0.65563,
-          "accuracy": 0.62857,
-          "brier": 0.23148,
-          "calibration_error": 0.07997
+          "log_loss": 0.65534,
+          "accuracy": 0.61905,
+          "brier": 0.23134,
+          "calibration_error": 0.06999
         },
         "team_elo": {
           "games": 105,
-          "log_loss": 0.65299,
+          "log_loss": 0.65309,
           "accuracy": 0.6381,
-          "brier": 0.22881,
-          "calibration_error": 0.06336
+          "brier": 0.22884,
+          "calibration_error": 0.06344
         },
         "blended_margin": {
           "games": 105,
-          "log_loss": 0.64753,
-          "accuracy": 0.59048,
-          "brier": 0.22871,
-          "calibration_error": 0.08918
+          "log_loss": 0.64773,
+          "accuracy": 0.58095,
+          "brier": 0.22878,
+          "calibration_error": 0.10105
         },
         "full": {
           "games": 105,
-          "log_loss": 0.63356,
+          "log_loss": 0.63371,
           "accuracy": 0.6,
-          "brier": 0.22308,
-          "calibration_error": 0.08053
+          "brier": 0.22312,
+          "calibration_error": 0.0807
         }
       },
       "all_test": {
         "team_elo": {
           "games": 321,
-          "log_loss": 0.68677,
+          "log_loss": 0.68685,
           "accuracy": 0.56075,
-          "brier": 0.246,
-          "calibration_error": 0.03188
+          "brier": 0.24603,
+          "calibration_error": 0.03201
         },
         "full": {
           "games": 321,
-          "log_loss": 0.67617,
+          "log_loss": 0.67635,
           "accuracy": 0.55452,
-          "brier": 0.24238,
-          "calibration_error": 0.06284
+          "brier": 0.24245,
+          "calibration_error": 0.05788
         }
       }
     },
     "masters-men": {
       "training_games": 1129,
       "weights": {
-        "weighted": 0.0772135503,
-        "team_elo": 0.2123221725,
-        "margin": 1.3977592715,
-        "fast_margin": -0.5947570338,
-        "season_weighted": 0.2519599628,
-        "size_adjusted": 0.116771362,
-        "has_roster": 0.1023475393,
-        "slow_margin": 1.029816042
+        "weighted": 0.0761019059,
+        "team_elo": 0.2056029199,
+        "margin": 1.3415727036,
+        "fast_margin": -0.5683270703,
+        "season_weighted": 0.2523130024,
+        "size_adjusted": 0.1178394328,
+        "has_roster": 0.1119082276,
+        "slow_margin": 1.1048830205
       },
       "test": {
         "latest": {
           "games": 209,
-          "log_loss": 0.42978,
-          "accuracy": 0.82775,
-          "brier": 0.13579,
-          "calibration_error": 0.07847
+          "log_loss": 0.43277,
+          "accuracy": 0.81818,
+          "brier": 0.13705,
+          "calibration_error": 0.06702
         },
         "best": {
           "games": 209,
-          "log_loss": 0.42969,
-          "accuracy": 0.82775,
-          "brier": 0.13612,
-          "calibration_error": 0.07387
+          "log_loss": 0.43275,
+          "accuracy": 0.81818,
+          "brier": 0.13742,
+          "calibration_error": 0.06227
         },
         "weighted": {
           "games": 209,
-          "log_loss": 0.43443,
-          "accuracy": 0.80861,
-          "brier": 0.13809,
-          "calibration_error": 0.06587
+          "log_loss": 0.43796,
+          "accuracy": 0.8134,
+          "brier": 0.13955,
+          "calibration_error": 0.06028
         },
         "team_elo": {
           "games": 209,
-          "log_loss": 0.48839,
+          "log_loss": 0.48835,
           "accuracy": 0.78469,
-          "brier": 0.16131,
-          "calibration_error": 0.04776
+          "brier": 0.1613,
+          "calibration_error": 0.04764
         },
         "blended_margin": {
           "games": 209,
-          "log_loss": 0.47902,
+          "log_loss": 0.4792,
           "accuracy": 0.76555,
-          "brier": 0.15707,
-          "calibration_error": 0.04085
+          "brier": 0.15717,
+          "calibration_error": 0.04098
         },
         "full": {
           "games": 209,
-          "log_loss": 0.43212,
+          "log_loss": 0.4319,
           "accuracy": 0.8134,
-          "brier": 0.14005,
-          "calibration_error": 0.05189
+          "brier": 0.13978,
+          "calibration_error": 0.05681
         }
       },
       "all_test": {
         "team_elo": {
           "games": 417,
-          "log_loss": 0.56928,
+          "log_loss": 0.56927,
           "accuracy": 0.67986,
           "brier": 0.19608,
-          "calibration_error": 0.01457
+          "calibration_error": 0.01591
         },
         "full": {
           "games": 417,
-          "log_loss": 0.53558,
+          "log_loss": 0.5355,
           "accuracy": 0.69664,
-          "brier": 0.18261,
-          "calibration_error": 0.02542
+          "brier": 0.18251,
+          "calibration_error": 0.03334
         }
       }
     },
     "masters-mixed": {
       "training_games": 1232,
       "weights": {
-        "weighted": -0.0270801824,
-        "team_elo": 0.1490114893,
-        "margin": 1.4151492648,
-        "fast_margin": -0.5163871349,
-        "season_weighted": 0.2562834867,
-        "size_adjusted": 0.0987648721,
-        "has_roster": -0.1270222047,
-        "slow_margin": 1.0637215196
+        "weighted": -0.0283779417,
+        "team_elo": 0.1395938351,
+        "margin": 1.355918325,
+        "fast_margin": -0.4924234311,
+        "season_weighted": 0.2579564431,
+        "size_adjusted": 0.1006456679,
+        "has_roster": -0.1218776799,
+        "slow_margin": 1.1370649245
       },
       "test": {
         "latest": {
           "games": 200,
-          "log_loss": 0.46674,
-          "accuracy": 0.805,
-          "brier": 0.14831,
-          "calibration_error": 0.11919
+          "log_loss": 0.46599,
+          "accuracy": 0.8,
+          "brier": 0.148,
+          "calibration_error": 0.11402
         },
         "best": {
           "games": 200,
-          "log_loss": 0.46812,
-          "accuracy": 0.805,
-          "brier": 0.1488,
-          "calibration_error": 0.12068
+          "log_loss": 0.46714,
+          "accuracy": 0.8,
+          "brier": 0.14841,
+          "calibration_error": 0.11534
         },
         "weighted": {
           "games": 200,
-          "log_loss": 0.46805,
-          "accuracy": 0.8,
-          "brier": 0.14903,
-          "calibration_error": 0.11204
+          "log_loss": 0.46702,
+          "accuracy": 0.795,
+          "brier": 0.1486,
+          "calibration_error": 0.10654
         },
         "team_elo": {
           "games": 200,
-          "log_loss": 0.48599,
+          "log_loss": 0.4859,
           "accuracy": 0.75,
-          "brier": 0.16076,
-          "calibration_error": 0.03901
+          "brier": 0.16075,
+          "calibration_error": 0.04181
         },
         "blended_margin": {
           "games": 200,
-          "log_loss": 0.49461,
+          "log_loss": 0.49472,
           "accuracy": 0.78,
-          "brier": 0.16327,
-          "calibration_error": 0.04092
+          "brier": 0.16333,
+          "calibration_error": 0.04711
         },
         "full": {
           "games": 200,
-          "log_loss": 0.44376,
-          "accuracy": 0.79,
-          "brier": 0.14447,
-          "calibration_error": 0.09216
+          "log_loss": 0.44333,
+          "accuracy": 0.8,
+          "brier": 0.14426,
+          "calibration_error": 0.10115
         }
       },
       "all_test": {
         "team_elo": {
           "games": 553,
-          "log_loss": 0.58794,
+          "log_loss": 0.58791,
           "accuracy": 0.64286,
           "brier": 0.20393,
-          "calibration_error": 0.0282
+          "calibration_error": 0.02739
         },
         "full": {
           "games": 553,
-          "log_loss": 0.56624,
-          "accuracy": 0.66275,
-          "brier": 0.19557,
-          "calibration_error": 0.05845
+          "log_loss": 0.56572,
+          "accuracy": 0.66637,
+          "brier": 0.19532,
+          "calibration_error": 0.06153
         }
       }
     },
     "masters-women": {
       "training_games": 678,
       "weights": {
-        "weighted": -0.0826014835,
-        "team_elo": 0.2774876553,
-        "margin": 1.475254983,
-        "fast_margin": -0.3996694314,
-        "season_weighted": 0.2392936312,
-        "size_adjusted": 0.0929442538,
-        "has_roster": 0.0426332897,
-        "slow_margin": 1.0732874749
+        "weighted": -0.0846527107,
+        "team_elo": 0.2657443544,
+        "margin": 1.413346164,
+        "fast_margin": -0.3791626241,
+        "season_weighted": 0.2449229409,
+        "size_adjusted": 0.0993618486,
+        "has_roster": 0.0400344871,
+        "slow_margin": 1.1453678622
       },
       "test": {
         "latest": {
           "games": 141,
-          "log_loss": 0.52014,
-          "accuracy": 0.75887,
-          "brier": 0.17037,
-          "calibration_error": 0.13035
+          "log_loss": 0.51781,
+          "accuracy": 0.74468,
+          "brier": 0.16966,
+          "calibration_error": 0.13956
         },
         "best": {
           "games": 141,
-          "log_loss": 0.51963,
-          "accuracy": 0.75887,
-          "brier": 0.17018,
-          "calibration_error": 0.124
+          "log_loss": 0.5168,
+          "accuracy": 0.74468,
+          "brier": 0.16927,
+          "calibration_error": 0.13309
         },
         "weighted": {
           "games": 141,
-          "log_loss": 0.51954,
+          "log_loss": 0.51707,
           "accuracy": 0.75887,
-          "brier": 0.17002,
-          "calibration_error": 0.12865
+          "brier": 0.16924,
+          "calibration_error": 0.13263
         },
         "team_elo": {
           "games": 141,
-          "log_loss": 0.49005,
+          "log_loss": 0.48995,
           "accuracy": 0.77305,
-          "brier": 0.16351,
-          "calibration_error": 0.05077
+          "brier": 0.1635,
+          "calibration_error": 0.05082
         },
         "blended_margin": {
           "games": 141,
           "log_loss": 0.4706,
-          "accuracy": 0.76596,
-          "brier": 0.15531,
-          "calibration_error": 0.0928
+          "accuracy": 0.78723,
+          "brier": 0.15534,
+          "calibration_error": 0.07771
         },
         "full": {
           "games": 141,
-          "log_loss": 0.44781,
+          "log_loss": 0.44587,
           "accuracy": 0.80851,
-          "brier": 0.14543,
-          "calibration_error": 0.07869
+          "brier": 0.14476,
+          "calibration_error": 0.07556
         }
       },
       "all_test": {
         "team_elo": {
           "games": 249,
-          "log_loss": 0.55716,
+          "log_loss": 0.5571,
           "accuracy": 0.67068,
           "brier": 0.19187,
-          "calibration_error": 0.03159
+          "calibration_error": 0.03168
         },
         "full": {
           "games": 249,
-          "log_loss": 0.53153,
+          "log_loss": 0.53075,
           "accuracy": 0.71486,
-          "brier": 0.18117,
-          "calibration_error": 0.06221
+          "brier": 0.18093,
+          "calibration_error": 0.05184
         }
       }
     },
     "ms-boys": {
       "training_games": 55,
       "weights": {
-        "weighted": -0.0651872966,
-        "team_elo": 0.1983730419,
-        "margin": 1.4314073636,
-        "fast_margin": -0.5428729015,
-        "season_weighted": 0.2286535309,
-        "size_adjusted": 0.099770109,
-        "has_roster": 0.3980542376,
-        "slow_margin": 1.0762459413
+        "weighted": -0.067741656,
+        "team_elo": 0.1899793897,
+        "margin": 1.3726020491,
+        "fast_margin": -0.5183209156,
+        "season_weighted": 0.2319614542,
+        "size_adjusted": 0.1036226854,
+        "has_roster": 0.4051694978,
+        "slow_margin": 1.1506565142
       },
       "test": {},
       "all_test": {
@@ -2752,263 +2752,263 @@
     "ms-mixed": {
       "training_games": 164,
       "weights": {
-        "weighted": -0.0276356162,
-        "team_elo": 0.2081164609,
-        "margin": 1.3818470956,
-        "fast_margin": -0.5880500543,
-        "season_weighted": 0.1815684788,
-        "size_adjusted": -0.138505047,
-        "has_roster": 0.3427657903,
-        "slow_margin": 1.0502160234
+        "weighted": -0.0297040005,
+        "team_elo": 0.1997673322,
+        "margin": 1.3227363449,
+        "fast_margin": -0.5638911379,
+        "season_weighted": 0.1842667467,
+        "size_adjusted": -0.1364593366,
+        "has_roster": 0.3500360901,
+        "slow_margin": 1.1243550031
       },
       "test": {
         "latest": {
           "games": 2,
-          "log_loss": 0.61299,
+          "log_loss": 0.61197,
           "accuracy": 1.0,
-          "brier": 0.21001,
-          "calibration_error": 0.45827
+          "brier": 0.20951,
+          "calibration_error": 0.45772
         },
         "best": {
           "games": 2,
-          "log_loss": 0.60915,
+          "log_loss": 0.60814,
           "accuracy": 1.0,
-          "brier": 0.20811,
-          "calibration_error": 0.45619
+          "brier": 0.20761,
+          "calibration_error": 0.45564
         },
         "weighted": {
           "games": 2,
-          "log_loss": 0.61189,
+          "log_loss": 0.61079,
           "accuracy": 1.0,
-          "brier": 0.20947,
-          "calibration_error": 0.45768
+          "brier": 0.20892,
+          "calibration_error": 0.45708
         },
         "team_elo": {
           "games": 2,
-          "log_loss": 0.54809,
+          "log_loss": 0.54744,
           "accuracy": 1.0,
-          "brier": 0.17888,
-          "calibration_error": 0.4193
+          "brier": 0.17858,
+          "calibration_error": 0.4189
         },
         "blended_margin": {
           "games": 2,
-          "log_loss": 0.56614,
+          "log_loss": 0.56556,
           "accuracy": 1.0,
-          "brier": 0.18724,
-          "calibration_error": 0.43095
+          "brier": 0.18695,
+          "calibration_error": 0.43062
         },
         "full": {
           "games": 2,
-          "log_loss": 0.55473,
+          "log_loss": 0.55501,
           "accuracy": 1.0,
-          "brier": 0.18128,
-          "calibration_error": 0.42577
+          "brier": 0.18142,
+          "calibration_error": 0.42593
         }
       },
       "all_test": {
         "team_elo": {
           "games": 119,
-          "log_loss": 0.67641,
+          "log_loss": 0.67636,
           "accuracy": 0.55462,
-          "brier": 0.2418,
-          "calibration_error": 0.02865
+          "brier": 0.24177,
+          "calibration_error": 0.02853
         },
         "full": {
           "games": 119,
-          "log_loss": 0.6886,
+          "log_loss": 0.68908,
           "accuracy": 0.52941,
-          "brier": 0.24773,
-          "calibration_error": 0.04205
+          "brier": 0.24795,
+          "calibration_error": 0.04203
         }
       }
     },
     "pul": {
       "training_games": 108,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.3601351322,
-        "margin": 1.515296551,
-        "fast_margin": -0.4256638163,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.1190765361
+        "weighted": -0.0542098126,
+        "team_elo": 0.3520705595,
+        "margin": 1.4565800441,
+        "fast_margin": -0.4011002519,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1935107857
       },
       "test": {},
       "all_test": {
         "team_elo": {
           "games": 68,
-          "log_loss": 0.41917,
+          "log_loss": 0.41868,
           "accuracy": 0.85294,
-          "brier": 0.13126,
-          "calibration_error": 0.10856
+          "brier": 0.13112,
+          "calibration_error": 0.1078
         },
         "full": {
           "games": 68,
-          "log_loss": 0.43771,
+          "log_loss": 0.43718,
           "accuracy": 0.82353,
-          "brier": 0.13654,
-          "calibration_error": 0.13643
+          "brier": 0.13632,
+          "calibration_error": 0.13617
         }
       }
     },
     "ufa": {
       "training_games": 1283,
       "weights": {
-        "weighted": 0.1171315197,
-        "team_elo": 0.3092328749,
-        "margin": 1.52885968,
-        "fast_margin": -0.3914031812,
-        "season_weighted": 0.2780811607,
-        "size_adjusted": 0.004862703,
-        "has_roster": 0.3023227162,
-        "slow_margin": 1.127224659
+        "weighted": 0.1131190635,
+        "team_elo": 0.3053596017,
+        "margin": 1.4700431979,
+        "fast_margin": -0.3674884534,
+        "season_weighted": 0.2805988185,
+        "size_adjusted": 0.0077951132,
+        "has_roster": 0.3095237079,
+        "slow_margin": 1.2012790589
       },
       "test": {
         "latest": {
           "games": 295,
-          "log_loss": 0.47391,
-          "accuracy": 0.77288,
-          "brier": 0.15528,
-          "calibration_error": 0.06105
+          "log_loss": 0.46886,
+          "accuracy": 0.75932,
+          "brier": 0.15468,
+          "calibration_error": 0.05263
         },
         "best": {
           "games": 295,
-          "log_loss": 0.46608,
-          "accuracy": 0.77288,
-          "brier": 0.15135,
-          "calibration_error": 0.04552
+          "log_loss": 0.46352,
+          "accuracy": 0.76949,
+          "brier": 0.15186,
+          "calibration_error": 0.04479
         },
         "weighted": {
           "games": 295,
-          "log_loss": 0.46643,
-          "accuracy": 0.75932,
-          "brier": 0.15236,
-          "calibration_error": 0.05036
+          "log_loss": 0.46261,
+          "accuracy": 0.75593,
+          "brier": 0.15217,
+          "calibration_error": 0.04775
         },
         "team_elo": {
           "games": 295,
           "log_loss": 0.50175,
           "accuracy": 0.7661,
           "brier": 0.16783,
-          "calibration_error": 0.03897
+          "calibration_error": 0.04354
         },
         "blended_margin": {
           "games": 295,
-          "log_loss": 0.49321,
+          "log_loss": 0.49289,
           "accuracy": 0.73898,
-          "brier": 0.16164,
-          "calibration_error": 0.11402
+          "brier": 0.16154,
+          "calibration_error": 0.11346
         },
         "full": {
           "games": 295,
-          "log_loss": 0.46263,
-          "accuracy": 0.74915,
-          "brier": 0.15206,
-          "calibration_error": 0.05965
+          "log_loss": 0.46146,
+          "accuracy": 0.75932,
+          "brier": 0.1518,
+          "calibration_error": 0.04751
         }
       },
       "all_test": {
         "team_elo": {
           "games": 296,
-          "log_loss": 0.50102,
+          "log_loss": 0.50101,
           "accuracy": 0.76689,
           "brier": 0.16747,
-          "calibration_error": 0.038
+          "calibration_error": 0.04256
         },
         "full": {
           "games": 296,
-          "log_loss": 0.46115,
-          "accuracy": 0.75,
-          "brier": 0.15155,
-          "calibration_error": 0.05952
+          "log_loss": 0.45997,
+          "accuracy": 0.76014,
+          "brier": 0.15128,
+          "calibration_error": 0.04742
         }
       }
     },
     "wul": {
       "training_games": 83,
       "weights": {
-        "weighted": -0.023327953,
-        "team_elo": 0.127140165,
-        "margin": 1.4055167988,
-        "fast_margin": -0.5780971384,
-        "season_weighted": 0.2245641338,
-        "size_adjusted": 0.0780546737,
-        "has_roster": 0.3911870232,
-        "slow_margin": 1.0647341342
+        "weighted": -0.0270992009,
+        "team_elo": 0.1192953306,
+        "margin": 1.3470761533,
+        "fast_margin": -0.5530769091,
+        "season_weighted": 0.2267340229,
+        "size_adjusted": 0.0809892876,
+        "has_roster": 0.3982487987,
+        "slow_margin": 1.1393296288
       },
       "test": {
         "latest": {
           "games": 59,
-          "log_loss": 0.48239,
-          "accuracy": 0.83051,
-          "brier": 0.15152,
-          "calibration_error": 0.18391
+          "log_loss": 0.4744,
+          "accuracy": 0.84746,
+          "brier": 0.14803,
+          "calibration_error": 0.19495
         },
         "best": {
           "games": 59,
-          "log_loss": 0.48522,
+          "log_loss": 0.47665,
           "accuracy": 0.79661,
-          "brier": 0.15286,
-          "calibration_error": 0.1852
+          "brier": 0.14917,
+          "calibration_error": 0.20134
         },
         "weighted": {
           "games": 59,
-          "log_loss": 0.48805,
+          "log_loss": 0.48017,
           "accuracy": 0.83051,
-          "brier": 0.15403,
-          "calibration_error": 0.18775
+          "brier": 0.15059,
+          "calibration_error": 0.18015
         },
         "team_elo": {
           "games": 59,
-          "log_loss": 0.45629,
+          "log_loss": 0.45565,
           "accuracy": 0.77966,
-          "brier": 0.14642,
-          "calibration_error": 0.14948
+          "brier": 0.14623,
+          "calibration_error": 0.14903
         },
         "blended_margin": {
           "games": 59,
-          "log_loss": 0.4976,
+          "log_loss": 0.49647,
           "accuracy": 0.84746,
-          "brier": 0.15882,
-          "calibration_error": 0.20201
+          "brier": 0.15837,
+          "calibration_error": 0.20101
         },
         "full": {
           "games": 59,
-          "log_loss": 0.45607,
+          "log_loss": 0.45273,
           "accuracy": 0.79661,
-          "brier": 0.14303,
-          "calibration_error": 0.14862
+          "brier": 0.14166,
+          "calibration_error": 0.14749
         }
       },
       "all_test": {
         "team_elo": {
           "games": 60,
-          "log_loss": 0.45927,
+          "log_loss": 0.45863,
           "accuracy": 0.78333,
-          "brier": 0.14766,
-          "calibration_error": 0.15483
+          "brier": 0.14748,
+          "calibration_error": 0.15438
         },
         "full": {
           "games": 60,
-          "log_loss": 0.45215,
+          "log_loss": 0.44862,
           "accuracy": 0.8,
-          "brier": 0.1413,
-          "calibration_error": 0.14944
+          "brier": 0.13988,
+          "calibration_error": 0.14814
         }
       }
     },
     "ycc-u15-boys": {
       "training_games": 41,
       "weights": {
-        "weighted": -0.0617860071,
-        "team_elo": 0.210291758,
-        "margin": 1.4503572028,
-        "fast_margin": -0.5264816844,
-        "season_weighted": 0.2027163092,
-        "size_adjusted": 0.0446191588,
-        "has_roster": 0.4162416033,
-        "slow_margin": 1.0856120861
+        "weighted": -0.0645407331,
+        "team_elo": 0.2019597038,
+        "margin": 1.3917447244,
+        "fast_margin": -0.5015605751,
+        "season_weighted": 0.2060544518,
+        "size_adjusted": 0.0488002486,
+        "has_roster": 0.4234732838,
+        "slow_margin": 1.1601054571
       },
       "test": {},
       "all_test": {
@@ -3031,14 +3031,14 @@
     "ycc-u15-mixed": {
       "training_games": 26,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {}
@@ -3046,160 +3046,160 @@
     "ycc-u17-boys": {
       "training_games": 556,
       "weights": {
-        "weighted": 0.0282638787,
-        "team_elo": 0.2340442798,
-        "margin": 1.4624098609,
-        "fast_margin": -0.5232360984,
-        "season_weighted": 0.0945635249,
-        "size_adjusted": -0.0932937407,
-        "has_roster": 0.3132417863,
-        "slow_margin": 1.0746798307
+        "weighted": 0.0272810122,
+        "team_elo": 0.2246969704,
+        "margin": 1.4027178168,
+        "fast_margin": -0.499679026,
+        "season_weighted": 0.0961027174,
+        "size_adjusted": -0.0909209378,
+        "has_roster": 0.3186116413,
+        "slow_margin": 1.1480986301
       },
       "test": {
         "latest": {
           "games": 116,
-          "log_loss": 0.66423,
+          "log_loss": 0.66547,
           "accuracy": 0.65517,
-          "brier": 0.23533,
-          "calibration_error": 0.0939
+          "brier": 0.23593,
+          "calibration_error": 0.10568
         },
         "best": {
           "games": 116,
-          "log_loss": 0.66428,
+          "log_loss": 0.66552,
           "accuracy": 0.65517,
-          "brier": 0.23536,
-          "calibration_error": 0.09393
+          "brier": 0.23597,
+          "calibration_error": 0.10571
         },
         "weighted": {
           "games": 116,
-          "log_loss": 0.66067,
-          "accuracy": 0.64655,
-          "brier": 0.23362,
-          "calibration_error": 0.08821
+          "log_loss": 0.66175,
+          "accuracy": 0.63793,
+          "brier": 0.23414,
+          "calibration_error": 0.07686
         },
         "team_elo": {
           "games": 116,
-          "log_loss": 0.59635,
+          "log_loss": 0.5963,
           "accuracy": 0.62931,
           "brier": 0.20727,
-          "calibration_error": 0.09959
+          "calibration_error": 0.10307
         },
         "blended_margin": {
           "games": 116,
-          "log_loss": 0.59264,
+          "log_loss": 0.59241,
           "accuracy": 0.67241,
-          "brier": 0.20484,
-          "calibration_error": 0.04042
+          "brier": 0.20475,
+          "calibration_error": 0.04558
         },
         "full": {
           "games": 116,
-          "log_loss": 0.59118,
+          "log_loss": 0.59085,
           "accuracy": 0.68966,
-          "brier": 0.20422,
-          "calibration_error": 0.03649
+          "brier": 0.20407,
+          "calibration_error": 0.03118
         }
       },
       "all_test": {
         "team_elo": {
           "games": 182,
-          "log_loss": 0.66015,
+          "log_loss": 0.66029,
           "accuracy": 0.57143,
-          "brier": 0.2359,
-          "calibration_error": 0.09905
+          "brier": 0.23597,
+          "calibration_error": 0.09496
         },
         "full": {
           "games": 182,
-          "log_loss": 0.62191,
+          "log_loss": 0.62172,
           "accuracy": 0.63187,
-          "brier": 0.21819,
-          "calibration_error": 0.0312
+          "brier": 0.2181,
+          "calibration_error": 0.03152
         }
       }
     },
     "ycc-u17-girls": {
       "training_games": 190,
       "weights": {
-        "weighted": 0.0041888204,
-        "team_elo": 0.109683369,
-        "margin": 1.3658566798,
-        "fast_margin": -0.5999539131,
-        "season_weighted": 0.1397213902,
-        "size_adjusted": -0.1149711869,
-        "has_roster": 0.3618760824,
-        "slow_margin": 1.0123328982
+        "weighted": 0.0021725729,
+        "team_elo": 0.1008908391,
+        "margin": 1.3068584205,
+        "fast_margin": -0.5753839394,
+        "season_weighted": 0.1433034818,
+        "size_adjusted": -0.1114348134,
+        "has_roster": 0.3682782275,
+        "slow_margin": 1.0864813
       },
       "test": {
         "latest": {
           "games": 46,
-          "log_loss": 0.63194,
+          "log_loss": 0.63521,
           "accuracy": 0.54348,
-          "brier": 0.22082,
-          "calibration_error": 0.22075
+          "brier": 0.22237,
+          "calibration_error": 0.2025
         },
         "best": {
           "games": 46,
-          "log_loss": 0.63186,
+          "log_loss": 0.63513,
           "accuracy": 0.54348,
-          "brier": 0.22079,
-          "calibration_error": 0.22067
+          "brier": 0.22234,
+          "calibration_error": 0.20242
         },
         "weighted": {
           "games": 46,
-          "log_loss": 0.63286,
-          "accuracy": 0.56522,
-          "brier": 0.22124,
-          "calibration_error": 0.2189
+          "log_loss": 0.63609,
+          "accuracy": 0.58696,
+          "brier": 0.22279,
+          "calibration_error": 0.16949
         },
         "team_elo": {
           "games": 46,
-          "log_loss": 0.61479,
+          "log_loss": 0.61466,
           "accuracy": 0.65217,
-          "brier": 0.21354,
-          "calibration_error": 0.05742
+          "brier": 0.21349,
+          "calibration_error": 0.0575
         },
         "blended_margin": {
           "games": 46,
-          "log_loss": 0.56598,
+          "log_loss": 0.56642,
           "accuracy": 0.71739,
-          "brier": 0.19305,
-          "calibration_error": 0.0813
+          "brier": 0.19327,
+          "calibration_error": 0.08153
         },
         "full": {
           "games": 46,
-          "log_loss": 0.57478,
+          "log_loss": 0.57562,
           "accuracy": 0.73913,
-          "brier": 0.19573,
-          "calibration_error": 0.091
+          "brier": 0.19613,
+          "calibration_error": 0.09062
         }
       },
       "all_test": {
         "team_elo": {
           "games": 72,
-          "log_loss": 0.64487,
+          "log_loss": 0.64484,
           "accuracy": 0.59722,
           "brier": 0.22755,
-          "calibration_error": 0.02712
+          "calibration_error": 0.02958
         },
         "full": {
           "games": 72,
-          "log_loss": 0.6102,
+          "log_loss": 0.61102,
           "accuracy": 0.69444,
-          "brier": 0.211,
-          "calibration_error": 0.07767
+          "brier": 0.2114,
+          "calibration_error": 0.07769
         }
       }
     },
     "ycc-u17-mixed": {
       "training_games": 0,
       "weights": {
-        "weighted": -0.0520429189,
-        "team_elo": 0.1944974699,
-        "margin": 1.4203265019,
-        "fast_margin": -0.5589198899,
-        "season_weighted": 0.2095364709,
-        "size_adjusted": 0.0630270108,
-        "has_roster": 0.3891569194,
-        "slow_margin": 1.0707440226
+        "weighted": -0.0542098126,
+        "team_elo": 0.1862198532,
+        "margin": 1.3618046599,
+        "fast_margin": -0.5339007095,
+        "season_weighted": 0.2132860961,
+        "size_adjusted": 0.0675413609,
+        "has_roster": 0.3963365871,
+        "slow_margin": 1.1452803386
       },
       "test": {},
       "all_test": {}
@@ -3207,219 +3207,219 @@
     "ycc-u20-boys": {
       "training_games": 1046,
       "weights": {
-        "weighted": -0.034962067,
-        "team_elo": 0.0814755829,
-        "margin": 1.4339434158,
-        "fast_margin": -0.5355181138,
-        "season_weighted": 0.153935207,
-        "size_adjusted": 0.0019211769,
-        "has_roster": 0.1410387207,
-        "slow_margin": 1.0455725424
+        "weighted": -0.0362007183,
+        "team_elo": 0.0730209062,
+        "margin": 1.3748599859,
+        "fast_margin": -0.5123400825,
+        "season_weighted": 0.1551970344,
+        "size_adjusted": 0.0037741769,
+        "has_roster": 0.1438935157,
+        "slow_margin": 1.1191840307
       },
       "test": {
         "latest": {
           "games": 166,
-          "log_loss": 0.63917,
+          "log_loss": 0.6397,
           "accuracy": 0.64458,
-          "brier": 0.22422,
-          "calibration_error": 0.02224
+          "brier": 0.22448,
+          "calibration_error": 0.0218
         },
         "best": {
           "games": 166,
-          "log_loss": 0.63991,
+          "log_loss": 0.64045,
           "accuracy": 0.64458,
-          "brier": 0.22461,
-          "calibration_error": 0.0299
+          "brier": 0.22488,
+          "calibration_error": 0.01976
         },
         "weighted": {
           "games": 166,
-          "log_loss": 0.63831,
+          "log_loss": 0.63885,
           "accuracy": 0.63855,
-          "brier": 0.22365,
-          "calibration_error": 0.02454
+          "brier": 0.22391,
+          "calibration_error": 0.02401
         },
         "team_elo": {
           "games": 166,
-          "log_loss": 0.63626,
+          "log_loss": 0.6363,
           "accuracy": 0.61446,
-          "brier": 0.22414,
+          "brier": 0.22416,
           "calibration_error": 0.07286
         },
         "blended_margin": {
           "games": 166,
-          "log_loss": 0.65891,
+          "log_loss": 0.65902,
           "accuracy": 0.58434,
-          "brier": 0.2331,
-          "calibration_error": 0.06914
+          "brier": 0.23314,
+          "calibration_error": 0.07291
         },
         "full": {
           "games": 166,
-          "log_loss": 0.64479,
+          "log_loss": 0.64501,
           "accuracy": 0.60843,
-          "brier": 0.2275,
-          "calibration_error": 0.05213
+          "brier": 0.2276,
+          "calibration_error": 0.05581
         }
       },
       "all_test": {
         "team_elo": {
           "games": 237,
-          "log_loss": 0.65178,
+          "log_loss": 0.65183,
           "accuracy": 0.59705,
-          "brier": 0.23105,
-          "calibration_error": 0.05326
+          "brier": 0.23108,
+          "calibration_error": 0.0533
         },
         "full": {
           "games": 237,
-          "log_loss": 0.65282,
+          "log_loss": 0.65303,
           "accuracy": 0.60127,
-          "brier": 0.23103,
-          "calibration_error": 0.02489
+          "brier": 0.23114,
+          "calibration_error": 0.02756
         }
       }
     },
     "ycc-u20-girls": {
       "training_games": 436,
       "weights": {
-        "weighted": -0.0695626911,
-        "team_elo": 0.1110551539,
-        "margin": 1.3061876288,
-        "fast_margin": -0.6141388907,
-        "season_weighted": 0.2052183478,
-        "size_adjusted": 0.0662347308,
-        "has_roster": 0.1824410132,
-        "slow_margin": 0.9955514186
+        "weighted": -0.0721075153,
+        "team_elo": 0.1019353289,
+        "margin": 1.2475182228,
+        "fast_margin": -0.5893577933,
+        "season_weighted": 0.2073367777,
+        "size_adjusted": 0.069141244,
+        "has_roster": 0.1862002563,
+        "slow_margin": 1.0694342262
       },
       "test": {
         "latest": {
           "games": 93,
-          "log_loss": 0.58576,
-          "accuracy": 0.66667,
-          "brier": 0.20228,
-          "calibration_error": 0.07338
+          "log_loss": 0.58715,
+          "accuracy": 0.67742,
+          "brier": 0.20286,
+          "calibration_error": 0.09658
         },
         "best": {
           "games": 93,
-          "log_loss": 0.58578,
-          "accuracy": 0.66667,
-          "brier": 0.20228,
-          "calibration_error": 0.07346
+          "log_loss": 0.58717,
+          "accuracy": 0.67742,
+          "brier": 0.20286,
+          "calibration_error": 0.09668
         },
         "weighted": {
           "games": 93,
-          "log_loss": 0.58491,
-          "accuracy": 0.65591,
-          "brier": 0.20202,
-          "calibration_error": 0.05923
+          "log_loss": 0.58619,
+          "accuracy": 0.67742,
+          "brier": 0.20249,
+          "calibration_error": 0.05184
         },
         "team_elo": {
           "games": 93,
-          "log_loss": 0.54694,
+          "log_loss": 0.54675,
           "accuracy": 0.73118,
-          "brier": 0.18453,
-          "calibration_error": 0.05655
+          "brier": 0.18447,
+          "calibration_error": 0.05629
         },
         "blended_margin": {
           "games": 93,
-          "log_loss": 0.54699,
+          "log_loss": 0.5473,
           "accuracy": 0.67742,
-          "brier": 0.18859,
-          "calibration_error": 0.07856
+          "brier": 0.18876,
+          "calibration_error": 0.07877
         },
         "full": {
           "games": 93,
-          "log_loss": 0.54205,
-          "accuracy": 0.66667,
-          "brier": 0.18594,
-          "calibration_error": 0.08847
+          "log_loss": 0.54238,
+          "accuracy": 0.67742,
+          "brier": 0.18608,
+          "calibration_error": 0.07784
         }
       },
       "all_test": {
         "team_elo": {
           "games": 128,
-          "log_loss": 0.60469,
+          "log_loss": 0.60467,
           "accuracy": 0.64062,
-          "brier": 0.21114,
-          "calibration_error": 0.04998
+          "brier": 0.21115,
+          "calibration_error": 0.04979
         },
         "full": {
           "games": 128,
-          "log_loss": 0.59032,
-          "accuracy": 0.625,
-          "brier": 0.20703,
-          "calibration_error": 0.09406
+          "log_loss": 0.5891,
+          "accuracy": 0.63281,
+          "brier": 0.2065,
+          "calibration_error": 0.08606
         }
       }
     },
     "ycc-u20-mixed": {
       "training_games": 466,
       "weights": {
-        "weighted": 0.054331609,
-        "team_elo": 0.0690811376,
-        "margin": 1.3950345597,
-        "fast_margin": -0.507261652,
-        "season_weighted": 0.1667260086,
-        "size_adjusted": 0.0274577434,
-        "has_roster": 0.4063157217,
-        "slow_margin": 1.0096440234
+        "weighted": 0.0515894001,
+        "team_elo": 0.0603626782,
+        "margin": 1.3359293284,
+        "fast_margin": -0.4829454256,
+        "season_weighted": 0.1690836939,
+        "size_adjusted": 0.0305664882,
+        "has_roster": 0.4103174461,
+        "slow_margin": 1.0835150642
       },
       "test": {
         "latest": {
           "games": 93,
-          "log_loss": 0.49793,
-          "accuracy": 0.80645,
-          "brier": 0.16253,
-          "calibration_error": 0.11537
+          "log_loss": 0.50012,
+          "accuracy": 0.8172,
+          "brier": 0.16347,
+          "calibration_error": 0.10575
         },
         "best": {
           "games": 93,
-          "log_loss": 0.49768,
-          "accuracy": 0.80645,
-          "brier": 0.16245,
-          "calibration_error": 0.11514
+          "log_loss": 0.49989,
+          "accuracy": 0.8172,
+          "brier": 0.16339,
+          "calibration_error": 0.10516
         },
         "weighted": {
           "games": 93,
-          "log_loss": 0.49374,
-          "accuracy": 0.78495,
-          "brier": 0.16116,
-          "calibration_error": 0.07114
+          "log_loss": 0.49555,
+          "accuracy": 0.7957,
+          "brier": 0.16193,
+          "calibration_error": 0.07949
         },
         "team_elo": {
           "games": 93,
-          "log_loss": 0.492,
+          "log_loss": 0.49173,
           "accuracy": 0.77419,
-          "brier": 0.16127,
-          "calibration_error": 0.06198
+          "brier": 0.16119,
+          "calibration_error": 0.06139
         },
         "blended_margin": {
           "games": 93,
-          "log_loss": 0.4532,
+          "log_loss": 0.45303,
           "accuracy": 0.77419,
-          "brier": 0.15065,
-          "calibration_error": 0.02086
+          "brier": 0.15066,
+          "calibration_error": 0.02914
         },
         "full": {
           "games": 93,
-          "log_loss": 0.44742,
+          "log_loss": 0.44797,
           "accuracy": 0.78495,
-          "brier": 0.14726,
-          "calibration_error": 0.02234
+          "brier": 0.14752,
+          "calibration_error": 0.028
         }
       },
       "all_test": {
         "team_elo": {
           "games": 119,
-          "log_loss": 0.54041,
+          "log_loss": 0.5403,
           "accuracy": 0.71849,
-          "brier": 0.18235,
-          "calibration_error": 0.02119
+          "brier": 0.18232,
+          "calibration_error": 0.02097
         },
         "full": {
           "games": 119,
-          "log_loss": 0.53339,
+          "log_loss": 0.53441,
           "accuracy": 0.72689,
-          "brier": 0.18239,
-          "calibration_error": 0.0614
+          "brier": 0.18281,
+          "calibration_error": 0.06645
         }
       }
     }
@@ -3427,178 +3427,178 @@
   "scores": {
     "validation": {
       "latest": {
-        "games": 5746,
-        "log_loss": 0.50092,
-        "accuracy": 0.74765,
-        "brier": 0.16686,
-        "calibration_error": 0.03242
+        "games": 7111,
+        "log_loss": 0.48575,
+        "accuracy": 0.76009,
+        "brier": 0.16082,
+        "calibration_error": 0.03822
       },
       "best": {
-        "games": 5746,
-        "log_loss": 0.49894,
-        "accuracy": 0.74713,
-        "brier": 0.16615,
-        "calibration_error": 0.03134
+        "games": 7111,
+        "log_loss": 0.48296,
+        "accuracy": 0.76107,
+        "brier": 0.15981,
+        "calibration_error": 0.03871
       },
       "weighted": {
-        "games": 5746,
-        "log_loss": 0.49763,
-        "accuracy": 0.74922,
-        "brier": 0.16571,
-        "calibration_error": 0.03576
+        "games": 7111,
+        "log_loss": 0.48174,
+        "accuracy": 0.76192,
+        "brier": 0.15944,
+        "calibration_error": 0.0387
       },
       "team_elo": {
-        "games": 5746,
-        "log_loss": 0.53014,
-        "accuracy": 0.72137,
-        "brier": 0.17889,
-        "calibration_error": 0.01585
+        "games": 7111,
+        "log_loss": 0.51588,
+        "accuracy": 0.73239,
+        "brier": 0.17335,
+        "calibration_error": 0.01512
       },
       "blended_margin": {
-        "games": 5746,
-        "log_loss": 0.50275,
-        "accuracy": 0.74417,
-        "brier": 0.16834,
-        "calibration_error": 0.01154
+        "games": 7111,
+        "log_loss": 0.48877,
+        "accuracy": 0.75264,
+        "brier": 0.16285,
+        "calibration_error": 0.01576
       },
       "full": {
-        "games": 5746,
-        "log_loss": 0.48064,
-        "accuracy": 0.75774,
-        "brier": 0.16,
-        "calibration_error": 0.01449
+        "games": 7111,
+        "log_loss": 0.46463,
+        "accuracy": 0.76993,
+        "brier": 0.15371,
+        "calibration_error": 0.02323
       }
     },
     "all_validation": {
       "latest": {
-        "games": 9093,
-        "log_loss": 0.56879,
-        "accuracy": 0.67563,
-        "brier": 0.19443,
-        "calibration_error": 0.01297
+        "games": 10557,
+        "log_loss": 0.54947,
+        "accuracy": 0.69376,
+        "brier": 0.18659,
+        "calibration_error": 0.0171
       },
       "best": {
-        "games": 9093,
-        "log_loss": 0.56757,
-        "accuracy": 0.67629,
-        "brier": 0.19392,
-        "calibration_error": 0.01104
+        "games": 10557,
+        "log_loss": 0.54752,
+        "accuracy": 0.69527,
+        "brier": 0.18585,
+        "calibration_error": 0.01529
       },
       "weighted": {
-        "games": 9093,
-        "log_loss": 0.56715,
-        "accuracy": 0.67684,
-        "brier": 0.19375,
-        "calibration_error": 0.01322
+        "games": 10557,
+        "log_loss": 0.54711,
+        "accuracy": 0.69527,
+        "brier": 0.18569,
+        "calibration_error": 0.01844
       },
       "team_elo": {
-        "games": 9093,
-        "log_loss": 0.58664,
-        "accuracy": 0.65985,
-        "brier": 0.2026,
-        "calibration_error": 0.0155
+        "games": 10557,
+        "log_loss": 0.57005,
+        "accuracy": 0.67496,
+        "brier": 0.19592,
+        "calibration_error": 0.01237
       },
       "blended_margin": {
-        "games": 9093,
-        "log_loss": 0.56907,
-        "accuracy": 0.68008,
-        "brier": 0.19519,
-        "calibration_error": 0.01074
+        "games": 10557,
+        "log_loss": 0.55119,
+        "accuracy": 0.69409,
+        "brier": 0.18806,
+        "calibration_error": 0.00716
       },
       "full": {
-        "games": 9093,
-        "log_loss": 0.55188,
-        "accuracy": 0.69383,
-        "brier": 0.1879,
-        "calibration_error": 0.00556
+        "games": 10557,
+        "log_loss": 0.53173,
+        "accuracy": 0.71048,
+        "brier": 0.17996,
+        "calibration_error": 0.00683
       }
     },
     "test": {
       "latest": {
-        "games": 15396,
-        "log_loss": 0.49665,
-        "accuracy": 0.76,
-        "brier": 0.16434,
-        "calibration_error": 0.04513
+        "games": 15422,
+        "log_loss": 0.4946,
+        "accuracy": 0.76203,
+        "brier": 0.16367,
+        "calibration_error": 0.04323
       },
       "best": {
-        "games": 15396,
-        "log_loss": 0.49461,
-        "accuracy": 0.75922,
-        "brier": 0.16367,
-        "calibration_error": 0.0449
+        "games": 15422,
+        "log_loss": 0.4926,
+        "accuracy": 0.76021,
+        "brier": 0.163,
+        "calibration_error": 0.04207
       },
       "weighted": {
-        "games": 15396,
-        "log_loss": 0.49327,
-        "accuracy": 0.76104,
-        "brier": 0.16311,
-        "calibration_error": 0.04574
+        "games": 15422,
+        "log_loss": 0.49128,
+        "accuracy": 0.76326,
+        "brier": 0.16248,
+        "calibration_error": 0.0442
       },
       "team_elo": {
-        "games": 15396,
-        "log_loss": 0.52287,
-        "accuracy": 0.73292,
-        "brier": 0.17572,
-        "calibration_error": 0.01387
+        "games": 15422,
+        "log_loss": 0.51854,
+        "accuracy": 0.73557,
+        "brier": 0.17404,
+        "calibration_error": 0.01223
       },
       "blended_margin": {
-        "games": 15396,
-        "log_loss": 0.49833,
-        "accuracy": 0.74903,
-        "brier": 0.16591,
-        "calibration_error": 0.02326
+        "games": 15422,
+        "log_loss": 0.49427,
+        "accuracy": 0.75289,
+        "brier": 0.16435,
+        "calibration_error": 0.02348
       },
       "full": {
-        "games": 15396,
-        "log_loss": 0.47504,
-        "accuracy": 0.76448,
-        "brier": 0.15684,
-        "calibration_error": 0.02706
+        "games": 15422,
+        "log_loss": 0.47326,
+        "accuracy": 0.76553,
+        "brier": 0.1563,
+        "calibration_error": 0.02461
       }
     },
     "all_test": {
       "latest": {
         "games": 24151,
-        "log_loss": 0.5684,
-        "accuracy": 0.68078,
-        "brier": 0.19386,
-        "calibration_error": 0.01312
+        "log_loss": 0.56732,
+        "accuracy": 0.68244,
+        "brier": 0.19335,
+        "calibration_error": 0.01229
       },
       "best": {
         "games": 24151,
-        "log_loss": 0.56717,
-        "accuracy": 0.68032,
-        "brier": 0.19339,
-        "calibration_error": 0.01286
+        "log_loss": 0.56614,
+        "accuracy": 0.68136,
+        "brier": 0.1929,
+        "calibration_error": 0.01175
       },
       "weighted": {
         "games": 24151,
-        "log_loss": 0.56656,
-        "accuracy": 0.68152,
-        "brier": 0.19311,
-        "calibration_error": 0.01343
+        "log_loss": 0.56549,
+        "accuracy": 0.68343,
+        "brier": 0.19261,
+        "calibration_error": 0.01298
       },
       "team_elo": {
         "games": 24151,
-        "log_loss": 0.57886,
-        "accuracy": 0.66972,
-        "brier": 0.19946,
-        "calibration_error": 0.00573
+        "log_loss": 0.57621,
+        "accuracy": 0.67152,
+        "brier": 0.19838,
+        "calibration_error": 0.00437
       },
       "blended_margin": {
         "games": 24151,
-        "log_loss": 0.56229,
-        "accuracy": 0.68362,
-        "brier": 0.19254,
-        "calibration_error": 0.00443
+        "log_loss": 0.55969,
+        "accuracy": 0.68591,
+        "brier": 0.19144,
+        "calibration_error": 0.00466
       },
       "full": {
         "games": 24151,
-        "log_loss": 0.54517,
-        "accuracy": 0.6972,
-        "brier": 0.18523,
-        "calibration_error": 0.0074
+        "log_loss": 0.54416,
+        "accuracy": 0.69796,
+        "brier": 0.18483,
+        "calibration_error": 0.00682
       }
     }
   }

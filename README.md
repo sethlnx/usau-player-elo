@@ -401,6 +401,85 @@ These bridges go through `analysis/bridge_audit.py` like every other:
 against 0.32% across the rest), and they land in `data/bridge_audit.csv` for
 review rather than being merged silently.
 
+### 2005–2010 Nationals (results only)
+
+The [tournament browser](https://sethlnx.github.io/usau-player-elo/#t/nationals-2005-men)
+shows official standings and reported scores for all three divisions. These
+records are appended **after** rating, field strength and forecast processing.
+`python -m scraper.upa_archive --site` regenerates the reviewed results file
+`data/club_nationals_archive.json`; normal site builds require no archival downloads.
+
+`python -m scraper.upa_archive` writes `data/early/upa/{fields,scores,players}.csv`.
+All 288 team entries match the [official standings](https://archive.usaultimate.org/archives/2005_club.aspx)
+against the [score archive](https://ultiarchive.com/tournaments/upa-championships-club/years/2005).
+The 1,085 numeric scores exclude missing results and forfeits. A team's `season`
+list is **not** a Nationals roster. Seattle Riot 2005 appears in both the
+season and champion evidence; do not add the two lists together.
+
+For leads, `--profiles` also writes `profile_leads.csv` from the 2007 and
+2008 Open directories. The [2007 UPA site](https://web.archive.org/web/20091215040608/http://club2007.upa.org/)
+announces that rosters were on team pages. Score Reporter reused IDs, and
+Wayback can redirect across seasons. Check capture date, tournament schedule
+and printed season before accepting a roster. Do not assign players by URL
+alone. The [2005 site](https://web.archive.org/web/20100515173101/http://club2005.upa.org:80/flash.html)
+used Flash. A better bulk source would be USAU's archived Club Series roster
+exports or scans of the Sarasota championship programs. Request event, year,
+division, team and player names only. No private contact information needed.
+
+### Extending club history to 2011
+
+Before 2014, the normal event feed is not usable. Instead, the historical
+import pairs [Ultiarchive draws](https://ultiarchive.com/tournaments/national-championships-club/years/2011/divisions/club-open)
+with USA Ultimate's [2011](https://archive.usaultimate.org/news/2011-club-championships-team-info/)
+and [2012](https://archive.usaultimate.org/news/2012-club-championships-team-info/)
+Nationals team profiles and named player statistics for
+[2013 Nationals](https://archive.usaultimate.org/news/2013-national-championships-statistics/)
+and the [2012](https://archive.usaultimate.org/news/2012-us-open-statistics/) and
+[2013](https://archive.usaultimate.org/news/2013-us-open-statistics/) US Opens.
+These are **partial seasons**: 15 division-events, 693 scored games, 192 team
+entries and 4,766 roster entries. Program rosters are not attendance logs;
+missing box scores remain null. The archive does not determine field grade
+cutoffs for 2014 onward. An early field can lack a grade entirely.
+
+```sh
+python -m scraper.early_club                    # validate only; curl, cached in data/early/
+python -m scraper.champion_history              # independent winner audit; also needs pdftotext
+python -m scraper.early_club --db data/usau.db  # back up the DB first; skips existing events
+```
+
+After importing, run the rebuild steps below starting at `identity.resolve`.
+The [separate national champion rosters](https://ultimatehistory.com/championship-results/championship-rosters/)
+are transcribed to `data/early/champion_rosters.csv` with PDF page numbers,
+covering men from 1979, women from 1981 and mixed from 1998 through 2013.
+These names are not resolved player IDs. All nine overlapping winners are
+checked against the scored finals. Winner-only seasons are **not** inserted
+as rating observations: no opponents' rosters, no denominator.
+
+### Recovering the 2024 club series
+
+The unified mirror import lacked 46 played September–October 2024 USAU club
+series events present in the original HTML scrape. The checked-in histories
+include the repair. **Existing repaired databases need no re-import.** To
+repair a pre-fix database, back it up and use the original local
+`data/usau_html_reference.db` (SQLite inputs are not in Git):
+
+```sh
+python -m scraper.restore_club_series          # preview, rolls back
+python -m scraper.restore_club_series --apply  # only missing whole events
+python -m identity.resolve
+python -m analysis.rankings
+python -m analysis.box_scores
+python -m analysis.player_metrics
+python -m analysis.site
+```
+
+The import matches by division plus URL or name and start date, allocates new
+local event IDs and keeps the original event-team keys. It never copies the
+reference database's player IDs or overwrites mirror results. The identity
+rebuild retains existing numeric IDs by matching roster rows *after* deciding
+who belongs together; splits and merges favor the largest overlap. A clean
+build with no prior identity table still allocates new IDs.
+
 ### The GraphQL mirror
 
 `scraper/graphql.py` pulls the same events, games, teams, rosters, and
@@ -767,7 +846,7 @@ It is the only correction applied, and it is one line.
 **The bars are per division, pinned at both ends to that division's own
 record.** Ratings are one scale across all seven, so the averages are directly
 comparable — but the divisions are not equally deep, and a bar that is right
-for club men's is wrong for D-III. S is the weakest national championship the
+for club men's is wrong for D-III. S is the weakest national championship (club: 2014 onward) the
 division has ever held, C is its median event, and A and B split the gap
 evenly.
 

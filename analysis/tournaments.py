@@ -127,6 +127,10 @@ def series_key(name):
     "Open" is deliberately NOT treated as a division word: it is load-bearing
     in "U.S. Open", and stripping it split that series three ways.
     """
+    # Recent club titles alternate between Nationals and Championships.
+    # Do not merge the generic "championship" series (also used by college).
+    if re.fullmatch(r"(?:20\d\d )?USA Ultimate (?:National Championships|Club (?:Nationals|Championships))(?: 20\d\d)?", name, re.I):
+        return "usa ultimate club nationals"
     s = " " + name.lower() + " "
     for rx in NOISE_RE:
         s = rx.sub(" ", s)
@@ -497,7 +501,13 @@ def published_brackets(games):
             # winner at all, though its root reads "Finals: Texas BBQ 10-9
             # Riverside". Its "Consolation Bracket" went the same way over a
             # root saying "5th Place".
-            c = classify(by_round[0][0]["stage"] or "")
+            root = by_round[0][0]["stage"] or ""
+            c = classify(root)
+            # A play-in can name a place without containing a final-round
+            # word (e.g. "Pro Flight Play-In / 7th Place"). It must not
+            # suppress the separately labelled first-place game.
+            if not c and (placement := PLACEMENT_RE.search(root)):
+                c = (placement.group(0).lower(), 0)
             kind = bracket_key(c[0]) if c and c[0] != "champ" else "champ"
         out.append((kind, min(by_round), rounds))
         used.update(id(g) for g in gs)

@@ -325,6 +325,20 @@ def has_date_conflict(windows: list[tuple[str, str, str, int]]) -> bool:
     return False
 
 
+def retain_ids(overlap):
+    """Assign each old ID once, prioritizing the largest shared roster history.
+
+    Only relabel identities *after* resolution. A name collision may split an
+    old ID, or an override merge several; neither should renumber bystanders.
+    """
+    retained, used = {}, set()
+    for key, pid in sorted(overlap, key=lambda pair: (-overlap[pair], pair[1], pair[0])):
+        if key not in retained and pid not in used:
+            retained[key] = pid
+            used.add(pid)
+    return retained
+
+
 def main():
     con = sqlite3.connect(DB_PATH)
     overrides = load_overrides(AMBIGUITY_REPORT.parent / "link_overrides.csv")
@@ -334,20 +348,29 @@ def main():
     scoped_names = set(merge_scopes)
     merged = {n for n, a in overrides.items()
               if a == "merge" and n not in scoped_names}
-    rows = con.execute("""
+    # Event-team ID + source roster name is stable across replays. Do not
+    # depend on scan order: one new split otherwise shifts every later ID.
+    prior = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                        "AND name='roster_players'").fetchone()
+    last_id = (con.execute("SELECT COALESCE(MAX(player_id), 0) FROM players").fetchone()[0]
+               if prior else 0)
+    join = ("LEFT JOIN roster_players rp ON rp.event_team_id=re.event_team_id "
+            "AND rp.name=re.name" if prior else "")
+    rows = con.execute(f"""
         SELECT re.event_team_id, re.name, et.full_name, et.display_name,
                ev.season, ev.division, ev.start_date, ev.end_date, ev.event_id,
-               re.pronouns
+               re.pronouns, {"rp.player_id" if prior else "NULL"}
         FROM roster_entries re
         JOIN event_teams et ON et.event_team_id = re.event_team_id
         JOIN events ev ON ev.event_id = et.event_id
+        {join}
     """).fetchall()
 
     # norm_name -> (division, season) -> set of clubs; and every roster row
     appearances = defaultdict(lambda: defaultdict(set))
     divisions_of = defaultdict(set)   # nname -> {division}, for the bridge log
     windows = defaultdict(list)   # nname -> [(club, start, end, event_id)]
-    roster_rows = []  # (event_team_id, raw_name, nname, club, season, division, pg)
+    roster_rows = []  # (event_team_id, raw_name, nname, club, season, division, pg, old_id)
     display_for = {}
     # nname -> {'m','w'} from DIVISION play only, which is the hard evidence.
     genders_of = defaultdict(set)
@@ -358,7 +381,7 @@ def main():
     womens_schools = defaultdict(set)
     adult_mens = set()
     for (etid, raw_name, full_name, disp, season, division,
-         start_date, end_date, event_id, pronouns) in rows:
+         start_date, end_date, event_id, pronouns, old_id) in rows:
         raw_nname = norm_name(raw_name)
         club = norm_club(full_name, disp)
         if not raw_nname:
@@ -387,7 +410,7 @@ def main():
         if start_date:
             windows[nname].append((club, start_date, end_date, event_id))
         roster_rows.append((etid, raw_name, nname, club, season, division,
-                            pronoun_gender(pronouns)))
+                            pronoun_gender(pronouns), old_id))
         display_for.setdefault(nname, canonical_display)
 
     # A name played in BOTH a men's division and the women's division is two
@@ -443,7 +466,7 @@ def main():
     player_ids: dict[tuple, int] = {}   # identity key -> player_id
     display_of: dict[int, str] = {}     # player_id -> display name, for the name prior
 
-    def player_for(nname: str, club: str, division: str, pg: str | None) -> int:
+    def player_key(nname: str, club: str, division: str, pg: str | None) -> tuple:
         scopes = merge_scopes.get(nname, {})
         scoped_merge = scopes.get("clubs", {}).get(club)
         if scoped_merge is None:
@@ -461,14 +484,14 @@ def main():
         else:
             key = (nname,)
 
+        return key
 
-        if key not in player_ids:
-            cur = con.execute(
-                "INSERT INTO players (display_name, norm_name, ambiguous) VALUES (?,?,?)",
-                (display_for[nname], nname, int(nname in ambiguous_names)))
-            player_ids[key] = cur.lastrowid
-            display_of[cur.lastrowid] = display_for[nname]
-        return player_ids[key]
+    overlap = Counter()
+    for _, _, nname, club, _, division, pg, old_id in roster_rows:
+        if old_id is not None:
+            overlap[player_key(nname, club, division, pg), old_id] += 1
+    retained = retain_ids(overlap)
+    del overlap
 
     # Gender-matching evidence per resolved identity. Division play is
     # decisive: any women's-division appearance makes a player female-matching,
@@ -479,8 +502,18 @@ def main():
     seen = set()
     div_evidence: dict[int, set] = defaultdict(set)
     pro_evidence: dict[int, list] = defaultdict(list)
-    for etid, raw_name, nname, club, season, division, pg in roster_rows:
-        pid = player_for(nname, club, division, pg)
+    for etid, raw_name, nname, club, season, division, pg, _ in roster_rows:
+        key = player_key(nname, club, division, pg)
+        if key not in player_ids:
+            if key not in retained:
+                last_id += 1
+            pid = retained.get(key, last_id)
+            con.execute(
+                "INSERT INTO players (player_id, display_name, norm_name, ambiguous) VALUES (?,?,?,?)",
+                (pid, display_for[nname], nname, int(nname in ambiguous_names)))
+            player_ids[key] = pid
+            display_of[pid] = display_for[nname]
+        pid = player_ids[key]
         dg = division_gender(division)
         # An open youth bracket is not male evidence for the girls playing in
         # it; without this their div_evidence holds both 'm' and 'w' and the

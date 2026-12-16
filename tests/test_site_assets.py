@@ -1,17 +1,39 @@
 import json
+from collections import defaultdict
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
 
 from analysis.backtest import DB_PATH
-from analysis.site import (_played_event_ids, bucket_urls, college_finals, load_csv,
+from analysis.site import (add_archived_results, _played_event_ids, bucket_urls, college_finals, load_csv,
                            load_player_box_score_payload,
                            load_player_metric_payload, load_ufa_payload,
                            sidecar_version, ufa_game_ratings, write_views)
 
 
 class SiteAssetContractTests(unittest.TestCase):
+    def test_archive_only_adds_reported_results_to_tournament_view(self):
+        tourneys = {'teams': [], 'series': [], 'events': []}
+        details = defaultdict(dict)
+        add_archived_results(tourneys, details)
+        self.assertEqual(set(details), set(range(2005, 2011)))
+        self.assertEqual(len(tourneys['events']), 18)
+        self.assertEqual(len(tourneys['series']), 1)
+        self.assertEqual(len(set(tourneys['series'][0][1])), 18)
+        count = 0
+        for i, event in enumerate(tourneys['events']):
+            self.assertEqual(event[11:], [None, '', 0, 'archive'])
+            self.assertEqual(set(details[event[2]][i]), {'archive'})
+            record = details[event[2]][i]['archive']
+            self.assertEqual(len(record['places']), 16)
+            final, = (g for g in record['games'] if g[0] == 'Final')
+            winner = final[1] if final[3] > final[4] else final[2]
+            self.assertEqual(tourneys['teams'][event[10]], winner)
+            self.assertEqual(record['places'][0], ['1', winner])
+            count += len(record['games'])
+        self.assertEqual(count, 1085)
+
     def test_team_page_defers_unrelated_views(self):
         payload = {"players": [["A"] + [0]*7 + ["-42"]], "coaches": [], "ufa": {},
                    "clubs": {"completed": [["team"]]},
